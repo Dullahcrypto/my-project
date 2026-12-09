@@ -56,7 +56,7 @@ export function MobileBar() {
   return (
     <nav
       aria-label="Quick contact"
-      className="liquid-glass fixed inset-x-3 bottom-3 z-30 flex gap-1 rounded-full bg-black/40 p-1.5 backdrop-blur-xl md:hidden"
+      className="fixed inset-x-3 bottom-3 z-30 flex gap-1 rounded-full bg-[#0b0f19]/90 p-1.5 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.9)] ring-1 ring-white/20 md:hidden"
     >
       <a href={`tel:${CLINIC.phones[0].tel}`} className="flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-medium text-white">
         <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> Call

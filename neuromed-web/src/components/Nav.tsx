@@ -89,8 +89,8 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-40 bg-black/80 backdrop-blur-xl transition-opacity duration-500 ease-out md:hidden ${
-          menuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+        className={`fixed inset-0 z-40 bg-black/80 backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-out md:hidden ${
+          menuOpen ? 'visible opacity-100' : 'pointer-events-none invisible opacity-0'
         }`}
         aria-hidden={!menuOpen}
         inert={!menuOpen}

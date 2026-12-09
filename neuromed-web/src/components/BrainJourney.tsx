@@ -212,7 +212,7 @@ export function BrainJourney() {
               >
                 {i + 1}
               </span>
-              <div className={`reveal ${i % 2 ? 'reveal-right md:order-2' : 'reveal-left'} liquid-glass glass-panel overflow-hidden rounded-[2rem] ${s.label === 'The plan' ? 'py-6 sm:aspect-[4/3] sm:py-0' : 'aspect-[4/3]'}`}>
+              <div className={`reveal ${i % 2 ? 'reveal-right md:order-2' : 'reveal-left'} liquid-glass glass-panel anim-zone overflow-hidden rounded-[2rem] ${s.label === 'The plan' ? 'py-6 sm:aspect-[4/3] sm:py-0' : 'aspect-[4/3]'}`}>
                 {s.visual}
               </div>
               <div className={`reveal flex flex-col justify-center ${i % 2 ? 'md:order-1 md:items-end md:text-right' : ''}`} style={{ ['--delay' as string]: '0.12s' }}>
@@ -243,7 +243,7 @@ export function Ticker() {
     </span>
   ))
   return (
-    <div className="relative overflow-hidden border-y border-white/10 bg-ink/40 py-7 backdrop-blur-md sm:py-10" aria-label="Conditions and tests we cover">
+    <div className="relative overflow-hidden border-y border-white/10 bg-ink/75 py-7 sm:py-10 md:bg-ink/40 md:backdrop-blur-md" aria-label="Conditions and tests we cover">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-ink/80 to-transparent" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink/80 to-transparent" aria-hidden="true" />
       <div className="ticker flex w-max">

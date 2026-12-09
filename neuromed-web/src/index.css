@@ -94,8 +94,8 @@ body {
 .anim-fire, .anim-pulse, .anim-breathe, .anim-scroll, .anim-contract, .anim-tick {
   animation-play-state: paused;
 }
-.is-in .anim-fire, .is-in .anim-pulse, .is-in .anim-breathe, .is-in .anim-scroll,
-.is-in .anim-contract, .is-in .anim-tick {
+.anim-on .anim-fire, .anim-on .anim-pulse, .anim-on .anim-breathe, .anim-on .anim-scroll,
+.anim-on .anim-contract, .anim-on .anim-tick {
   animation-play-state: running;
 }
 
@@ -145,6 +145,19 @@ body {
 }
 .ticker { animation: ticker 40s linear infinite; }
 .ticker:hover { animation-play-state: paused; }
+
+/* Phones: live backdrop blur over a moving video is the most expensive
+   thing a phone can be asked to paint, many times per frame. Swap it for a
+   tinted panel that looks almost the same, and skip blur in reveals. */
+@media (max-width: 767px), (pointer: coarse) {
+  .glass-panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: linear-gradient(180deg, rgba(22, 27, 40, 0.82), rgba(12, 16, 26, 0.86));
+  }
+  .reveal-scale { filter: none; }
+  .reveal { transition-duration: 0.7s; }
+}
 
 /* Hide the scrollbar on swipeable rows. */
 .no-scrollbar { scrollbar-width: none; }

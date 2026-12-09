@@ -29,6 +29,12 @@ export function BackgroundVideo() {
       if (!video.paused || video.dataset.userPaused) return
       video.play().catch(() => {})
     }
+    // Once it is playing, stop listening to every touch and scroll.
+    const onPlaying = () => {
+      window.removeEventListener('touchstart', tryPlay)
+      window.removeEventListener('scroll', tryPlay)
+    }
+    video.addEventListener('playing', onPlaying, { once: true })
     tryPlay()
     const onVisible = () => document.visibilityState === 'visible' && tryPlay()
     video.addEventListener('canplay', tryPlay)
@@ -46,6 +52,9 @@ export function BackgroundVideo() {
   // Scroll-linked shift: zoom and drift the video, deepen the veil.
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Phones: zooming a full-screen video every frame is what makes scrolling
+    // stutter, so there only the (cheap) veil fades; the video stays still.
+    const phone = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches
     let ticking = false
     const update = () => {
       ticking = false
@@ -54,7 +63,7 @@ export function BackgroundVideo() {
       const hero = Math.min(y / vh, 1) // 0 → 1 over the first screen
       const page = y / Math.max(document.documentElement.scrollHeight - vh, 1) // 0 → 1 over the page
       if (veilRef.current) veilRef.current.style.opacity = String(0.15 + hero * 0.6)
-      if (videoRef.current && !reduce) {
+      if (videoRef.current && !reduce && !phone) {
         const scale = 1.05 + hero * 0.12 + page * 0.15
         const drift = Math.sin(page * Math.PI * 2) * 3
         videoRef.current.style.transform = `translate3d(${drift}%, ${-page * 4}%, 0) scale(${scale.toFixed(3)})`
@@ -91,7 +100,7 @@ export function BackgroundVideo() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-ink" aria-hidden="true">
+      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[100lvh] overflow-hidden bg-ink" aria-hidden="true">
         {/* Colour field, visible until (or if) the video loads. */}
         <div
           className="absolute inset-0"
@@ -102,7 +111,7 @@ export function BackgroundVideo() {
         />
         <video
           ref={videoRef}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 will-change-transform ${playing ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 md:will-change-transform ${playing ? 'opacity-100' : 'opacity-0'}`}
           autoPlay
           loop
           muted

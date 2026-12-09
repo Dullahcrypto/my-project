@@ -32,13 +32,22 @@ export function PhotoStack() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let ticking = false
     const n = PHOTOS.length
-    const update = () => {
-      ticking = false
+    // Measure once (and on resize), so scrolling only does arithmetic.
+    let top = 0
+    let total = 1
+    const measure = () => {
       const el = sectionRef.current
       if (!el) return
-      const rect = el.getBoundingClientRect()
-      const total = el.offsetHeight - window.innerHeight
-      const progress = Math.min(Math.max(-rect.top / Math.max(total, 1), 0), 1)
+      top = el.getBoundingClientRect().top + window.scrollY
+      total = Math.max(el.offsetHeight - window.innerHeight, 1)
+    }
+    measure()
+    let last = -1
+    const update = () => {
+      ticking = false
+      const progress = Math.min(Math.max((window.scrollY - top) / total, 0), 1)
+      if (progress === last) return
+      last = progress
       cardRefs.current.forEach((card, i) => {
         if (!card) return
         // The first card is already in place; the rest arrive in turn.
@@ -62,12 +71,19 @@ export function PhotoStack() {
         requestAnimationFrame(update)
       }
     }
+    const onResize = () => {
+      measure()
+      last = -1
+      onScroll()
+    }
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+    window.addEventListener('resize', onResize)
+    window.addEventListener('load', onResize)
     return () => {
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('load', onResize)
     }
   }, [])
 
@@ -94,12 +110,12 @@ export function PhotoStack() {
               ref={(el) => {
                 cardRefs.current[i] = el
               }}
-              className="absolute left-1/2 top-1/2 -ml-[min(36vw,150px)] -mt-[min(48vw,200px)] h-[min(96vw,400px)] w-[min(72vw,300px)] overflow-hidden rounded-[1.75rem] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/25 will-change-transform md:-ml-[170px] md:-mt-[220px] md:h-[440px] md:w-[340px]"
+              className="absolute left-1/2 top-1/2 -ml-[min(36vw,150px)] -mt-[min(48vw,200px)] h-[min(96vw,400px)] w-[min(72vw,300px)] overflow-hidden rounded-[1.75rem] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.8)] md:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/25 will-change-transform md:-ml-[170px] md:-mt-[220px] md:h-[440px] md:w-[340px]"
               style={{ zIndex: i + 1, opacity: i === 0 ? 1 : 0 }}
             >
               <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: p.pos }} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" aria-hidden="true" />
-              <figcaption className="liquid-glass absolute bottom-4 left-4 rounded-full bg-black/35 px-4 py-2 text-sm font-semibold text-white">
+              <figcaption className="absolute bottom-4 left-4 rounded-full bg-black/55 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/25">
                 {p.label}
               </figcaption>
             </figure>

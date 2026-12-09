@@ -19,6 +19,17 @@ export function useReveal() {
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     )
     els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+
+    // Looping animations run only while their panel is on screen.
+    const zones = document.querySelectorAll<HTMLElement>('.anim-zone')
+    const zoneIo = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('anim-on', e.isIntersecting)),
+      { rootMargin: '10% 0px' },
+    )
+    zones.forEach((z) => zoneIo.observe(z))
+    return () => {
+      io.disconnect()
+      zoneIo.disconnect()
+    }
   }, [])
 }
