@@ -124,19 +124,19 @@ export function Hero() {
                 />
               ))}
             </span>
-            <span className="text-xs font-light text-white/80 sm:text-sm">Neurology care for every age in Abuja</span>
+            <span className="text-xs font-normal text-white/80 sm:text-sm">Neurology care for every age in Abuja</span>
           </div>
 
           <h1
-            className="text-4xl font-normal leading-[1.05] text-white sm:text-5xl md:text-6xl lg:text-7xl"
-            style={{ letterSpacing: '-0.05em' }}
+            className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            style={{ letterSpacing: '-0.045em' }}
           >
             Answers for Your
             <br />
             Brain &amp; Nerves
           </h1>
 
-          <p className="mt-4 max-w-md text-sm font-light text-white/70 sm:mt-5 sm:text-base md:text-lg">
+          <p className="mt-4 max-w-md text-sm font-normal text-white/85 sm:mt-5 sm:text-base md:text-lg">
             Specialist neurology. EEG, EMG and nerve tests under one roof.
           </p>
 
@@ -152,7 +152,7 @@ export function Hero() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener"
-              className="text-sm font-light text-white/70 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
+              className="text-sm font-normal text-white/85 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
             >
               or message us on WhatsApp
             </a>
@@ -163,13 +163,13 @@ export function Hero() {
           <div className="flex items-end gap-6 sm:gap-10 md:gap-16">
             <div>
               <TriangleIcon />
-              <p className="mt-3 text-xl font-normal tracking-[-0.03em] text-white sm:text-2xl md:text-3xl">6 Days</p>
-              <p className="text-xs font-light text-white/60 sm:text-sm">Open every week</p>
+              <p className="mt-3 text-xl font-semibold tracking-[-0.03em] text-white sm:text-2xl md:text-3xl">6 Days</p>
+              <p className="text-xs font-normal text-white/75 sm:text-sm">Open every week</p>
             </div>
             <div>
               <GridIcon />
-              <p className="mt-3 text-xl font-normal tracking-[-0.03em] text-white sm:text-2xl md:text-3xl">EEG · EMG · NCS</p>
-              <p className="text-xs font-light text-white/60 sm:text-sm">Tested on-site</p>
+              <p className="mt-3 text-xl font-semibold tracking-[-0.03em] text-white sm:text-2xl md:text-3xl">EEG · EMG · NCS</p>
+              <p className="text-xs font-normal text-white/75 sm:text-sm">Tested on-site</p>
             </div>
           </div>
 
@@ -178,7 +178,7 @@ export function Hero() {
             className="liquid-glass group flex max-w-sm items-start gap-3 rounded-2xl px-4 py-3 transition duration-300 hover:bg-white/10"
           >
             <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" strokeWidth={1.75} aria-hidden="true" />
-            <span className="text-xs font-light leading-relaxed text-white/80 sm:text-sm">
+            <span className="text-xs font-normal leading-relaxed text-white/80 sm:text-sm">
               <strong className="font-medium text-white">Sudden weakness, a drooping face or slurred speech?</strong> It may
               be a stroke. <span className="font-medium text-white underline underline-offset-2">Call 112 now</span>, don’t book.
             </span>

@@ -6,7 +6,7 @@ import { Eyebrow } from './components/Sections'
 import { CLINIC, WHATSAPP_URL } from './data'
 
 const H = ({ children }: { children: ReactNode }) => (
-  <h2 className="mt-14 text-2xl font-normal tracking-[-0.03em] text-white md:text-3xl">{children}</h2>
+  <h2 className="mt-14 text-2xl font-semibold tracking-[-0.03em] text-white md:text-3xl">{children}</h2>
 )
 const P = ({ children }: { children: ReactNode }) => <p className="mt-4">{children}</p>
 const UL = ({ children }: { children: ReactNode }) => (
@@ -20,9 +20,9 @@ const A = ({ href, children, ext }: { href: string; children: ReactNode; ext?: b
 
 function Privacy() {
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-20 text-base font-light leading-relaxed text-white/70 sm:px-8 md:pt-28 md:text-lg">
+    <article className="mx-auto max-w-3xl px-5 pb-24 pt-20 text-base font-normal leading-relaxed text-white/85 sm:px-8 md:pt-28 md:text-lg">
       <Eyebrow>Last updated 11 October 2026</Eyebrow>
-      <h1 className="text-4xl font-normal leading-[1.05] text-white sm:text-5xl md:text-6xl" style={{ letterSpacing: '-0.05em' }}>
+      <h1 className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl" style={{ letterSpacing: '-0.045em' }}>
         Privacy policy
       </h1>
       <P>

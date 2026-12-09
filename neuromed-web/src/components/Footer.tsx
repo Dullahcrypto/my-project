@@ -12,7 +12,7 @@ export function Footer({ withCta = true }: { withCta?: boolean }) {
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20">
         {withCta && (
           <div className="flex flex-col gap-8 pb-16 md:flex-row md:items-end md:justify-between">
-            <h2 className="max-w-2xl text-4xl font-normal leading-[1.05] text-white sm:text-5xl md:text-6xl" style={{ letterSpacing: '-0.05em' }}>
+            <h2 className="max-w-2xl text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl" style={{ letterSpacing: '-0.045em' }}>
               Your brain deserves a specialist.
             </h2>
             <a
@@ -23,9 +23,9 @@ export function Footer({ withCta = true }: { withCta?: boolean }) {
             </a>
           </div>
         )}
-        <div className="flex flex-col gap-6 border-t border-white/10 pt-8 text-sm font-light text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 border-t border-white/10 pt-8 text-sm font-normal text-white/65 md:flex-row md:items-center md:justify-between">
           <span className="flex items-center gap-3">
-            <Logo className="h-6 w-6 opacity-80" />
+            <Logo className="h-7 w-11" />
             <span>
               © {new Date().getFullYear()} {CLINIC.name}, Abuja · Photos are illustrative (Pexels)
             </span>
@@ -37,11 +37,11 @@ export function Footer({ withCta = true }: { withCta?: boolean }) {
               ['/#contact', 'Contact'],
               ['/privacy.html', 'Privacy'],
             ].map(([href, label]) => (
-              <a key={href} href={href} className="inline-block py-1.5 text-white/60 hover:text-white">
+              <a key={href} href={href} className="inline-block py-1.5 text-white/75 hover:text-white">
                 {label}
               </a>
             ))}
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="inline-block py-1.5 text-white/60 hover:text-white">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="inline-block py-1.5 text-white/75 hover:text-white">
               WhatsApp
             </a>
           </nav>

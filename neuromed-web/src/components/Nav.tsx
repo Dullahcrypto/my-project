@@ -1,11 +1,16 @@
 import { Menu, Phone, X } from 'lucide-react'
 import { CLINIC, NAV_LINKS } from '../data'
 
-export function Logo({ className = 'h-8 w-8 md:h-9 md:w-9' }: { className?: string }) {
+/** The clinic's own logo (a raster image until a vector version is available). */
+export function Logo({ className = 'h-9 w-14 md:h-10 md:w-[62px]' }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 256 256" fill="#fff" aria-hidden="true">
-      <path d="M 128 128 C 198.692 128 256 185.308 256 256 L 151.883 256 C 149.812 220.307 120.213 192 84 192 C 47.787 192 18.188 220.307 16.117 256 L 0 256 C 0 185.308 57.308 128 128 128 Z M 104.117 0 C 106.188 35.694 135.787 64 172 64 C 208.213 64 237.812 35.694 239.883 0 L 256 0 C 256 70.692 198.692 128 128 128 C 57.308 128 0 70.692 0 0 Z" />
-    </svg>
+    <img
+      src="/img/logo.jpg"
+      alt=""
+      width={275}
+      height={176}
+      className={`${className} rounded-lg object-cover ring-1 ring-white/20`}
+    />
   )
 }
 
@@ -28,7 +33,7 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
           <Logo />
           <span className="leading-tight">
             <span className="block text-[15px] font-semibold tracking-[-0.01em]">Neuromed</span>
-            <span className="block text-[11px] font-light text-white/60">Medical Clinic · Abuja</span>
+            <span className="block text-[11px] font-normal text-white/75">Medical Clinic · Abuja</span>
           </span>
         </a>
 
@@ -39,13 +44,13 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
               href={link.href}
               aria-current={link.label === current ? 'page' : undefined}
               className={`text-sm font-medium transition-opacity hover:opacity-100 ${
-                link.label === current ? 'text-white' : 'text-white/70'
+                link.label === current ? 'text-white' : 'text-white/85'
               }`}
             >
               {link.label}
             </a>
           ))}
-          <a href="/#book" className="text-sm font-medium text-white/70 transition-opacity hover:opacity-100">
+          <a href="/#book" className="text-sm font-medium text-white/85 transition-opacity hover:opacity-100">
             Book
           </a>
         </div>
@@ -100,7 +105,7 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className={`text-2xl font-medium ${link.label === current ? 'text-white' : 'text-white/70'}`}
+              className={`text-2xl font-medium ${link.label === current ? 'text-white' : 'text-white/85'}`}
             >
               {link.label}
             </a>
@@ -109,7 +114,7 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
             <span className="liquid-glass flex h-12 w-12 items-center justify-center rounded-full">
               <Phone className="h-5 w-5 text-white/80" strokeWidth={1.5} />
             </span>
-            <span className="text-sm font-light text-white/60">Call {phone.label}</span>
+            <span className="text-sm font-normal text-white/75">Call {phone.label}</span>
           </a>
         </div>
       </div>

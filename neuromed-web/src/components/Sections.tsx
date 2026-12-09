@@ -21,7 +21,7 @@ type Service = (typeof SERVICE_OPTIONS)[number]
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-4 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-white/50">
+    <p className="mb-4 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-white/65">
       <span className="h-px w-6 bg-white/30" aria-hidden="true" />
       {children}
     </p>
@@ -30,7 +30,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 function H2({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="text-3xl font-normal leading-[1.08] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
+    <h2 id={id} className="text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
       {children}
     </h2>
   )
@@ -43,9 +43,9 @@ const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20'
 export function Intro() {
   return (
     <section aria-label="About Neuromed" className={`${wrap} py-24 md:py-36`}>
-      <p className="reveal max-w-5xl text-2xl font-light leading-[1.3] tracking-[-0.03em] text-white sm:text-3xl md:text-[2.75rem]">
+      <p className="reveal max-w-5xl text-2xl font-normal leading-[1.3] tracking-[-0.03em] text-white sm:text-3xl md:text-[2.75rem]">
         Neuromed is a neurology clinic in Jabi, Abuja.{' '}
-        <span className="text-white/45">
+        <span className="text-white/75">
           We find out what is happening in the brain and nerves, explain it plainly, and treat it, so patients and
           families are not passed from place to place.
         </span>
@@ -104,7 +104,7 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
             <Eyebrow>Services</Eyebrow>
             <H2 id="services-title">Diagnosis and treatment under one roof.</H2>
           </div>
-          <p className="max-w-md text-base font-light leading-relaxed text-white/60 md:text-lg">
+          <p className="max-w-md text-base font-normal leading-relaxed text-white/75 md:text-lg">
             Your test, your results and your treatment plan come from the same neurologist, in the same building.
           </p>
         </div>
@@ -120,7 +120,7 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
                 <s.icon className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
               </span>
               <h3 className="mt-6 text-lg font-medium tracking-[-0.02em] text-white">{s.title}</h3>
-              <p className="mt-2 flex-1 text-sm font-light leading-relaxed text-white/60">{s.desc}</p>
+              <p className="mt-2 flex-1 text-sm font-normal leading-relaxed text-white/75">{s.desc}</p>
               <a
                 href="#book"
                 onClick={() => onPick(s.option)}
@@ -165,7 +165,7 @@ export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
             className="aspect-[4/5] w-full object-cover md:aspect-[4/5]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" aria-hidden="true" />
-          <figcaption className="liquid-glass absolute bottom-5 left-5 rounded-full bg-black/40 px-4 py-2 text-xs font-light text-white/85">
+          <figcaption className="liquid-glass absolute bottom-5 left-5 rounded-full bg-black/40 px-4 py-2 text-xs font-normal text-white/85">
             Video EEG · records an episode as it happens
           </figcaption>
         </figure>
@@ -173,7 +173,7 @@ export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
         <div className="reveal">
           <Eyebrow>Seizures &amp; epilepsy</Eyebrow>
           <H2 id="epilepsy-title">See what the brain is doing, then bring seizures under control.</H2>
-          <p className="mt-6 text-base font-light leading-relaxed text-white/60 md:text-lg">
+          <p className="mt-6 text-base font-normal leading-relaxed text-white/75 md:text-lg">
             A seizure is frightening for the person and for everyone around them. With video EEG we record the brain
             while an episode happens, identify the type of epilepsy, and choose medication that fits. Follow-up visits
             keep the plan working, and refills come from our pharmacy.
@@ -182,7 +182,7 @@ export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
             {CONDITIONS.map(([name, hint]) => (
               <li key={name}>
                 <strong className="block text-sm font-medium text-white">{name}</strong>
-                <span className="text-xs font-light text-white/50">{hint}</span>
+                <span className="text-xs font-normal text-white/65">{hint}</span>
               </li>
             ))}
           </ul>
@@ -221,8 +221,8 @@ export function Band() {
           <Eyebrow>Why it matters</Eyebrow>
           <h2
             id="band-title"
-            className="text-3xl font-normal leading-[1.05] text-white sm:text-5xl md:text-6xl"
-            style={{ letterSpacing: '-0.05em' }}
+            className="text-3xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl"
+            style={{ letterSpacing: '-0.045em' }}
           >
             Fewer seizures. More school days, work days and family days.
           </h2>
@@ -262,11 +262,11 @@ export function Visit() {
             style={{ ['--delay' as string]: `${i * 0.08}s` }}
           >
             <div className="flex items-center justify-between">
-              <s.icon className="h-5 w-5 text-white/70" strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-xs font-light tabular-nums text-white/40">Step {i + 1}</span>
+              <s.icon className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
+              <span className="text-xs font-normal tabular-nums text-white/40">Step {i + 1}</span>
             </div>
             <h3 className="mt-10 text-lg font-medium tracking-[-0.02em] text-white">{s.title}</h3>
-            <p className="mt-2 text-sm font-light leading-relaxed text-white/60">{s.text}</p>
+            <p className="mt-2 text-sm font-normal leading-relaxed text-white/75">{s.text}</p>
           </li>
         ))}
       </ol>
@@ -285,8 +285,8 @@ const REASONS = [
 
 const STRIP = [
   { src: '/img/strip_spine.webp', alt: 'A doctor holding a spine X-ray and pointing with a pen', label: 'Diagnosis', pos: '50% 40%' },
-  { src: '/img/strip_scrubs.webp', alt: 'A smiling doctor in teal scrubs holding a stethoscope', label: 'Care', pos: '68% 30%' },
-  { src: '/img/strip_pharmacy.webp', alt: 'Two customers choosing medicine together in a pharmacy', label: 'Pharmacy', pos: '50% 40%' },
+  { src: '/img/strip_hijab.webp', alt: 'A doctor in a hijab and blue scrubs wearing a stethoscope', label: 'Care', pos: '50% 30%' },
+  { src: '/img/strip_family.webp', alt: 'A family of women in hijabs with a young boy, smiling together', label: 'Families', pos: '50% 35%' },
 ]
 
 export function Why() {
@@ -309,7 +309,7 @@ export function Why() {
               className="aspect-[4/3] w-full object-cover"
               style={{ objectPosition: p.pos }}
             />
-            <figcaption className="liquid-glass absolute bottom-4 left-4 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-light text-white/90">
+            <figcaption className="liquid-glass absolute bottom-4 left-4 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-normal text-white/90">
               {p.label}
             </figcaption>
           </figure>
@@ -325,7 +325,7 @@ export function Why() {
           {REASONS.map(([title, text], i) => (
             <li key={title} className="reveal border-t border-white/10 pt-5" style={{ ['--delay' as string]: `${i * 0.08}s` }}>
               <strong className="block text-base font-medium text-white">{title}</strong>
-              <span className="mt-1 block text-sm font-light leading-relaxed text-white/60">{text}</span>
+              <span className="mt-1 block text-sm font-normal leading-relaxed text-white/75">{text}</span>
             </li>
           ))}
         </ul>
@@ -361,7 +361,7 @@ export function Faq() {
         <div className="reveal">
           <Eyebrow>Before your test</Eyebrow>
           <H2 id="faq-title">Questions patients ask us.</H2>
-          <p className="mt-6 text-base font-light text-white/60">
+          <p className="mt-6 text-base font-normal text-white/75">
             Still unsure? Call{' '}
             <a href={`tel:${CLINIC.phones[1].tel}`} className="text-white underline underline-offset-4">
               {CLINIC.phones[1].label}
@@ -397,7 +397,7 @@ export function Faq() {
                   className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
                   inert={!isOpen}
                 >
-                  <p className="overflow-hidden pr-12 text-sm font-light leading-relaxed text-white/60 sm:text-base">
+                  <p className="overflow-hidden pr-12 text-sm font-normal leading-relaxed text-white/75 sm:text-base">
                     <span className="block pb-6">{f.a}</span>
                   </p>
                 </div>
@@ -413,7 +413,7 @@ export function Faq() {
 /* ------------------------------------------------------- Book & contact */
 
 const field =
-  'mt-2 block w-full rounded-2xl border border-white/25 bg-white/[0.04] px-4 py-3 text-base font-normal text-white placeholder:text-white/35 transition focus:border-white/70 focus:bg-white/[0.07] focus:outline-none'
+  'mt-2 block w-full rounded-2xl border border-white/25 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white placeholder:text-white/35 transition focus:border-white/70 focus:bg-white/[0.07] focus:outline-none'
 
 export function Contact({ service, setService }: { service: Service; setService: (s: Service) => void }) {
   const [sentUrl, setSentUrl] = useState<string | null>(null)
@@ -445,7 +445,7 @@ export function Contact({ service, setService }: { service: Service; setService:
             <div id="book-done" tabIndex={-1} className="outline-none">
               <Eyebrow>Almost done</Eyebrow>
               <H2>Press send in WhatsApp to finish your request.</H2>
-              <p className="mt-6 text-base font-light text-white/60">
+              <p className="mt-6 text-base font-normal text-white/75">
                 The clinic will reply to confirm a time. If WhatsApp didn’t open,{' '}
                 <a href={sentUrl} target="_blank" rel="noopener" className="text-white underline underline-offset-4">
                   open it here
@@ -504,10 +504,10 @@ export function Contact({ service, setService }: { service: Service; setService:
                 </select>
               </label>
               <label className="mt-5 block text-sm font-medium text-white/80">
-                Symptoms <span className="font-light text-white/50">(optional)</span>
+                Symptoms <span className="font-normal text-white/65">(optional)</span>
                 <textarea className={`${field} resize-y`} name="notes" rows={3} maxLength={500} />
               </label>
-              <label className="mt-6 flex items-start gap-3 text-sm font-light leading-relaxed text-white/70">
+              <label className="mt-6 flex items-start gap-3 text-sm font-normal leading-relaxed text-white/85">
                 <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 shrink-0 accent-white" />
                 <span>
                   I agree that Neuromed Medical Clinic may use these details to contact me about this appointment, as
@@ -525,14 +525,14 @@ export function Contact({ service, setService }: { service: Service; setService:
                 <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 Send request on WhatsApp
               </button>
-              <p className="mt-4 text-xs font-light text-white/50">
+              <p className="mt-4 text-xs font-normal text-white/65">
                 This opens WhatsApp with your request filled in. Press send to reach the clinic. No WhatsApp? Call{' '}
                 <a href={`tel:${CLINIC.phones[0].tel}`} className="text-white/80 underline underline-offset-2">
                   {CLINIC.phones[0].label}
                 </a>
                 .
               </p>
-              <p className="mt-6 rounded-2xl border border-amber-300/30 bg-amber-300/[0.06] px-4 py-3 text-sm font-light text-amber-100">
+              <p className="mt-6 rounded-2xl border border-amber-300/30 bg-amber-300/[0.06] px-4 py-3 text-sm font-normal text-amber-100">
                 Sudden weakness, a drooping face or slurred speech can be a stroke.{' '}
                 <a href="tel:112" className="font-medium text-white underline underline-offset-2">
                   Call 112
@@ -565,9 +565,9 @@ export function Contact({ service, setService }: { service: Service; setService:
               <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full">
                 <MapPin className="h-5 w-5 text-white" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <p className="mt-16 text-xs font-medium uppercase tracking-[0.18em] text-white/50">Visit us · Jabi, Abuja</p>
+              <p className="mt-16 text-xs font-medium uppercase tracking-[0.18em] text-white/65">Visit us · Jabi, Abuja</p>
               <p className="mt-3 text-lg font-medium leading-snug tracking-[-0.02em] text-white">{CLINIC.addressLine1}</p>
-              <p className="mt-1 text-sm font-light text-white/60">{CLINIC.addressLine2}</p>
+              <p className="mt-1 text-sm font-normal text-white/75">{CLINIC.addressLine2}</p>
               <span className="mt-6 inline-block text-sm font-medium text-white underline decoration-white/30 underline-offset-4 group-hover:decoration-white">
                 Open in Google Maps ↗
               </span>
@@ -576,10 +576,10 @@ export function Contact({ service, setService }: { service: Service; setService:
 
           <div className="reveal grid gap-6 sm:grid-cols-2">
             <div className="liquid-glass glass-panel rounded-[2rem] p-6">
-              <Phone className="h-5 w-5 text-white/70" strokeWidth={1.5} aria-hidden="true" />
-              <p className="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-white/50">Call</p>
+              <Phone className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
+              <p className="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-white/65">Call</p>
               {CLINIC.phones.map((p) => (
-                <a key={p.tel} href={`tel:${p.tel}`} className="mt-2 block text-lg font-normal text-white underline-offset-4 hover:underline">
+                <a key={p.tel} href={`tel:${p.tel}`} className="mt-2 block text-lg font-semibold text-white underline-offset-4 hover:underline">
                   {p.label}
                 </a>
               ))}
@@ -588,17 +588,17 @@ export function Contact({ service, setService }: { service: Service; setService:
               </a>
             </div>
             <div className="liquid-glass glass-panel rounded-[2rem] p-6">
-              <Clock className="h-5 w-5 text-white/70" strokeWidth={1.5} aria-hidden="true" />
-              <p className="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-white/50">Hours</p>
+              <Clock className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
+              <p className="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-white/65">Hours</p>
               <dl className="mt-2 space-y-1">
                 {CLINIC.hours.map((h) => (
                   <div key={h.days} className="flex justify-between gap-4 text-base text-white">
-                    <dt className="font-light text-white/70">{h.days}</dt>
+                    <dt className="font-normal text-white/85">{h.days}</dt>
                     <dd className="whitespace-nowrap tabular-nums">{h.time}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-sm font-light text-white/50">{CLINIC.hoursNote}</p>
+              <p className="mt-3 text-sm font-normal text-white/65">{CLINIC.hoursNote}</p>
             </div>
           </div>
         </div>
