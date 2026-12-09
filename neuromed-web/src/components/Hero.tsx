@@ -1,42 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Pause, Play, TriangleAlert } from 'lucide-react'
-import { HERO_VIDEO, WHATSAPP_URL } from '../data'
+import { ArrowRight, Pause, Phone, Play } from 'lucide-react'
+import { CLINIC, HERO_VIDEO } from '../data'
 import { Nav } from './Nav'
-
-const AVATARS = [
-  { src: '/img/av_elder.webp', alt: '' },
-  { src: '/img/av_woman.webp', alt: '' },
-  { src: '/img/av_parents.webp', alt: '' },
-  { src: '/img/av_man.webp', alt: '' },
-]
-
-// Nine squares arranged as a small triangle (rows of 1, 2, 3 … trimmed to 9).
-const TRIANGLE_DOTS = [
-  [8.75, 0],
-  [5.5, 4.5], [12, 4.5],
-  [2.25, 9], [8.75, 9], [15.25, 9],
-  [0, 13.5], [5.5, 13.5], [12, 13.5],
-] as const
-
-function TriangleIcon() {
-  return (
-    <span className="relative block h-5 w-5" aria-hidden="true">
-      {TRIANGLE_DOTS.map(([x, y], i) => (
-        <span key={i} className="absolute bg-white/60" style={{ left: x, top: y, width: 2.5, height: 2.5 }} />
-      ))}
-    </span>
-  )
-}
-
-function GridIcon() {
-  return (
-    <span className="grid w-max grid-cols-3 gap-[2px]" aria-hidden="true">
-      {Array.from({ length: 9 }, (_, i) => (
-        <span key={i} className={`h-1 w-1 rounded-[1px] ${i % 2 === 0 ? 'bg-white/60' : 'bg-white/0'}`} />
-      ))}
-    </span>
-  )
-}
 
 export function Hero() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -145,96 +110,54 @@ export function Hero() {
       <div
         id="content"
         tabIndex={-1}
-        className={`relative z-10 flex flex-1 outline-none flex-col justify-between px-5 pb-24 transition-opacity duration-500 sm:px-8 sm:pb-10 md:px-16 md:pb-14 lg:px-20 ${
+        className={`relative z-10 flex flex-1 outline-none flex-col justify-center px-5 pb-24 transition-opacity duration-500 sm:px-8 sm:pb-10 md:px-16 md:pb-14 lg:px-20 ${
           menuOpen ? 'pointer-events-none opacity-0 md:pointer-events-auto md:opacity-100' : 'opacity-100'
         }`}
       >
-        <div className="mt-10 max-w-2xl sm:mt-20 md:mt-28">
-          <div className="liquid-glass mb-5 inline-flex items-center gap-2.5 rounded-full px-3 py-1.5 sm:mb-6 sm:gap-3 sm:px-4 sm:py-2">
-            <span className="flex -space-x-2">
-              {AVATARS.map((a) => (
-                <img
-                  key={a.src}
-                  src={a.src}
-                  alt={a.alt}
-                  width={24}
-                  height={24}
-                  className="h-5 w-5 rounded-full border-2 border-white/20 object-cover sm:h-6 sm:w-6"
-                />
-              ))}
-            </span>
-            <span className="text-xs font-normal text-white/80 sm:text-sm">Neurology care for every age in Abuja</span>
-          </div>
-
+        <div className="max-w-4xl">
           <h1
-            className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl lg:text-7xl"
-            style={{ letterSpacing: '-0.045em' }}
+            className="text-[2.6rem] font-semibold leading-[0.98] text-white sm:text-6xl md:text-7xl lg:text-8xl"
+            style={{ letterSpacing: '-0.05em' }}
           >
             Answers for Your
             <br />
             Brain &amp; Nerves
           </h1>
 
-          <p className="mt-4 max-w-md text-sm font-normal text-white/85 sm:mt-5 sm:text-base md:text-lg">
-            Specialist neurology. EEG, EMG and nerve tests under one roof.
+          <p className="mt-5 max-w-md text-base font-medium text-white/85 sm:mt-6 md:text-lg">
+            Specialist neurology in Jabi, Abuja. Consultation, tests and treatment under one roof.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
             <a
               href="#book"
-              className="liquid-glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white transition duration-300 hover:bg-white/10 sm:px-7 sm:py-3.5"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink transition duration-300 hover:bg-white/85 sm:px-7"
             >
-              Book a Consultation
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              Book an Appointment
+              <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </a>
             <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener"
-              className="hidden text-sm font-normal text-white/85 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white sm:inline"
+              href={`tel:${CLINIC.phones[0].tel}`}
+              className="liquid-glass inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:bg-white/10 sm:px-7"
             >
-              or message us on WhatsApp
+              <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              Call Us
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="flex items-end gap-6 sm:gap-10 md:gap-16">
-            <button
-              type="button"
-              onClick={togglePause}
-              aria-label={paused ? 'Play background video' : 'Pause background video'}
-              className={`liquid-glass mb-1 h-9 w-9 shrink-0 items-center justify-center rounded-full transition duration-300 hover:bg-white/10 ${playing ? 'flex' : 'hidden'}`}
-            >
-              {paused ? (
-                <Play className="h-3.5 w-3.5 text-white/85" strokeWidth={1.75} aria-hidden="true" />
-              ) : (
-                <Pause className="h-3.5 w-3.5 text-white/85" strokeWidth={1.75} aria-hidden="true" />
-              )}
-            </button>
-            <div>
-              <TriangleIcon />
-              <p className="mt-3 text-xl font-semibold tracking-[-0.03em] text-white sm:text-2xl md:text-3xl">6 Days</p>
-              <p className="text-xs font-normal text-white/75 sm:text-sm">Open every week</p>
-            </div>
-            <div>
-              <GridIcon />
-              <p className="mt-3 text-xl font-semibold tracking-[-0.03em] text-white sm:text-2xl md:text-3xl">EEG · EMG · NCS</p>
-              <p className="text-xs font-normal text-white/75 sm:text-sm">Tested on-site</p>
-            </div>
-          </div>
-
-          <a
-            href="tel:112"
-            className="liquid-glass group flex max-w-sm items-start gap-3 rounded-2xl px-4 py-3 transition duration-300 hover:bg-white/10"
-          >
-            <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" strokeWidth={1.75} aria-hidden="true" />
-            <span className="text-xs font-normal leading-relaxed text-white/80 sm:text-sm">
-              <strong className="font-medium text-white">Sudden weakness, a drooping face or slurred speech?</strong> It may
-              be a stroke. <span className="font-medium text-white underline underline-offset-2">Call 112 now</span>, don’t book.
-            </span>
-          </a>
-        </div>
+        <button
+          type="button"
+          onClick={togglePause}
+          aria-label={paused ? 'Play background video' : 'Pause background video'}
+          className={`liquid-glass absolute bottom-24 right-5 h-9 w-9 items-center justify-center rounded-full transition duration-300 hover:bg-white/10 sm:right-8 md:bottom-10 md:right-16 lg:right-20 ${playing ? 'flex' : 'hidden'}`}
+        >
+          {paused ? (
+            <Play className="h-3.5 w-3.5 text-white/85" strokeWidth={1.75} aria-hidden="true" />
+          ) : (
+            <Pause className="h-3.5 w-3.5 text-white/85" strokeWidth={1.75} aria-hidden="true" />
+          )}
+        </button>
       </div>
     </section>
   )

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Activity, AlertTriangle, Brain, Check, Droplets, Footprints, Repeat, Zap, type LucideIcon } from 'lucide-react'
+import { Activity, AlertTriangle, ArrowUpRight, Brain, Check, Droplets, Footprints, Repeat, Zap, type LucideIcon } from 'lucide-react'
 import { Eyebrow } from './Sections'
 
 const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20'
@@ -235,13 +235,15 @@ const TICKER = ['Epilepsy', 'EEG', 'Stroke', 'Nerve conduction', 'Neuropathy', '
 
 export function Ticker() {
   const row = TICKER.map((t) => (
-    <span key={t} className="flex items-center gap-6 whitespace-nowrap pr-6 text-2xl font-semibold tracking-[-0.03em] text-white/85 sm:text-4xl">
+    <span key={t} className="flex items-center gap-6 whitespace-nowrap pr-6 text-4xl font-semibold italic tracking-[-0.04em] text-white sm:gap-10 sm:pr-10 sm:text-6xl">
       {t}
-      <span className="h-2 w-2 rounded-full bg-glow" />
+      <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full not-italic sm:h-16 sm:w-16">
+        <ArrowUpRight className="h-5 w-5 text-white/85 sm:h-7 sm:w-7" strokeWidth={1.5} />
+      </span>
     </span>
   ))
   return (
-    <div className="relative overflow-hidden border-y border-white/10 py-6 sm:py-8" aria-label="Conditions and tests we cover">
+    <div className="relative overflow-hidden border-b border-white/10 bg-ink py-7 sm:py-10" aria-label="Conditions and tests we cover">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-ink to-transparent" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink to-transparent" aria-hidden="true" />
       <div className="ticker flex w-max">

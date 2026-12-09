@@ -20,6 +20,7 @@ function App() {
         Skip to content
       </a>
       <Hero />
+      <Ticker />
       <main id="main" className="relative">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[60rem] bg-[radial-gradient(50%_40%_at_80%_10%,rgba(111,140,255,0.14),transparent_70%)]"
@@ -27,7 +28,6 @@ function App() {
         />
         <Intro />
         <BrainJourney />
-        <Ticker />
         <Signs />
         <Services onPick={setService} />
         <Epilepsy onPick={setService} />
