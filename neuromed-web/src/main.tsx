@@ -4,6 +4,7 @@ import './index.css'
 import { Hero } from './components/Hero'
 import { Band, Contact, Epilepsy, Faq, Intro, Services, Visit, Why } from './components/Sections'
 import { Footer, MobileBar } from './components/Footer'
+import { BrainJourney, Signs, Ticker } from './components/BrainJourney'
 import { SERVICE_OPTIONS } from './data'
 import { useReveal } from './useReveal'
 
@@ -25,6 +26,9 @@ function App() {
           aria-hidden="true"
         />
         <Intro />
+        <BrainJourney />
+        <Ticker />
+        <Signs />
         <Services onPick={setService} />
         <Epilepsy onPick={setService} />
         <Band />

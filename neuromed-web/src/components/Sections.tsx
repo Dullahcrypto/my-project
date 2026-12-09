@@ -42,7 +42,7 @@ const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20'
 
 export function Intro() {
   return (
-    <section aria-label="About Neuromed" className={`${wrap} py-24 md:py-36`}>
+    <section aria-label="About Neuromed" className={`${wrap} py-16 md:py-36`}>
       <p className="reveal max-w-5xl text-2xl font-normal leading-[1.3] tracking-[-0.03em] text-white sm:text-3xl md:text-[2.75rem]">
         Neuromed is a neurology clinic in Jabi, Abuja.{' '}
         <span className="text-white/75">
@@ -97,7 +97,7 @@ const SERVICES: { icon: LucideIcon; title: string; desc: string; option: Service
 
 export function Services({ onPick }: { onPick: (s: Service) => void }) {
   return (
-    <section id="services" aria-labelledby="services-title" className="relative py-20 md:py-28">
+    <section id="services" aria-labelledby="services-title" className="relative py-16 md:py-28">
       <div className={wrap}>
         <div className="reveal grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-end md:gap-16">
           <div>
@@ -107,14 +107,14 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
           <p className="max-w-md text-base font-normal leading-relaxed text-white/75 md:text-lg">
             Your test, your results and your treatment plan come from the same neurologist, in the same building.
           </p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55 sm:hidden">Swipe to see all six →</p>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:mt-16">
-          {SERVICES.map((s, i) => (
+        <ul className="reveal no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-16 lg:grid-cols-3">
+          {SERVICES.map((s) => (
             <li
               key={s.title}
-              className="reveal liquid-glass glass-panel flex flex-col rounded-3xl p-6 md:p-7"
-              style={{ ['--delay' as string]: `${(i % 3) * 0.08}s` }}
+              className="liquid-glass glass-panel flex w-[80%] shrink-0 snap-center flex-col rounded-3xl p-6 sm:w-auto md:p-7"
             >
               <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full">
                 <s.icon className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
@@ -150,7 +150,7 @@ const CONDITIONS = [
 
 export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
   return (
-    <section id="epilepsy" aria-labelledby="epilepsy-title" className={`${wrap} py-20 md:py-28`}>
+    <section id="epilepsy" aria-labelledby="epilepsy-title" className={`${wrap} py-16 md:py-28`}>
       <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
         <figure className="reveal relative overflow-hidden rounded-[2rem]">
           <img
@@ -249,7 +249,7 @@ const STEPS: { icon: LucideIcon; title: string; text: string }[] = [
 
 export function Visit() {
   return (
-    <section id="visit" aria-labelledby="visit-title" className={`${wrap} py-20 md:py-28`}>
+    <section id="visit" aria-labelledby="visit-title" className={`${wrap} py-16 md:py-28`}>
       <div className="reveal max-w-2xl">
         <Eyebrow>Your visit</Eyebrow>
         <H2 id="visit-title">From first symptom to a clear plan.</H2>
@@ -291,7 +291,7 @@ const STRIP = [
 
 export function Why() {
   return (
-    <section aria-labelledby="why-title" className={`${wrap} py-20 md:py-28`}>
+    <section aria-labelledby="why-title" className={`${wrap} py-16 md:py-28`}>
       <div className="grid gap-4 sm:grid-cols-3">
         {STRIP.map((p, i) => (
           <figure
@@ -356,7 +356,7 @@ const FAQS = [
 export function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <section id="faq" aria-labelledby="faq-title" className={`${wrap} py-20 md:py-28`}>
+    <section id="faq" aria-labelledby="faq-title" className={`${wrap} py-16 md:py-28`}>
       <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
         <div className="reveal">
           <Eyebrow>Before your test</Eyebrow>
@@ -438,7 +438,7 @@ export function Contact({ service, setService }: { service: Service; setService:
   }
 
   return (
-    <section id="contact" aria-label="Book and contact" className={`${wrap} py-20 md:py-28`}>
+    <section id="contact" aria-label="Book and contact" className={`${wrap} py-16 md:py-28`}>
       <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
         <div id="book" className="reveal liquid-glass glass-panel scroll-mt-6 rounded-[2rem] p-6 sm:p-10">
           {sentUrl ? (
