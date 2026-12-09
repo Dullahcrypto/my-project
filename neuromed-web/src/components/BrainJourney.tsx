@@ -243,9 +243,9 @@ export function Ticker() {
     </span>
   ))
   return (
-    <div className="relative overflow-hidden border-b border-white/10 bg-ink py-7 sm:py-10" aria-label="Conditions and tests we cover">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-ink to-transparent" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink to-transparent" aria-hidden="true" />
+    <div className="relative overflow-hidden border-y border-white/10 bg-ink/40 py-7 backdrop-blur-md sm:py-10" aria-label="Conditions and tests we cover">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-ink/80 to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink/80 to-transparent" aria-hidden="true" />
       <div className="ticker flex w-max">
         <div className="flex">{row}</div>
         <div className="flex" aria-hidden="true">{row}</div>

@@ -2,6 +2,8 @@ import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { Hero } from './components/Hero'
+import { BackgroundVideo } from './components/BackgroundVideo'
+import { PhotoStack } from './components/PhotoStack'
 import { Band, Contact, Epilepsy, Faq, Intro, Services, Visit, Why } from './components/Sections'
 import { Footer, MobileBar } from './components/Footer'
 import { BrainJourney, Signs, Ticker } from './components/BrainJourney'
@@ -19,7 +21,9 @@ function App() {
       >
         Skip to content
       </a>
+      <BackgroundVideo />
       <Hero />
+      <PhotoStack />
       <Ticker />
       <main id="main" className="relative">
         <div
