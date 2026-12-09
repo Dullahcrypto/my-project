@@ -3,6 +3,9 @@
 [build]
   command = "cd ../neuromed-web && npm ci && npm run build"
   publish = "../neuromed-web/dist"
+  # Netlify skips a build when nothing changed in the base directory; also
+  # count changes in neuromed-web/, where the site now lives.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../neuromed-web ../netlify.toml"
 
 [build.environment]
   NODE_VERSION = "22"
