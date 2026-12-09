@@ -33,3 +33,10 @@ npm run build      # production files in dist/
 ## Change clinic details
 
 Edit `src/data.ts`. The booking form sends a WhatsApp message to `CLINIC.whatsapp`.
+
+## Background video
+
+`npm run build` first runs `scripts/prepare-video.mjs`, which downloads the hero video and makes
+small copies in `public/video/` (540p for phones, 1080p for desktop, plus a poster frame).
+The page loads the video only after everything else, preferring those copies and falling back
+to the original URL if they are missing. If the download fails, the build still succeeds.

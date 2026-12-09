@@ -26,9 +26,34 @@ export function BackgroundVideo() {
     video.setAttribute('webkit-playsinline', '')
 
     const tryPlay = () => {
-      if (!video.paused || video.dataset.userPaused) return
+      if (!video.src || !video.paused || video.dataset.userPaused) return
       video.play().catch(() => {})
     }
+
+    // Load the video only after the page itself has loaded, so it never
+    // competes with text, images and fonts. Prefer the small copies made at
+    // build time (a phone gets a much lighter file); if they are missing,
+    // fall back to the original URL.
+    const phone = window.matchMedia('(max-width: 767px)').matches
+    const local = phone ? '/video/hero-mobile.mp4' : '/video/hero-desktop.mp4'
+    const onError = () => {
+      if (video.src.endsWith(local)) {
+        video.src = HERO_VIDEO
+        video.load()
+        tryPlay()
+      }
+    }
+    video.addEventListener('error', onError)
+    const start = () => {
+      video.preload = 'auto'
+      video.src = local
+      video.load()
+      tryPlay()
+    }
+    const idle = (cb: () => void) =>
+      'requestIdleCallback' in window ? window.requestIdleCallback(cb, { timeout: 1500 }) : globalThis.setTimeout(cb, 300)
+    if (document.readyState === 'complete') idle(start)
+    else window.addEventListener('load', () => idle(start), { once: true })
     // Once it is playing, stop listening to every touch and scroll.
     const onPlaying = () => {
       window.removeEventListener('touchstart', tryPlay)
@@ -43,6 +68,7 @@ export function BackgroundVideo() {
     window.addEventListener('scroll', tryPlay, { passive: true })
     return () => {
       video.removeEventListener('canplay', tryPlay)
+      video.removeEventListener('error', onError)
       document.removeEventListener('visibilitychange', onVisible)
       window.removeEventListener('touchstart', tryPlay)
       window.removeEventListener('scroll', tryPlay)
@@ -111,19 +137,18 @@ export function BackgroundVideo() {
         />
         <video
           ref={videoRef}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 md:will-change-transform ${playing ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 h-full w-full object-cover md:will-change-transform`}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="none"
+          poster="/video/hero-poster.webp"
           disablePictureInPicture
           disableRemotePlayback
           onPlaying={() => setPlaying(true)}
           tabIndex={-1}
-        >
-          <source src={HERO_VIDEO} type="video/mp4" />
-        </video>
+        />
         {/* Veil: light over the first screen, darker as you read on. */}
         <div ref={veilRef} className="absolute inset-0 bg-ink" style={{ opacity: 0.15 }} />
         {/* Side shading so the headline stays readable over any frame. */}

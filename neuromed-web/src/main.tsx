@@ -1,5 +1,6 @@
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@fontsource-variable/inter/wght.css'
 import './index.css'
 import { Hero } from './components/Hero'
 import { BackgroundVideo } from './components/BackgroundVideo'

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Activity, AlertTriangle, ArrowUpRight, Brain, Check, Droplets, Footprints, Repeat, Zap, type LucideIcon } from 'lucide-react'
 import { Eyebrow } from './Sections'
+import { SplitWords } from './SplitWords'
 
 const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20'
 
@@ -197,7 +198,7 @@ export function BrainJourney() {
         <div className="reveal max-w-3xl">
           <Eyebrow>From brain to muscle</Eyebrow>
           <h2 id="journey-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
-            Your nervous system, and how we test every part of it.
+            <SplitWords text="Your nervous system, and how we test every part of it." />
           </h2>
         </div>
 
@@ -217,7 +218,7 @@ export function BrainJourney() {
               </div>
               <div className={`reveal flex flex-col justify-center ${i % 2 ? 'md:order-1 md:items-end md:text-right' : ''}`} style={{ ['--delay' as string]: '0.12s' }}>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-glow">{s.label}</p>
-                <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-3xl">{s.title}</h3>
+                <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-3xl"><SplitWords text={s.title} /></h3>
                 <p className="mt-4 max-w-md text-base leading-relaxed text-white/75">{s.text}</p>
                 <p className="mt-4 max-w-md border-l-2 border-glow/70 pl-4 text-sm font-semibold text-white md:text-base">{s.test}</p>
               </div>
@@ -271,7 +272,7 @@ export function Signs() {
       <div className="reveal max-w-3xl">
         <Eyebrow>When to see a neurologist</Eyebrow>
         <h2 id="signs-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
-          Signs worth checking with a specialist.
+          <SplitWords text="Signs worth checking with a specialist." />
         </h2>
       </div>
       <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:mt-14 lg:grid-cols-3">

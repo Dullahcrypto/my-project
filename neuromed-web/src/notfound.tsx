@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Phone } from 'lucide-react'
+import '@fontsource-variable/inter/wght.css'
 import './index.css'
 import { PageShell } from './components/PageShell'
 import { Eyebrow } from './components/Sections'

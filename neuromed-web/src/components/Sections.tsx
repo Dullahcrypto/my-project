@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { CLINIC, SERVICE_OPTIONS, WHATSAPP_URL } from '../data'
+import { SplitWords } from './SplitWords'
 
 type Service = (typeof SERVICE_OPTIONS)[number]
 
@@ -31,7 +32,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 function H2({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <h2 id={id} className="text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
-      {children}
+      {typeof children === 'string' ? <SplitWords text={children} /> : children}
     </h2>
   )
 }
@@ -224,7 +225,7 @@ export function Band() {
             className="text-3xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl"
             style={{ letterSpacing: '-0.045em' }}
           >
-            Fewer seizures. More school days, work days and family days.
+            <SplitWords text="Fewer seizures. More school days, work days and family days." />
           </h2>
         </div>
         <a

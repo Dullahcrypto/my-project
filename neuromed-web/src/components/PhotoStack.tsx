@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Eyebrow } from './Sections'
+import { SplitWords } from './SplitWords'
 
 const PHOTOS = [
   { src: '/img/stack_hijab.webp', alt: 'A young doctor in a hijab wearing a stethoscope', label: 'Specialist care', pos: '50% 20%', w: 800, h: 1000 },
@@ -29,7 +30,6 @@ export function PhotoStack() {
   const cardRefs = useRef<(HTMLElement | null)[]>([])
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let ticking = false
     const n = PHOTOS.length
     // Measure once (and on resize), so scrolling only does arithmetic.
@@ -59,10 +59,8 @@ export function PhotoStack() {
         // Cards underneath sink back a little as new ones land on top.
         const above = Math.min(Math.max(progress * (n - 0.6) - i, 0), n)
         const scale = 1 - Math.min(above, 3) * 0.035
-        card.style.transform = reduce
-          ? `rotate(${r}deg)`
-          : `translate3d(${x}px, ${y}vh, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`
-        card.style.opacity = reduce ? '1' : String(Math.min(ease * 1.4, 1))
+        card.style.transform = `translate3d(${x}px, ${y}vh, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`
+        card.style.opacity = String(Math.min(ease * 1.4, 1))
       })
     }
     const onScroll = () => {
@@ -90,11 +88,11 @@ export function PhotoStack() {
   return (
     <section ref={sectionRef} aria-labelledby="people-title" className="relative h-[340svh]">
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden">
-        <div className="mx-auto w-full max-w-7xl px-5 pt-16 sm:px-8 md:px-16 md:pt-24 lg:px-20">
+        <div className="reveal mx-auto w-full max-w-7xl px-5 pt-16 sm:px-8 md:px-16 md:pt-24 lg:px-20">
           <Eyebrow>Who we care for</Eyebrow>
           <div className="grid gap-4 md:grid-cols-[1.1fr_1fr] md:items-end md:gap-16">
             <h2 id="people-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
-              Every age. Every family in Abuja.
+              <SplitWords text="Every age. Every family in Abuja." />
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-white/80 sm:text-base">
               A child with seizures. A parent after a stroke. A grandparent with numb feet or a failing memory. Neurology

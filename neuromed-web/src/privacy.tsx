@@ -1,5 +1,6 @@
 import { StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@fontsource-variable/inter/wght.css'
 import './index.css'
 import { PageShell } from './components/PageShell'
 import { Eyebrow } from './components/Sections'
@@ -83,8 +84,7 @@ function Privacy() {
 
       <H>Third-party services on this website</H>
       <P>
-        This website loads its fonts from Google Fonts, the homepage background video from a content delivery network, and
-        the map link opens Google Maps. These services may receive your IP address when you use them. We do not use
+        The homepage background video may load from a content delivery network, and the map link opens Google Maps. These services may receive your IP address when you use them. We do not use
         advertising or tracking cookies.
       </P>
 
