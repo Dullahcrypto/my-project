@@ -1,0 +1,38 @@
+// Clinic facts in one place, so a phone number or opening time is changed once.
+export const CLINIC = {
+  name: 'Neuromed Medical Clinic',
+  shortName: 'Neuromed Clinic',
+  whatsapp: '2348131026221',
+  phones: [
+    { tel: '+2348131026221', label: '0813 102 6221' },
+    { tel: '+2348100070670', label: '0810 007 0670' },
+  ],
+  addressLine1: '2nd Floor, Annex Building, Arewa Specialist Hospital & Diagnostics Centre',
+  addressLine2: 'Plot 645, Alex Ekwueme Way, opposite Jabi Lake, Jabi, Abuja',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Arewa+Specialist+Hospital+Jabi+Abuja',
+  hours: [
+    { days: 'Mon – Fri', time: '9:00 – 19:00' },
+    { days: 'Saturday', time: '10:00 – 14:00' },
+  ],
+  hoursNote: 'Special consults by appointment',
+}
+
+export const WHATSAPP_URL = `https://wa.me/${CLINIC.whatsapp}`
+
+export const HERO_VIDEO =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260715_082433_69699cf8-444b-4484-93cc-053e57896dfd.mp4'
+
+export const NAV_LINKS = [
+  { href: '/#top', label: 'Home' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#epilepsy', label: 'Epilepsy Care' },
+]
+
+export const SERVICE_OPTIONS = [
+  'Neurology consultation',
+  'EEG / Video EEG',
+  'EMG',
+  'Nerve conduction study',
+  'Seizure & epilepsy review',
+  'Stroke follow-up',
+] as const
