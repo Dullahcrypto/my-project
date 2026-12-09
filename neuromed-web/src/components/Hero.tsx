@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, TriangleAlert } from 'lucide-react'
+import { ArrowRight, Pause, Play, TriangleAlert } from 'lucide-react'
 import { HERO_VIDEO, WHATSAPP_URL } from '../data'
 import { Nav } from './Nav'
 
@@ -42,19 +42,54 @@ export function Hero() {
   const [menuOpen, setMenuOpen] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
 
-  // Respect "reduce motion": keep the first frame instead of looping footage.
+  const [playing, setPlaying] = useState(false)
+  const [paused, setPaused] = useState(false)
+
+  // Phones only autoplay a video that is muted *as an HTML attribute* when it
+  // loads, and React sets `muted` only as a property. So set both by hand,
+  // then start playback, and try again on the first touch or when the tab
+  // comes back (iOS Low Power Mode and data savers can refuse the first try).
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const apply = () => {
-      const video = videoRef.current
-      if (!video) return
-      if (media.matches) video.pause()
-      else video.play().catch(() => {})
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    video.defaultMuted = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    video.setAttribute('webkit-playsinline', '')
+
+    const tryPlay = () => {
+      if (!video.paused || video.dataset.userPaused) return
+      video.play().catch(() => {})
     }
-    apply()
-    media.addEventListener('change', apply)
-    return () => media.removeEventListener('change', apply)
+    tryPlay()
+    const onVisible = () => document.visibilityState === 'visible' && tryPlay()
+    video.addEventListener('canplay', tryPlay)
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('touchstart', tryPlay, { passive: true })
+    window.addEventListener('scroll', tryPlay, { passive: true })
+    return () => {
+      video.removeEventListener('canplay', tryPlay)
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('touchstart', tryPlay)
+      window.removeEventListener('scroll', tryPlay)
+    }
   }, [])
+
+  // A pause button, so anyone who finds the motion distracting can stop it.
+  const togglePause = () => {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) {
+      delete video.dataset.userPaused
+      video.play().catch(() => {})
+      setPaused(false)
+    } else {
+      video.dataset.userPaused = '1'
+      video.pause()
+      setPaused(true)
+    }
+  }
 
   // Close the menu with Escape, and stop the page scrolling under it.
   useEffect(() => {
@@ -81,16 +116,20 @@ export function Hero() {
       />
       <video
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
-        src={HERO_VIDEO}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing ? 'opacity-100' : 'opacity-0'}`}
         autoPlay
         loop
         muted
         playsInline
         preload="auto"
+        disablePictureInPicture
+        disableRemotePlayback
+        onPlaying={() => setPlaying(true)}
         aria-hidden="true"
         tabIndex={-1}
-      />
+      >
+        <source src={HERO_VIDEO} type="video/mp4" />
+      </video>
       {/* Gentle shading so white text stays readable over any frame. */}
       <div
         className="absolute inset-0"
@@ -110,7 +149,7 @@ export function Hero() {
           menuOpen ? 'pointer-events-none opacity-0 md:pointer-events-auto md:opacity-100' : 'opacity-100'
         }`}
       >
-        <div className="mt-14 max-w-2xl sm:mt-20 md:mt-28">
+        <div className="mt-10 max-w-2xl sm:mt-20 md:mt-28">
           <div className="liquid-glass mb-5 inline-flex items-center gap-2.5 rounded-full px-3 py-1.5 sm:mb-6 sm:gap-3 sm:px-4 sm:py-2">
             <span className="flex -space-x-2">
               {AVATARS.map((a) => (
@@ -152,7 +191,7 @@ export function Hero() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener"
-              className="text-sm font-normal text-white/85 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
+              className="hidden text-sm font-normal text-white/85 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white sm:inline"
             >
               or message us on WhatsApp
             </a>
@@ -161,6 +200,18 @@ export function Hero() {
 
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex items-end gap-6 sm:gap-10 md:gap-16">
+            <button
+              type="button"
+              onClick={togglePause}
+              aria-label={paused ? 'Play background video' : 'Pause background video'}
+              className={`liquid-glass mb-1 h-9 w-9 shrink-0 items-center justify-center rounded-full transition duration-300 hover:bg-white/10 ${playing ? 'flex' : 'hidden'}`}
+            >
+              {paused ? (
+                <Play className="h-3.5 w-3.5 text-white/85" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <Pause className="h-3.5 w-3.5 text-white/85" strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </button>
             <div>
               <TriangleIcon />
               <p className="mt-3 text-xl font-semibold tracking-[-0.03em] text-white sm:text-2xl md:text-3xl">6 Days</p>
