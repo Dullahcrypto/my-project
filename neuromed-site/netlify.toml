@@ -1,0 +1,8 @@
+# Netlify: if the project's base directory is set to neuromed-site/, build and
+# publish the React site in ../neuromed-web instead. The old static files stay here.
+[build]
+  command = "cd ../neuromed-web && npm ci && npm run build"
+  publish = "../neuromed-web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"

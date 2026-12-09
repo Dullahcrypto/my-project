@@ -1,0 +1,8 @@
+# Netlify: build the React site in neuromed-web/ (used when the project's base directory is the repo root).
+[build]
+  base = "neuromed-web"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
