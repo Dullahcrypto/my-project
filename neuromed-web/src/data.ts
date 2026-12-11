@@ -30,9 +30,13 @@ export const NAV_LINKS = [
 
 export const SERVICE_OPTIONS = [
   'Neurology consultation',
+  'Internal medicine evaluation',
+  'Neurosurgery (visiting)',
   'EEG / Video EEG',
-  'EMG',
-  'Nerve conduction study',
+  'Nerve conduction study / EMG',
+  'Laboratory tests',
+  'Therapeutic procedure',
+  'Home / in-hospital EEG, NCS or EMG',
   'Seizure & epilepsy review',
   'Stroke follow-up',
 ] as const

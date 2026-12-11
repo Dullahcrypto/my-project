@@ -1,23 +1,21 @@
 import { useState, type ReactNode } from 'react'
 import {
   Activity,
-  Brain,
   CalendarCheck,
-  Cable,
   Clock,
-  HeartPulse,
+  House,
   MapPin,
   MessageCircle,
   Phone,
   Pill,
   Plus,
   Stethoscope,
-  Zap,
+  Syringe,
   type LucideIcon,
 } from 'lucide-react'
 import { CLINIC, SERVICE_OPTIONS, WHATSAPP_URL } from '../data'
 import { SplitWords } from './SplitWords'
-import { BloodFlow, EegTrace, MuscleResponse, NerveSignal, NeuronNet, Pills } from './BrainJourney'
+import { BloodFlow, EegTrace, NerveSignal, NeuronNet } from './BrainJourney'
 
 type Service = (typeof SERVICE_OPTIONS)[number]
 
@@ -58,48 +56,76 @@ export function Intro() {
 
 /* ------------------------------------------------------------- Services */
 
-const SERVICES: { icon: LucideIcon; title: string; desc: string; option: Service; visual: ReactNode }[] = [
+type ServiceItem = { name: string; detail?: string }
+
+const SERVICE_GROUPS: {
+  icon: LucideIcon
+  title: string
+  desc: string
+  option: Service
+  visual: ReactNode
+  items: ServiceItem[]
+}[] = [
+  {
+    icon: Stethoscope,
+    title: 'Clinical services',
+    desc: 'See a specialist who examines you, explains what is going on and plans your care.',
+    option: 'Neurology consultation',
+    visual: <NeuronNet />,
+    items: [
+      {
+        name: 'Comprehensive neurology evaluation',
+        detail: 'Stroke management, comprehensive epilepsy care, brain and spinal cord inflammation, spine disorders',
+      },
+      { name: 'Internal medicine evaluation' },
+      { name: 'Neurosurgery', detail: 'Visiting consultant' },
+    ],
+  },
   {
     icon: Activity,
-    title: 'EEG & Video EEG',
-    desc: 'Records the brain’s electrical activity to diagnose seizures, epilepsy and other brain disorders. Video EEG captures an episode as it happens.',
+    title: 'Diagnostic services',
+    desc: 'Tests done here, read by the neurologist who treats you.',
     option: 'EEG / Video EEG',
     visual: <EegTrace />,
+    items: [
+      { name: 'EEG', detail: 'Routine, video, long-term and sleep EEG' },
+      { name: 'Nerve conduction studies' },
+      { name: 'Electromyography (EMG)' },
+      {
+        name: 'Comprehensive laboratory',
+        detail: 'Hormonal assays, haematology, chemical pathology, microbiology',
+      },
+    ],
   },
   {
-    icon: Zap,
-    title: 'Electromyography (EMG)',
-    desc: 'Shows how your muscles respond to nerve signals, to find the cause of weakness, cramps or muscle wasting.',
-    option: 'EMG',
-    visual: <MuscleResponse />,
-  },
-  {
-    icon: Cable,
-    title: 'Nerve conduction studies',
-    desc: 'Measures how fast signals travel along your nerves, showing whether there is nerve damage and how far it goes. Useful for numbness and tingling.',
-    option: 'Nerve conduction study',
-    visual: <NerveSignal />,
-  },
-  {
-    icon: Brain,
-    title: 'Seizure & epilepsy control',
-    desc: 'Accurate diagnosis, the right medication and regular follow-up until seizures are under control.',
-    option: 'Seizure & epilepsy review',
-    visual: <NeuronNet />,
-  },
-  {
-    icon: HeartPulse,
-    title: 'Stroke management',
-    desc: 'Assessment, prevention of a second stroke, and recovery follow-up for patients and their families.',
-    option: 'Stroke follow-up',
+    icon: Syringe,
+    title: 'Therapeutic interventions',
+    desc: 'Procedures and treatments given by neurology specialists.',
+    option: 'Therapeutic procedure',
     visual: <BloodFlow />,
+    items: [
+      { name: 'Lumbar puncture' },
+      { name: 'Nerve blocks' },
+      { name: 'Pain management' },
+      { name: 'Botox', detail: 'For migraine, spasticity and dystonia' },
+      { name: 'Intravenous immunoglobulin (IVIG)' },
+      { name: 'IV steroid pulse therapy' },
+      { name: 'Plasma exchange (plasmapheresis)' },
+      { name: 'Trigger point injections' },
+    ],
   },
   {
-    icon: Pill,
-    title: 'In-house pharmacy',
-    desc: 'Collect your neurology medication before you leave, instead of searching pharmacies across Abuja.',
-    option: 'Neurology consultation',
-    visual: <Pills />,
+    icon: House,
+    title: 'Portable / home services',
+    desc: 'When the patient cannot come to us, the test comes to them.',
+    option: 'Home / in-hospital EEG, NCS or EMG',
+    visual: <NerveSignal />,
+    items: [
+      { name: 'Home EEG' },
+      { name: 'ICU EEG monitoring' },
+      { name: 'In-home / in-hospital EEG' },
+      { name: 'In-home / in-hospital NCS and EMG' },
+    ],
   },
 ]
 
@@ -113,34 +139,48 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
             <H2 id="services-title">Neurology services, all on site.</H2>
           </div>
           <p className="max-w-md text-base font-normal leading-relaxed text-white/75 md:text-lg">
-            Your test, your results and your treatment plan come from the same neurologist, in the same building.
+            Clinical care, diagnostic tests, therapeutic interventions, and tests at home or in hospital.
           </p>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55 sm:hidden">Swipe to see all six →</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55 sm:hidden">Swipe to see all four →</p>
         </div>
 
-        <ul className="reveal no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-16 lg:grid-cols-3">
-          {SERVICES.map((s) => (
+        <ul className="reveal no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory items-start gap-3 sm:items-stretch overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-16">
+          {SERVICE_GROUPS.map((g, i) => (
             <li
-              key={s.title}
-              className="liquid-glass glass-panel flex w-[84%] shrink-0 snap-center flex-col overflow-hidden rounded-3xl sm:w-auto"
+              key={g.title}
+              className="liquid-glass glass-panel flex w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-3xl sm:w-auto"
             >
-              <div className="anim-zone relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent">
-                {s.visual}
+              <div className="anim-zone relative aspect-[16/8] overflow-hidden border-b border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent">
+                {g.visual}
                 <span className="liquid-glass absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full">
-                  <s.icon className="h-5 w-5 text-white/90" strokeWidth={1.75} aria-hidden="true" />
+                  <g.icon className="h-5 w-5 text-white/90" strokeWidth={1.75} aria-hidden="true" />
                 </span>
+                <span className="absolute right-4 top-4 text-xs font-semibold tabular-nums text-white/60">0{i + 1}</span>
               </div>
-              <div className="flex flex-1 flex-col p-6 md:p-7">
-              <h3 className="text-lg font-semibold tracking-[-0.02em] text-white">{s.title}</h3>
-              <p className="mt-2 flex-1 text-sm font-normal leading-relaxed text-white/75">{s.desc}</p>
-              <a
-                href="#book"
-                onClick={() => onPick(s.option)}
-                className="mt-6 inline-flex w-max items-center gap-1.5 text-sm font-medium text-white/80 underline decoration-white/25 underline-offset-4 transition hover:text-white hover:decoration-white"
-              >
-                Book this
-                <span className="sr-only">: {s.title}</span>
-              </a>
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <h3 className="text-xl font-semibold tracking-[-0.02em] text-white md:text-2xl">{g.title}</h3>
+                <p className="mt-2 text-sm font-normal leading-relaxed text-white/70">{g.desc}</p>
+                <ul className="mt-5 flex-1 space-y-3 border-t border-white/10 pt-5">
+                  {g.items.map((it) => (
+                    <li key={it.name} className="flex gap-3">
+                      <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-glow" aria-hidden="true" />
+                      <span>
+                        <span className="block text-[0.95rem] font-semibold text-white">{it.name}</span>
+                        {it.detail && (
+                          <span className="mt-0.5 block text-sm font-normal leading-snug text-white/65">{it.detail}</span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#book"
+                  onClick={() => onPick(g.option)}
+                  className="mt-7 inline-flex w-max items-center gap-1.5 text-sm font-semibold text-white/85 underline decoration-white/25 underline-offset-4 transition hover:text-white hover:decoration-white"
+                >
+                  Book this
+                  <span className="sr-only">: {g.title}</span>
+                </a>
               </div>
             </li>
           ))}
