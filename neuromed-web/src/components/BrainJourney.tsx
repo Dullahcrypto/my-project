@@ -17,7 +17,7 @@ const LINKS: [number, number][] = [
   [0, 1], [1, 2], [2, 3], [0, 4], [1, 5], [2, 5], [4, 5], [5, 6], [3, 6], [4, 7], [8, 7], [7, 9], [6, 9], [6, 10], [8, 4], [5, 7],
 ]
 
-function NeuronNet() {
+export function NeuronNet() {
   return (
     <svg viewBox="0 0 330 260" className="h-full w-full" aria-hidden="true">
       <defs>
@@ -61,7 +61,7 @@ function eegPath(seed: number, spikes: boolean) {
 }
 const EEG = [0, 1, 2, 3].map((i) => eegPath(i * 1.7, i === 1 || i === 2))
 
-function EegTrace() {
+export function EegTrace() {
   return (
     <svg viewBox="0 0 400 260" className="h-full w-full" aria-hidden="true" preserveAspectRatio="none">
       {EEG.map((d, i) => (
@@ -79,7 +79,7 @@ function EegTrace() {
 
 // A nerve, with signals travelling along it.
 const NERVE = 'M20 200 C 80 200, 90 80, 160 90 S 225 200, 270 150 S 295 60, 310 40'
-function NerveSignal() {
+export function NerveSignal() {
   return (
     <svg viewBox="0 0 330 240" className="h-full w-full" aria-hidden="true">
       <path d={NERVE} fill="none" stroke="white" strokeOpacity="0.12" strokeWidth="14" strokeLinecap="round" />
@@ -113,7 +113,7 @@ function emgPath() {
 }
 const EMG = emgPath()
 
-function MuscleResponse() {
+export function MuscleResponse() {
   return (
     <svg viewBox="0 0 320 240" className="h-full w-full" aria-hidden="true">
       {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -130,6 +130,46 @@ function MuscleResponse() {
           <path d={EMG} fill="none" stroke="#c7d3ff" strokeWidth="1.4" />
         </g>
       </g>
+    </svg>
+  )
+}
+
+// Blood flowing through a vessel toward the brain (stroke care).
+const VESSEL = 'M-10 190 C 60 190, 90 130, 150 130 S 240 70, 340 60'
+export function BloodFlow() {
+  return (
+    <svg viewBox="0 0 330 240" className="h-full w-full" aria-hidden="true">
+      <path d={VESSEL} fill="none" stroke="#ff8a8a" strokeOpacity="0.14" strokeWidth="26" strokeLinecap="round" />
+      <path d={VESSEL} fill="none" stroke="#ffb4b4" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="3 8" />
+      {[0, 0.6, 1.2, 1.8, 2.4].map((d) => (
+        <ellipse key={d} rx="7" ry="4.5" fill="#ff7a7a" opacity="0.85">
+          <animateMotion dur="3s" begin={`${d}s`} repeatCount="indefinite" rotate="auto" path={VESSEL} />
+        </ellipse>
+      ))}
+      <circle cx="285" cy="62" r="34" fill="none" stroke="white" strokeOpacity="0.25" strokeDasharray="4 6" className="anim-pulse" style={{ transformOrigin: '285px 62px' }} />
+    </svg>
+  )
+}
+
+// Capsules gently floating (in-house pharmacy).
+export function Pills() {
+  const pills = [
+    { x: 70, y: 90, r: -25, d: 0 },
+    { x: 170, y: 140, r: 20, d: 0.4 },
+    { x: 250, y: 80, r: -10, d: 0.8 },
+    { x: 120, y: 175, r: 35, d: 1.2 },
+  ]
+  return (
+    <svg viewBox="0 0 330 240" className="h-full w-full" aria-hidden="true">
+      {pills.map((p, i) => (
+        <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.r})`}>
+          <g className="anim-float" style={{ animationDelay: `${p.d}s` }}>
+            <rect x="-34" y="-13" width="68" height="26" rx="13" fill="white" fillOpacity="0.9" />
+            <rect x="0" y="-13" width="34" height="26" rx="13" fill="#6f8cff" />
+            <rect x="0" y="-13" width="10" height="26" fill="#6f8cff" />
+          </g>
+        </g>
+      ))}
     </svg>
   )
 }
@@ -193,7 +233,7 @@ const STEPS: { label: string; title: string; text: string; test: string; visual:
 
 export function BrainJourney() {
   return (
-    <section aria-labelledby="journey-title" className="relative py-16 md:py-28">
+    <section aria-labelledby="journey-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
         <div className="reveal max-w-3xl">
           <Eyebrow>From brain to muscle</Eyebrow>

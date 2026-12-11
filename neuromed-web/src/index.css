@@ -116,11 +116,11 @@ body {
 .is-in .hero-fade { opacity: 1; transform: none; }
 
 /* Brain-section animations: paused until their panel scrolls into view. */
-.anim-fire, .anim-pulse, .anim-breathe, .anim-scroll, .anim-contract, .anim-tick {
+.anim-fire, .anim-pulse, .anim-breathe, .anim-scroll, .anim-contract, .anim-tick, .anim-float {
   animation-play-state: paused;
 }
 .anim-on .anim-fire, .anim-on .anim-pulse, .anim-on .anim-breathe, .anim-on .anim-scroll,
-.anim-on .anim-contract, .anim-on .anim-tick {
+.anim-on .anim-contract, .anim-on .anim-tick, .anim-on .anim-float {
   animation-play-state: running;
 }
 
@@ -157,6 +157,12 @@ body {
   60% { transform: scaleX(0.9); }
 }
 .anim-contract { animation: contract 2s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.anim-float { animation: float 3.2s ease-in-out infinite; }
 
 @keyframes tick-in {
   from { opacity: 0; transform: translateY(14px) scale(0.97); }

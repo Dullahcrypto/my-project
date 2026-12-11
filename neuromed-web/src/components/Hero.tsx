@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Phone } from 'lucide-react'
-import { CLINIC } from '../data'
 import { Nav } from './Nav'
 import { SplitWords } from './SplitWords'
 
@@ -35,35 +33,21 @@ export function Hero() {
         }`}
       >
         <div className={`hero-in max-w-4xl ${loaded ? 'is-in' : ''}`}>
+          <p className="hero-fade mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-white/80 sm:mb-6 sm:text-sm">
+            Neurology clinic · Jabi, Abuja
+          </p>
           <h1
-            className="text-[2.6rem] font-semibold leading-[0.98] text-white sm:text-6xl md:text-7xl lg:text-8xl"
+            className="text-[2.9rem] font-semibold leading-[0.95] text-white sm:text-6xl md:text-7xl lg:text-8xl"
             style={{ letterSpacing: '-0.05em' }}
           >
-            <SplitWords text="Answers for Your" step={0.07} />
+            <SplitWords text="Neuromed" step={0.07} />
             <br />
-            <SplitWords text="Brain & Nerves" step={0.07} offset={3} />
+            <SplitWords text="Medical Clinic" step={0.07} offset={1} />
           </h1>
 
-          <p className="hero-fade mt-5 max-w-md text-base font-medium text-white/85 sm:mt-6 md:text-lg">
-            Specialist neurology in Jabi, Abuja. Consultation, tests and treatment under one roof.
+          <p className="hero-fade hero-fade-2 mt-5 max-w-lg text-base font-medium text-white/85 sm:mt-6 md:text-xl">
+            Specialist neurologists caring for every age, from children to grandparents.
           </p>
-
-          <div className="hero-fade hero-fade-2 mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
-            <a
-              href="#book"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink transition duration-300 hover:bg-white/85 sm:px-7"
-            >
-              Book an Appointment
-              <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            </a>
-            <a
-              href={`tel:${CLINIC.phones[0].tel}`}
-              className="liquid-glass inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:bg-white/10 sm:px-7"
-            >
-              <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              Call Us
-            </a>
-          </div>
         </div>
 
       </div>

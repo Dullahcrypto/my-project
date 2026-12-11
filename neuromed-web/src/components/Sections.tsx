@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { CLINIC, SERVICE_OPTIONS, WHATSAPP_URL } from '../data'
 import { SplitWords } from './SplitWords'
+import { BloodFlow, EegTrace, MuscleResponse, NerveSignal, NeuronNet, Pills } from './BrainJourney'
 
 type Service = (typeof SERVICE_OPTIONS)[number]
 
@@ -57,53 +58,59 @@ export function Intro() {
 
 /* ------------------------------------------------------------- Services */
 
-const SERVICES: { icon: LucideIcon; title: string; desc: string; option: Service }[] = [
+const SERVICES: { icon: LucideIcon; title: string; desc: string; option: Service; visual: ReactNode }[] = [
   {
     icon: Activity,
     title: 'EEG & Video EEG',
     desc: 'Records the brain’s electrical activity to diagnose seizures, epilepsy and other brain disorders. Video EEG captures an episode as it happens.',
     option: 'EEG / Video EEG',
+    visual: <EegTrace />,
   },
   {
     icon: Zap,
     title: 'Electromyography (EMG)',
     desc: 'Shows how your muscles respond to nerve signals, to find the cause of weakness, cramps or muscle wasting.',
     option: 'EMG',
+    visual: <MuscleResponse />,
   },
   {
     icon: Cable,
     title: 'Nerve conduction studies',
     desc: 'Measures how fast signals travel along your nerves, showing whether there is nerve damage and how far it goes. Useful for numbness and tingling.',
     option: 'Nerve conduction study',
+    visual: <NerveSignal />,
   },
   {
     icon: Brain,
     title: 'Seizure & epilepsy control',
     desc: 'Accurate diagnosis, the right medication and regular follow-up until seizures are under control.',
     option: 'Seizure & epilepsy review',
+    visual: <NeuronNet />,
   },
   {
     icon: HeartPulse,
     title: 'Stroke management',
     desc: 'Assessment, prevention of a second stroke, and recovery follow-up for patients and their families.',
     option: 'Stroke follow-up',
+    visual: <BloodFlow />,
   },
   {
     icon: Pill,
     title: 'In-house pharmacy',
     desc: 'Collect your neurology medication before you leave, instead of searching pharmacies across Abuja.',
     option: 'Neurology consultation',
+    visual: <Pills />,
   },
 ]
 
 export function Services({ onPick }: { onPick: (s: Service) => void }) {
   return (
-    <section id="services" aria-labelledby="services-title" className="relative py-16 md:py-28">
+    <section id="services" aria-labelledby="services-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
         <div className="reveal grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-end md:gap-16">
           <div>
             <Eyebrow>Services</Eyebrow>
-            <H2 id="services-title">Diagnosis and treatment under one roof.</H2>
+            <H2 id="services-title">Neurology services, all on site.</H2>
           </div>
           <p className="max-w-md text-base font-normal leading-relaxed text-white/75 md:text-lg">
             Your test, your results and your treatment plan come from the same neurologist, in the same building.
@@ -115,12 +122,16 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
           {SERVICES.map((s) => (
             <li
               key={s.title}
-              className="liquid-glass glass-panel flex w-[80%] shrink-0 snap-center flex-col rounded-3xl p-6 sm:w-auto md:p-7"
+              className="liquid-glass glass-panel flex w-[84%] shrink-0 snap-center flex-col overflow-hidden rounded-3xl sm:w-auto"
             >
-              <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full">
-                <s.icon className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
-              </span>
-              <h3 className="mt-6 text-lg font-medium tracking-[-0.02em] text-white">{s.title}</h3>
+              <div className="anim-zone relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent">
+                {s.visual}
+                <span className="liquid-glass absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full">
+                  <s.icon className="h-5 w-5 text-white/90" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+              <h3 className="text-lg font-semibold tracking-[-0.02em] text-white">{s.title}</h3>
               <p className="mt-2 flex-1 text-sm font-normal leading-relaxed text-white/75">{s.desc}</p>
               <a
                 href="#book"
@@ -130,6 +141,7 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
                 Book this
                 <span className="sr-only">: {s.title}</span>
               </a>
+              </div>
             </li>
           ))}
         </ul>

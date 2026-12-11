@@ -24,6 +24,9 @@ function App() {
       </a>
       <BackgroundVideo />
       <Hero />
+      <div className="relative">
+        <Services onPick={setService} />
+      </div>
       <PhotoStack />
       <Ticker />
       <main id="main" className="relative">
@@ -34,7 +37,6 @@ function App() {
         <Intro />
         <BrainJourney />
         <Signs />
-        <Services onPick={setService} />
         <Epilepsy onPick={setService} />
         <Band />
         <Visit />
