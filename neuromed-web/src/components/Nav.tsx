@@ -33,7 +33,7 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
           <Logo />
           <span className="leading-tight">
             <span className="block text-[15px] font-semibold tracking-[-0.01em]">Neuromed</span>
-            <span className="block text-[11px] font-normal text-white/75">Medical Clinic · Abuja</span>
+            <span className="block text-[11px] font-normal text-white/75">Medical Clinic, Abuja</span>
           </span>
         </a>
 
@@ -73,13 +73,13 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
           className="liquid-glass relative z-50 flex h-10 w-10 items-center justify-center rounded-full md:hidden"
         >
           <Menu
-            className={`absolute h-5 w-5 text-white/90 transition-all duration-300 ${
+            className={`absolute h-5 w-5 text-white/90 transition-[opacity,transform] duration-200 ${
               menuOpen ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'
             }`}
             strokeWidth={1.5}
           />
           <X
-            className={`absolute h-5 w-5 text-white/90 transition-all duration-300 ${
+            className={`absolute h-5 w-5 text-white/90 transition-[opacity,transform] duration-200 ${
               menuOpen ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'
             }`}
             strokeWidth={1.5}

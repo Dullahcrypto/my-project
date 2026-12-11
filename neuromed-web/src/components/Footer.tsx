@@ -5,14 +5,10 @@ import { Logo } from './Nav'
 export function Footer({ withCta = true }: { withCta?: boolean }) {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 pb-28 pt-16 md:pb-14">
-      <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-glow/20 blur-3xl"
-        aria-hidden="true"
-      />
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20">
         {withCta && (
           <div className="flex flex-col gap-8 pb-16 md:flex-row md:items-end md:justify-between">
-            <h2 className="max-w-2xl text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl" style={{ letterSpacing: '-0.045em' }}>
+            <h2 className="max-w-2xl text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl">
               Your brain deserves a specialist.
             </h2>
             <a
@@ -27,7 +23,7 @@ export function Footer({ withCta = true }: { withCta?: boolean }) {
           <span className="flex items-center gap-3">
             <Logo className="h-7 w-11" />
             <span>
-              © {new Date().getFullYear()} {CLINIC.name}, Abuja · Photos are illustrative (Pexels)
+              © {new Date().getFullYear()} {CLINIC.name}, Abuja. Photos are illustrative (Pexels).
             </span>
           </span>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-1">

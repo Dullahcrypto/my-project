@@ -33,20 +33,16 @@ export function Hero() {
         }`}
       >
         <div className={`hero-in max-w-4xl ${loaded ? 'is-in' : ''}`}>
-          <p className="hero-fade mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-white/80 sm:mb-6 sm:text-sm">
-            Neurology clinic · Jabi, Abuja
-          </p>
           <h1
-            className="text-[2.9rem] font-semibold leading-[0.95] text-white sm:text-6xl md:text-7xl lg:text-8xl"
-            style={{ letterSpacing: '-0.05em' }}
+            className="text-[2.9rem] font-semibold leading-[1.02] text-white sm:text-6xl md:text-7xl lg:text-8xl"
           >
             <SplitWords text="Neuromed" step={0.07} />
             <br />
             <SplitWords text="Medical Clinic" step={0.07} offset={1} />
           </h1>
 
-          <p className="hero-fade hero-fade-2 mt-5 max-w-lg text-base font-medium text-white/85 sm:mt-6 md:text-xl">
-            Specialist neurologists caring for every age, from children to grandparents.
+          <p className="hero-fade hero-fade-2 mt-5 max-w-lg text-base font-medium text-white sm:mt-6 md:text-xl">
+            A neurology clinic in Jabi, Abuja. Specialist neurologists caring for every age, from children to grandparents.
           </p>
         </div>
 

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import clips from '../clips.json'
-import { Eyebrow } from './Sections'
 import { SplitWords } from './SplitWords'
 
 type Clip = { slug: string; mixkit: number; title: string; tag: string }
@@ -103,10 +102,9 @@ export function Procedures() {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20">
         <div className="reveal grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-end md:gap-16">
           <div>
-            <Eyebrow>Procedures</Eyebrow>
             <h2
               id="procedures-title"
-              className="text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl"
+              className="text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl"
             >
               <SplitWords text="See how the work is done." />
             </h2>
@@ -135,14 +133,14 @@ export function Procedures() {
                 playsInline
                 preload="none"
                 aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070c]/90 via-[#05070c]/20 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-[#05070c]/70"
                 aria-hidden="true"
               />
               <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70 md:text-[11px]">{c.tag}</p>
+                <p className="text-xs font-medium text-white md:text-sm">{c.tag}</p>
                 <h3 className="mt-1 text-sm font-semibold leading-snug text-white sm:text-base md:text-lg">{c.title}</h3>
               </div>
             </li>

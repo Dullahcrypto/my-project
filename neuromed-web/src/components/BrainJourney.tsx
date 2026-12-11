@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import { Activity, AlertTriangle, ArrowUpRight, Brain, Check, Droplets, Footprints, Repeat, Zap, type LucideIcon } from 'lucide-react'
-import { Eyebrow } from './Sections'
+import { Activity, AlertTriangle, Brain, Check, Droplets, Footprints, Repeat, Zap, type LucideIcon } from 'lucide-react'
 import { SplitWords } from './SplitWords'
 
 const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20'
@@ -20,26 +19,18 @@ const LINKS: [number, number][] = [
 export function NeuronNet() {
   return (
     <svg viewBox="0 0 330 260" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <radialGradient id="nn-glow">
-          <stop offset="0%" stopColor="#9db1ff" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#9db1ff" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx="165" cy="130" r="120" fill="url(#nn-glow)" className="anim-breathe" />
       {LINKS.map(([a, b], i) => (
         <g key={i}>
           <line x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} stroke="white" strokeOpacity="0.18" strokeWidth="1" />
           <line
             x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]}
-            stroke="#c7d3ff" strokeWidth="2" strokeLinecap="round" pathLength={100}
-            className="anim-fire" style={{ animationDelay: `${(i * 0.37) % 3}s` }}
+            stroke="#c7d3ff" strokeWidth="2" strokeLinecap="round" pathLength={100} style={{ animationDelay: `${(i * 0.37) % 3}s` }}
           />
         </g>
       ))}
       {NODES.map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="9" fill="#6f8cff" opacity="0.25" className="anim-pulse" style={{ animationDelay: `${(i * 0.29) % 2.4}s`, transformOrigin: `${x}px ${y}px` }} />
+          <circle cx={x} cy={y} r="9" fill="#6f8cff" opacity="0.25" style={{ animationDelay: `${(i * 0.29) % 2.4}s`, transformOrigin: `${x}px ${y}px` }} />
           <circle cx={x} cy={y} r="3.5" fill="white" />
         </g>
       ))}
@@ -67,12 +58,12 @@ export function EegTrace() {
       {EEG.map((d, i) => (
         <g key={i} transform={`translate(0 ${20 + i * 58})`}>
           <line x1="0" x2="400" y1="30" y2="30" stroke="white" strokeOpacity="0.06" />
-          <g className="anim-scroll" style={{ animationDuration: `${7 + i}s` }}>
+          <g style={{ animationDuration: `${7 + i}s` }}>
             <path d={d} fill="none" stroke={i === 1 || i === 2 ? '#c7d3ff' : 'white'} strokeOpacity={i === 1 || i === 2 ? 0.95 : 0.55} strokeWidth="1.6" strokeLinejoin="round" />
           </g>
         </g>
       ))}
-      <text x="8" y="16" fill="white" fillOpacity="0.4" fontSize="10" fontFamily="Inter">Fp1 · F3 · C3 · P3</text>
+      <text x="8" y="16" fill="white" fillOpacity="0.4" fontSize="10" fontFamily="Atkinson Hyperlegible Next, sans-serif">Fp1, F3, C3, P3</text>
     </svg>
   )
 }
@@ -96,8 +87,8 @@ export function NerveSignal() {
       ))}
       <circle cx="20" cy="200" r="6" fill="none" stroke="white" strokeOpacity="0.6" />
       <circle cx="310" cy="40" r="6" fill="none" stroke="white" strokeOpacity="0.6" />
-      <text x="22" y="226" fill="white" fillOpacity="0.45" fontSize="10" fontFamily="Inter">stimulus</text>
-      <text x="238" y="30" fill="white" fillOpacity="0.45" fontSize="10" fontFamily="Inter">response</text>
+      <text x="22" y="226" fill="white" fillOpacity="0.45" fontSize="10" fontFamily="Atkinson Hyperlegible Next, sans-serif">stimulus</text>
+      <text x="238" y="30" fill="white" fillOpacity="0.45" fontSize="10" fontFamily="Atkinson Hyperlegible Next, sans-serif">response</text>
     </svg>
   )
 }
@@ -120,13 +111,12 @@ export function MuscleResponse() {
         <rect
           key={i}
           x="40" y={30 + i * 18} width="240" height="11" rx="5.5"
-          fill="white" fillOpacity={0.14 + (i % 2) * 0.08}
-          className="anim-contract" style={{ animationDelay: `${i * 0.08}s`, transformOrigin: '160px 0' }}
+          fill="white" fillOpacity={0.14 + (i % 2) * 0.08} style={{ animationDelay: `${i * 0.08}s`, transformOrigin: '160px 0' }}
         />
       ))}
       <g transform="translate(0 150)">
         <line x1="0" x2="320" y1="40" y2="40" stroke="white" strokeOpacity="0.08" />
-        <g className="anim-scroll" style={{ animationDuration: '6s' }}>
+        <g style={{ animationDuration: '6s' }}>
           <path d={EMG} fill="none" stroke="#c7d3ff" strokeWidth="1.4" />
         </g>
       </g>
@@ -146,7 +136,7 @@ export function BloodFlow() {
           <animateMotion dur="3s" begin={`${d}s`} repeatCount="indefinite" rotate="auto" path={VESSEL} />
         </ellipse>
       ))}
-      <circle cx="285" cy="62" r="34" fill="none" stroke="white" strokeOpacity="0.25" strokeDasharray="4 6" className="anim-pulse" style={{ transformOrigin: '285px 62px' }} />
+      <circle cx="285" cy="62" r="34" fill="none" stroke="white" strokeOpacity="0.25" strokeDasharray="4 6" style={{ transformOrigin: '285px 62px' }} />
     </svg>
   )
 }
@@ -163,7 +153,7 @@ export function Pills() {
     <svg viewBox="0 0 330 240" className="h-full w-full" aria-hidden="true">
       {pills.map((p, i) => (
         <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.r})`}>
-          <g className="anim-float" style={{ animationDelay: `${p.d}s` }}>
+          <g style={{ animationDelay: `${p.d}s` }}>
             <rect x="-34" y="-13" width="68" height="26" rx="13" fill="white" fillOpacity="0.9" />
             <rect x="0" y="-13" width="34" height="26" rx="13" fill="#6f8cff" />
             <rect x="0" y="-13" width="10" height="26" fill="#6f8cff" />
@@ -236,31 +226,27 @@ export function BrainJourney() {
     <section aria-labelledby="journey-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
         <div className="reveal max-w-3xl">
-          <Eyebrow>From brain to muscle</Eyebrow>
-          <h2 id="journey-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
+          <h2 id="journey-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
             <SplitWords text="Your nervous system, and how we test every part of it." />
           </h2>
         </div>
 
         <ol className="relative mt-12 md:mt-20">
           {/* The line that links the steps. */}
-          <span className="absolute bottom-0 left-[15px] top-0 w-px bg-gradient-to-b from-white/0 via-white/20 to-white/0 md:left-1/2" aria-hidden="true" />
+          <span className="absolute bottom-0 left-[15px] top-0 w-px bg-white/15 md:left-1/2" aria-hidden="true" />
           {STEPS.map((s, i) => (
             <li key={s.label} className="relative grid gap-6 pb-16 pl-12 last:pb-0 md:grid-cols-2 md:gap-16 md:pb-28 md:pl-0">
               <span
-                className="absolute left-0 top-1 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white ring-1 ring-white/30 md:left-1/2 md:-translate-x-1/2"
+                className="absolute left-[10px] top-3 z-10 h-3 w-3 rounded-full bg-white/70 ring-4 ring-ink md:left-1/2 md:-translate-x-1/2"
                 aria-hidden="true"
-              >
-                {i + 1}
-              </span>
-              <div className={`reveal ${i % 2 ? 'reveal-right md:order-2' : 'reveal-left'} liquid-glass glass-panel anim-zone overflow-hidden rounded-[2rem] ${s.label === 'The plan' ? 'py-6 sm:aspect-[4/3] sm:py-0' : 'aspect-[4/3]'}`}>
+              />
+              <div className={`reveal ${i % 2 ? 'md:order-2' : ''} liquid-glass glass-panel anim-zone overflow-hidden rounded-[2rem] ${s.label === 'The plan' ? 'py-6 sm:aspect-[4/3] sm:py-0' : 'aspect-[4/3]'}`}>
                 {s.visual}
               </div>
               <div className={`reveal flex flex-col justify-center ${i % 2 ? 'md:order-1 md:items-end md:text-right' : ''}`} style={{ ['--delay' as string]: '0.12s' }}>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-glow">{s.label}</p>
-                <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-3xl"><SplitWords text={s.title} /></h3>
+                <h3 className="text-2xl font-semibold leading-tight tracking-[-0.01em] text-white sm:text-3xl"><SplitWords text={s.title} /></h3>
                 <p className="mt-4 max-w-md text-base leading-relaxed text-white/75">{s.text}</p>
-                <p className="mt-4 max-w-md border-l-2 border-glow/70 pl-4 text-sm font-semibold text-white md:text-base">{s.test}</p>
+                <p className="mt-4 max-w-md text-sm font-semibold text-glow md:text-base">{s.test}</p>
               </div>
             </li>
           ))}
@@ -275,22 +261,13 @@ export function BrainJourney() {
 const TICKER = ['Epilepsy', 'EEG', 'Stroke', 'Nerve conduction', 'Neuropathy', 'EMG', 'Migraine', 'Video EEG', 'Weakness', 'Fainting spells', 'Seizure control', 'Pharmacy']
 
 export function Ticker() {
-  const row = TICKER.map((t) => (
-    <span key={t} className="flex items-center gap-6 whitespace-nowrap pr-6 text-4xl font-semibold italic tracking-[-0.04em] text-white sm:gap-10 sm:pr-10 sm:text-6xl">
-      {t}
-      <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full not-italic sm:h-16 sm:w-16">
-        <ArrowUpRight className="h-5 w-5 text-white/85 sm:h-7 sm:w-7" strokeWidth={1.5} />
-      </span>
-    </span>
-  ))
   return (
-    <div className="relative overflow-hidden border-y border-white/10 bg-ink/75 py-7 sm:py-10 md:bg-ink/40 md:backdrop-blur-md" aria-label="Conditions and tests we cover">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-ink/80 to-transparent" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink/80 to-transparent" aria-hidden="true" />
-      <div className="ticker flex w-max">
-        <div className="flex">{row}</div>
-        <div className="flex" aria-hidden="true">{row}</div>
-      </div>
+    <div className="bg-ink/85 py-8 sm:py-12">
+      <ul className={`${wrap} flex flex-wrap gap-x-6 gap-y-2 sm:gap-x-10`} aria-label="Conditions and tests we cover">
+        {TICKER.map((t) => (
+          <li key={t} className="font-serif text-3xl italic text-white sm:text-5xl">{t}</li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -310,8 +287,7 @@ export function Signs() {
   return (
     <section aria-labelledby="signs-title" className={`${wrap} py-16 md:py-28`}>
       <div className="reveal max-w-3xl">
-        <Eyebrow>When to see a neurologist</Eyebrow>
-        <h2 id="signs-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
+        <h2 id="signs-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
           <SplitWords text="Signs worth checking with a specialist." />
         </h2>
       </div>
@@ -319,10 +295,10 @@ export function Signs() {
         {SIGNS.map((s, i) => (
           <li
             key={s.title}
-            className="reveal reveal-scale liquid-glass glass-panel group rounded-3xl p-4 sm:p-6"
+            className="reveal liquid-glass glass-panel group rounded-3xl p-4 sm:p-6"
             style={{ ['--delay' as string]: `${(i % 3) * 0.1 + Math.floor(i / 3) * 0.05}s` }}
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition duration-500 group-hover:bg-white group-hover:text-ink sm:h-11 sm:w-11">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition duration-300 group-hover:bg-white group-hover:text-ink sm:h-11 sm:w-11">
               <s.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <h3 className="mt-4 text-sm font-semibold leading-snug text-white sm:mt-6 sm:text-lg">{s.title}</h3>
@@ -332,9 +308,9 @@ export function Signs() {
       </ul>
       <a
         href="tel:112"
-        className="reveal mt-4 flex items-start gap-3 rounded-3xl border border-amber-300/30 bg-amber-300/[0.07] p-4 text-sm text-amber-50 sm:p-5 sm:text-base"
+        className="reveal mt-4 flex items-start gap-3 rounded-3xl border border-sky-300/40 bg-sky-300/[0.08] p-4 text-sm text-sky-50 sm:p-5 sm:text-base"
       >
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" strokeWidth={1.75} aria-hidden="true" />
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-sky-300" strokeWidth={1.75} aria-hidden="true" />
         <span>
           <strong className="font-semibold text-white">Sudden weakness, a drooping face or slurred speech is an emergency.</strong> Call{' '}
           <span className="font-semibold text-white underline underline-offset-2">112</span> or go to the nearest emergency room now.

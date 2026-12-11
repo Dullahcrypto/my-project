@@ -1,17 +1,15 @@
 import { StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/inter/wght.css'
 import './index.css'
 import { PageShell } from './components/PageShell'
-import { Eyebrow } from './components/Sections'
 import { CLINIC, WHATSAPP_URL } from './data'
 
 const H = ({ children }: { children: ReactNode }) => (
-  <h2 className="mt-14 text-2xl font-semibold tracking-[-0.03em] text-white md:text-3xl">{children}</h2>
+  <h2 className="mt-14 text-2xl font-semibold tracking-[-0.01em] text-white md:text-3xl">{children}</h2>
 )
 const P = ({ children }: { children: ReactNode }) => <p className="mt-4">{children}</p>
 const UL = ({ children }: { children: ReactNode }) => (
-  <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-white/30">{children}</ul>
+  <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-white/60">{children}</ul>
 )
 const A = ({ href, children, ext }: { href: string; children: ReactNode; ext?: boolean }) => (
   <a href={href} className="text-white underline underline-offset-4" {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>
@@ -22,10 +20,10 @@ const A = ({ href, children, ext }: { href: string; children: ReactNode; ext?: b
 function Privacy() {
   return (
     <article className="mx-auto max-w-3xl px-5 pb-24 pt-20 text-base font-normal leading-relaxed text-white/85 sm:px-8 md:pt-28 md:text-lg">
-      <Eyebrow>Last updated 11 October 2026</Eyebrow>
-      <h1 className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl" style={{ letterSpacing: '-0.045em' }}>
+      <h1 className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl">
         Privacy policy
       </h1>
+      <p className="mt-3 text-sm text-white/70">Last updated 11 October 2026.</p>
       <P>
         {CLINIC.name} (“we”, “us”) is a neurology and neurodiagnostics clinic at the 2nd Floor, Annex Building, Arewa
         Specialist Hospital &amp; Diagnostics Centre, Plot 645, Alex Ekwueme Way, Jabi, Abuja. This policy explains what
