@@ -63,7 +63,7 @@ export function EegTrace() {
           </g>
         </g>
       ))}
-      <text x="8" y="16" fill="white" fillOpacity="0.4" fontSize="10" fontFamily="Atkinson Hyperlegible Next, sans-serif">Fp1, F3, C3, P3</text>
+      <text x="8" y="16" fill="white" fillOpacity="0.4" fontSize="10" fontFamily="Red Hat Text, sans-serif">Fp1, F3, C3, P3</text>
     </svg>
   )
 }
@@ -87,8 +87,8 @@ export function NerveSignal() {
       ))}
       <circle cx="20" cy="200" r="6" fill="none" stroke="white" strokeOpacity="0.6" />
       <circle cx="310" cy="40" r="6" fill="none" stroke="white" strokeOpacity="0.6" />
-      <text x="22" y="226" fill="white" fillOpacity="0.45" fontSize="10" fontFamily="Atkinson Hyperlegible Next, sans-serif">stimulus</text>
-      <text x="238" y="30" fill="white" fillOpacity="0.45" fontSize="10" fontFamily="Atkinson Hyperlegible Next, sans-serif">response</text>
+      <text x="22" y="226" fill="white" fillOpacity="0.45" fontSize="10" fontFamily="Red Hat Text, sans-serif">stimulus</text>
+      <text x="238" y="30" fill="white" fillOpacity="0.45" fontSize="10" fontFamily="Red Hat Text, sans-serif">response</text>
     </svg>
   )
 }
@@ -265,7 +265,7 @@ export function Ticker() {
     <div className="bg-ink/85 py-8 sm:py-12">
       <ul className={`${wrap} flex flex-wrap gap-x-6 gap-y-2 sm:gap-x-10`} aria-label="Conditions and tests we cover">
         {TICKER.map((t) => (
-          <li key={t} className="font-serif text-3xl italic text-white sm:text-5xl">{t}</li>
+          <li key={t} className="font-display text-3xl font-semibold text-white sm:text-5xl">{t}</li>
         ))}
       </ul>
     </div>
