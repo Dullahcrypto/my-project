@@ -96,7 +96,7 @@ const SERVICE_GROUPS: {
     title: 'Clinical services',
     desc: 'See a specialist who examines you, explains what is going on and plans your care.',
     option: 'Neurology consultation',
-    photo: { id: 'photo-1606618871497-d848be8dc159', alt: 'Stethoscope on a wooden desk' },
+    photo: { id: 'photo-1719306171038-363e151a85fe', alt: '3D model of the human brain' },
     items: [
       {
         name: 'Comprehensive neurology evaluation',

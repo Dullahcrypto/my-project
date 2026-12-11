@@ -1,6 +1,6 @@
 [
   { "slug": "brain-scan", "mixkit": 5839, "title": "Brain imaging review", "tag": "Clinical evaluation" },
-  { "slug": "monitor", "mixkit": 46365, "title": "ICU & bedside monitoring", "tag": "Portable services" },
+  { "slug": "monitor", "mixkit": 46365, "title": "EEG in ICU", "tag": "Portable services" },
   { "slug": "iv-drip", "mixkit": 46366, "title": "IVIG & infusion therapy", "tag": "Therapeutic" },
   { "slug": "instruments", "mixkit": 47020, "title": "Lumbar puncture & nerve blocks", "tag": "Therapeutic" },
   { "slug": "lab-tube", "mixkit": 17456, "title": "Laboratory tests", "tag": "Diagnostic" },
