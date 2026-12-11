@@ -18,18 +18,9 @@ import { SplitWords } from './SplitWords'
 
 type Service = (typeof SERVICE_OPTIONS)[number]
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="mb-4 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-white/65">
-      <span className="h-px w-6 bg-white/30" aria-hidden="true" />
-      {children}
-    </p>
-  )
-}
-
 function H2({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
+    <h2 id={id} className="text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
       {typeof children === 'string' ? <SplitWords text={children} /> : children}
     </h2>
   )
@@ -42,7 +33,7 @@ const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20'
 export function Intro() {
   return (
     <section aria-label="About Neuromed" className={`${wrap} py-16 md:py-36`}>
-      <p className="reveal max-w-5xl text-2xl font-normal leading-[1.3] tracking-[-0.03em] text-white sm:text-3xl md:text-[2.75rem]">
+      <p className="reveal max-w-5xl text-2xl font-normal leading-[1.3] tracking-[-0.01em] text-white sm:text-3xl md:text-[2.75rem]">
         Neuromed is a neurology clinic in Jabi, Abuja.{' '}
         <span className="text-white/75">
           We find out what is happening in the brain and nerves, explain it plainly, and treat it, so patients and
@@ -76,7 +67,7 @@ function ServicePhoto({ id, alt }: { id: string; alt: string }) {
       alt={alt}
       decoding="async"
       onError={() => !remote && setRemote(true)}
-      className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+      className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
     />
   )
 }
@@ -189,13 +180,12 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
       <div className={wrap}>
         <div className="reveal grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-end md:gap-16">
           <div>
-            <Eyebrow>Services</Eyebrow>
             <H2 id="services-title">Neurology services, all on site.</H2>
           </div>
           <p className="max-w-md text-base font-normal leading-relaxed text-white/75 md:text-lg">
             Clinical care, diagnostic tests, therapeutic interventions, and tests at home or in hospital.
           </p>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/60 sm:hidden"><span className="anim-bob inline-block" aria-hidden="true">↑</span> Swipe up through all four</p>
+          <p className="text-sm text-white/70 sm:hidden">Scroll down through all four.</p>
         </div>
 
         <ul ref={listRef} className="mt-10 flex flex-col gap-5 pb-4 sm:grid sm:grid-cols-2 sm:gap-4 sm:pb-0 md:mt-16">
@@ -206,14 +196,14 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
             >
               <div className="relative aspect-[16/7] overflow-hidden border-b sm:aspect-[16/9] border-white/10 bg-white/[0.04]">
                 <ServicePhoto id={g.photo.id} alt={g.photo.alt} />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/80 via-[#0b0f19]/10 to-[#0b0f19]/30" aria-hidden="true" />
+                <div className="absolute inset-0 bg-[#0b0f19]/35" aria-hidden="true" />
                 <span className="liquid-glass absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full">
                   <g.icon className="h-5 w-5 text-white/90" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <span className="absolute right-4 top-4 text-xs font-semibold tabular-nums text-white/80">0{i + 1}</span>
               </div>
               <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-8">
-                <h3 className="text-xl font-semibold tracking-[-0.02em] text-white md:text-2xl">{g.title}</h3>
+                <h3 className="text-xl font-semibold tracking-[-0.01em] text-white md:text-2xl">{g.title}</h3>
                 <p className="mt-2 text-justify text-sm font-medium leading-relaxed text-white/75 hyphens-auto">{g.desc}</p>
                 <ul className="mt-4 flex-1 space-y-2.5 border-t border-white/10 pt-4 sm:mt-5 sm:space-y-3 sm:pt-5">
                   {g.items.map((it) => (
@@ -231,7 +221,7 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
                 <a
                   href="#book"
                   onClick={() => onPick(g.option)}
-                  className="mt-5 inline-flex w-max items-center gap-1.5 text-sm font-semibold sm:mt-7 text-white/85 underline decoration-white/25 underline-offset-4 transition hover:text-white hover:decoration-white"
+                  className="mt-5 inline-flex w-max items-center gap-1.5 text-sm font-semibold sm:mt-7 text-white/85 underline decoration-white/50 underline-offset-4 transition hover:text-white hover:decoration-white"
                 >
                   Book this
                   <span className="sr-only">: {g.title}</span>
@@ -272,14 +262,13 @@ export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
             decoding="async"
             className="aspect-[4/5] w-full object-cover md:aspect-[4/5]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" aria-hidden="true" />
+          <div className="absolute inset-0 bg-ink/25" aria-hidden="true" />
           <figcaption className="liquid-glass absolute bottom-5 left-5 rounded-full bg-black/40 px-4 py-2 text-xs font-normal text-white/85">
-            Video EEG · records an episode as it happens
+            Video EEG records an episode as it happens
           </figcaption>
         </figure>
 
         <div className="reveal">
-          <Eyebrow>Seizures &amp; epilepsy</Eyebrow>
           <H2 id="epilepsy-title">See what the brain is doing, then bring seizures under control.</H2>
           <p className="mt-6 text-base font-normal leading-relaxed text-white/75 md:text-lg">
             A seizure is frightening for the person and for everyone around them. With video EEG we record the brain
@@ -323,14 +312,12 @@ export function Band() {
         decoding="async"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/20" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-ink/70" aria-hidden="true" />
       <div className={`${wrap} flex min-h-[70svh] flex-col justify-end gap-8 py-20 md:flex-row md:items-end md:justify-between`}>
         <div className="reveal max-w-2xl">
-          <Eyebrow>Why it matters</Eyebrow>
           <h2
             id="band-title"
             className="text-3xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl"
-            style={{ letterSpacing: '-0.045em' }}
           >
             <SplitWords text="Fewer seizures. More school days, work days and family days." />
           </h2>
@@ -359,7 +346,6 @@ export function Visit() {
   return (
     <section id="visit" aria-labelledby="visit-title" className={`${wrap} py-16 md:py-28`}>
       <div className="reveal max-w-2xl">
-        <Eyebrow>Your visit</Eyebrow>
         <H2 id="visit-title">From first symptom to a clear plan.</H2>
       </div>
       <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
@@ -371,9 +357,9 @@ export function Visit() {
           >
             <div className="flex items-center justify-between">
               <s.icon className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-xs font-normal tabular-nums text-white/40">Step {i + 1}</span>
+              <span className="text-xs font-normal tabular-nums text-white/70">Step {i + 1}</span>
             </div>
-            <h3 className="mt-10 text-lg font-medium tracking-[-0.02em] text-white">{s.title}</h3>
+            <h3 className="mt-10 text-lg font-medium tracking-[-0.01em] text-white">{s.title}</h3>
             <p className="mt-2 text-sm font-normal leading-relaxed text-white/75">{s.text}</p>
           </li>
         ))}
@@ -426,7 +412,6 @@ export function Why() {
 
       <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-[1fr_1.2fr] md:gap-16">
         <div className="reveal">
-          <Eyebrow>Why Neuromed</Eyebrow>
           <H2 id="why-title">Specialist care, without the runaround.</H2>
         </div>
         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -467,7 +452,6 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-title" className={`${wrap} py-16 md:py-28`}>
       <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
         <div className="reveal">
-          <Eyebrow>Before your test</Eyebrow>
           <H2 id="faq-title">Questions patients ask us.</H2>
           <p className="mt-6 text-base font-normal text-white/75">
             Still unsure? Call{' '}
@@ -521,7 +505,7 @@ export function Faq() {
 /* ------------------------------------------------------- Book & contact */
 
 const field =
-  'mt-2 block w-full rounded-2xl border border-white/25 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white placeholder:text-white/35 transition focus:border-white/70 focus:bg-white/[0.07] focus:outline-none'
+  'mt-2 block w-full rounded-2xl border border-white/45 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white placeholder:text-white/60 transition focus:border-white/70 focus:bg-white/[0.07] focus:outline-none'
 
 export function Contact({ service, setService }: { service: Service; setService: (s: Service) => void }) {
   const [sentUrl, setSentUrl] = useState<string | null>(null)
@@ -551,7 +535,6 @@ export function Contact({ service, setService }: { service: Service; setService:
         <div id="book" className="reveal liquid-glass glass-panel scroll-mt-6 rounded-[2rem] p-6 sm:p-10">
           {sentUrl ? (
             <div id="book-done" tabIndex={-1} className="outline-none">
-              <Eyebrow>Almost done</Eyebrow>
               <H2>Press send in WhatsApp to finish your request.</H2>
               <p className="mt-6 text-base font-normal text-white/75">
                 The clinic will reply to confirm a time. If WhatsApp didn’t open,{' '}
@@ -574,7 +557,6 @@ export function Contact({ service, setService }: { service: Service; setService:
             </div>
           ) : (
             <form onSubmit={onSubmit}>
-              <Eyebrow>Book an appointment</Eyebrow>
               <H2>Tell us what’s going on. We’ll call you back.</H2>
 
               <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -673,10 +655,10 @@ export function Contact({ service, setService }: { service: Service; setService:
               <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full">
                 <MapPin className="h-5 w-5 text-white" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <p className="mt-16 text-xs font-medium uppercase tracking-[0.18em] text-white/65">Visit us · Jabi, Abuja</p>
-              <p className="mt-3 text-lg font-medium leading-snug tracking-[-0.02em] text-white">{CLINIC.addressLine1}</p>
+              <p className="mt-16 text-sm font-medium text-white/75">Visit us in Jabi, Abuja</p>
+              <p className="mt-3 text-lg font-medium leading-snug tracking-[-0.01em] text-white">{CLINIC.addressLine1}</p>
               <p className="mt-1 text-sm font-normal text-white/75">{CLINIC.addressLine2}</p>
-              <span className="mt-6 inline-block text-sm font-medium text-white underline decoration-white/30 underline-offset-4 group-hover:decoration-white">
+              <span className="mt-6 inline-block text-sm font-medium text-white underline decoration-white/50 underline-offset-4 group-hover:decoration-white">
                 Open in Google Maps ↗
               </span>
             </div>
@@ -685,19 +667,19 @@ export function Contact({ service, setService }: { service: Service; setService:
           <div className="reveal grid gap-6 sm:grid-cols-2">
             <div className="liquid-glass glass-panel rounded-[2rem] p-6">
               <Phone className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
-              <p className="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-white/65">Call</p>
+              <h3 className="mt-6 text-sm font-medium text-white/75">Call</h3>
               {CLINIC.phones.map((p) => (
                 <a key={p.tel} href={`tel:${p.tel}`} className="mt-2 block text-lg font-semibold text-white underline-offset-4 hover:underline">
                   {p.label}
                 </a>
               ))}
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium text-white/80 underline decoration-white/50 underline-offset-4 hover:text-white">
                 Chat on WhatsApp ↗
               </a>
             </div>
             <div className="liquid-glass glass-panel rounded-[2rem] p-6">
               <Clock className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
-              <p className="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-white/65">Hours</p>
+              <h3 className="mt-6 text-sm font-medium text-white/75">Hours</h3>
               <dl className="mt-2 space-y-1">
                 {CLINIC.hours.map((h) => (
                   <div key={h.days} className="flex justify-between gap-4 text-base text-white">

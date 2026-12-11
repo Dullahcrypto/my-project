@@ -127,14 +127,6 @@ export function BackgroundVideo() {
   return (
     <>
       <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[100lvh] overflow-hidden bg-ink" aria-hidden="true">
-        {/* Colour field, visible until (or if) the video loads. */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(60% 50% at 70% 40%, rgba(111,140,255,0.35), transparent 70%), radial-gradient(50% 50% at 20% 80%, rgba(56,189,248,0.18), transparent 70%), #05070c',
-          }}
-        />
         <video
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover md:will-change-transform`}
@@ -151,14 +143,8 @@ export function BackgroundVideo() {
         />
         {/* Veil: light over the first screen, darker as you read on. */}
         <div ref={veilRef} className="absolute inset-0 bg-ink" style={{ opacity: 0.15 }} />
-        {/* Side shading so the headline stays readable over any frame. */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(5,7,12,0.55) 0%, rgba(5,7,12,0.15) 55%, rgba(5,7,12,0) 100%), linear-gradient(180deg, rgba(5,7,12,0.35) 0%, rgba(5,7,12,0) 30%, rgba(5,7,12,0) 70%, rgba(5,7,12,0.5) 100%)',
-          }}
-        />
+        {/* Flat scrim so the headline stays readable over any frame. */}
+        <div className="absolute inset-0 bg-ink/55" />
       </div>
 
       <button
