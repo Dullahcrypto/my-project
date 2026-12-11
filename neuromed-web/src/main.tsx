@@ -4,6 +4,7 @@ import '@fontsource-variable/inter/wght.css'
 import './index.css'
 import { Hero } from './components/Hero'
 import { BackgroundVideo } from './components/BackgroundVideo'
+import { Procedures } from './components/Procedures'
 import { Band, Contact, Epilepsy, Faq, Intro, Services, Visit, Why } from './components/Sections'
 import { Footer, MobileBar } from './components/Footer'
 import { BrainJourney, Signs, Ticker } from './components/BrainJourney'
@@ -25,6 +26,7 @@ function App() {
       <Hero />
       <div className="relative">
         <Services onPick={setService} />
+        <Procedures />
       </div>
       <Ticker />
       <main id="main" className="relative">
