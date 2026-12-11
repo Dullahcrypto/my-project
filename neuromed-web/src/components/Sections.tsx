@@ -15,7 +15,6 @@ import {
 } from 'lucide-react'
 import { CLINIC, SERVICE_OPTIONS, WHATSAPP_URL } from '../data'
 import { SplitWords } from './SplitWords'
-import { BloodFlow, EegTrace, NerveSignal, NeuronNet } from './BrainJourney'
 
 type Service = (typeof SERVICE_OPTIONS)[number]
 
@@ -56,6 +55,8 @@ export function Intro() {
 
 /* ------------------------------------------------------------- Services */
 
+const UNSPLASH = 'https://images.unsplash.com/'
+
 type ServiceItem = { name: string; detail?: string }
 
 const SERVICE_GROUPS: {
@@ -63,7 +64,7 @@ const SERVICE_GROUPS: {
   title: string
   desc: string
   option: Service
-  visual: ReactNode
+  photo: { id: string; alt: string }
   items: ServiceItem[]
 }[] = [
   {
@@ -71,7 +72,7 @@ const SERVICE_GROUPS: {
     title: 'Clinical services',
     desc: 'See a specialist who examines you, explains what is going on and plans your care.',
     option: 'Neurology consultation',
-    visual: <NeuronNet />,
+    photo: { id: 'photo-1606618871497-d848be8dc159', alt: 'Stethoscope on a wooden desk' },
     items: [
       {
         name: 'Comprehensive neurology evaluation',
@@ -86,7 +87,7 @@ const SERVICE_GROUPS: {
     title: 'Diagnostic services',
     desc: 'Tests done here, read by the neurologist who treats you.',
     option: 'EEG / Video EEG',
-    visual: <EegTrace />,
+    photo: { id: 'photo-1697192156499-d85cfe1452c0', alt: 'Gloved hand holding a blood sample tube in a laboratory' },
     items: [
       { name: 'EEG', detail: 'Routine, video, long-term and sleep EEG' },
       { name: 'Nerve conduction studies' },
@@ -102,7 +103,7 @@ const SERVICE_GROUPS: {
     title: 'Therapeutic interventions',
     desc: 'Procedures and treatments given by neurology specialists.',
     option: 'Therapeutic procedure',
-    visual: <BloodFlow />,
+    photo: { id: 'photo-1746017090180-ebb14a589639', alt: 'Gloved hand holding a syringe' },
     items: [
       { name: 'Lumbar puncture' },
       { name: 'Nerve blocks' },
@@ -119,7 +120,7 @@ const SERVICE_GROUPS: {
     title: 'Portable / home services',
     desc: 'When the patient cannot come to us, the test comes to them.',
     option: 'Home / in-hospital EEG, NCS or EMG',
-    visual: <NerveSignal />,
+    photo: { id: 'photo-1648224395277-052c8108efa3', alt: 'Hospital room with a patient monitor and medical equipment' },
     items: [
       { name: 'Home EEG' },
       { name: 'ICU EEG monitoring' },
@@ -148,14 +149,23 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
           {SERVICE_GROUPS.map((g, i) => (
             <li
               key={g.title}
-              className="liquid-glass glass-panel flex w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-3xl sm:w-auto"
+              className="group liquid-glass glass-panel flex w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-3xl sm:w-auto"
             >
-              <div className="anim-zone relative aspect-[16/8] overflow-hidden border-b border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent">
-                {g.visual}
+              <div className="relative aspect-[16/9] overflow-hidden border-b border-white/10 bg-white/[0.04]">
+                <img
+                  src={`${UNSPLASH}${g.photo.id}?auto=format&fit=crop&w=900&q=70`}
+                  srcSet={`${UNSPLASH}${g.photo.id}?auto=format&fit=crop&w=600&q=70 600w, ${UNSPLASH}${g.photo.id}?auto=format&fit=crop&w=900&q=70 900w, ${UNSPLASH}${g.photo.id}?auto=format&fit=crop&w=1400&q=70 1400w`}
+                  sizes="(min-width: 640px) 45vw, 86vw"
+                  alt={g.photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/80 via-[#0b0f19]/10 to-[#0b0f19]/30" aria-hidden="true" />
                 <span className="liquid-glass absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full">
                   <g.icon className="h-5 w-5 text-white/90" strokeWidth={1.75} aria-hidden="true" />
                 </span>
-                <span className="absolute right-4 top-4 text-xs font-semibold tabular-nums text-white/60">0{i + 1}</span>
+                <span className="absolute right-4 top-4 text-xs font-semibold tabular-nums text-white/80">0{i + 1}</span>
               </div>
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <h3 className="text-xl font-semibold tracking-[-0.02em] text-white md:text-2xl">{g.title}</h3>
