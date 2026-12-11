@@ -44,3 +44,23 @@ const ff = await ffmpegPath()
 for (const c of clips) {
   try { await one(ff, c) } catch (err) { console.warn(`[clips] ${c.slug} skipped: ${err.message}`) }
 }
+
+// Service photos (free Unsplash licence): save 600px and 1000px WebP copies.
+const IMG = join(root, 'public', 'img', 'svc')
+mkdirSync(IMG, { recursive: true })
+const photos = JSON.parse(readFileSync(join(root, 'src', 'photos.json'), 'utf8'))
+for (const id of photos) {
+  try {
+    if (existsSync(join(IMG, `${id}-1000.webp`))) continue
+    const res = await fetch(`https://images.unsplash.com/${id}?fm=jpg&fit=crop&w=1400&q=85`, { signal: AbortSignal.timeout(60_000) })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const src = join(tmpdir(), `${id}.jpg`)
+    writeFileSync(src, Buffer.from(await res.arrayBuffer()))
+    for (const w of [600, 1000]) {
+      await run(ff, ['-y', '-loglevel', 'error', '-i', src, '-vf', `scale=${w}:-2`, '-c:v', 'libwebp', '-quality', '62', join(IMG, `${id}-${w}.webp`)], { timeout: 60_000 })
+    }
+    console.log(`[photos] ${id} ${kb(join(IMG, `${id}-600.webp`))} KB / ${kb(join(IMG, `${id}-1000.webp`))} KB`)
+  } catch (err) {
+    console.warn(`[photos] ${id} skipped, the site will load it from Unsplash: ${err.message}`)
+  }
+}

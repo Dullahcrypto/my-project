@@ -27,13 +27,29 @@ export function Procedures() {
     const grid = gridRef.current
     if (!grid) return
     const videos = Array.from(grid.querySelectorAll<HTMLVideoElement>('video'))
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     for (const v of videos) {
       v.muted = true
       v.defaultMuted = true
       v.setAttribute('muted', '')
       v.setAttribute('playsinline', '')
+      // Start as soon as there is something to show, if the tile is on screen.
+      const kick = () => {
+        if (v.dataset.visible && v.paused && !v.dataset.userPaused) v.play().catch(() => {})
+      }
+      v.addEventListener('loadeddata', kick)
+      v.addEventListener('canplay', kick)
+      // A tap plays or pauses (needed where Low Power Mode blocks autoplay).
+      v.parentElement?.addEventListener('click', () => {
+        if (!v.src) v.src = v.dataset.src!
+        if (v.paused) {
+          delete v.dataset.userPaused
+          v.play().catch(() => {})
+        } else {
+          v.dataset.userPaused = '1'
+          v.pause()
+        }
+      })
       const fallback = v.dataset.fallback!
       v.addEventListener('error', () => {
         if (v.src && !v.src.startsWith(fallback)) {
@@ -63,7 +79,8 @@ export function Procedures() {
           const v = e.target as HTMLVideoElement
           if (e.isIntersecting) {
             v.dataset.visible = '1'
-            if (!reduce) v.play().catch(() => {})
+            if (!v.src) v.src = v.dataset.src!
+            if (!v.dataset.userPaused) v.play().catch(() => {})
           } else {
             delete v.dataset.visible
             v.pause()
@@ -102,12 +119,12 @@ export function Procedures() {
 
         <ul
           ref={gridRef}
-          className="reveal mt-10 grid grid-cols-2 gap-3 md:mt-16 md:auto-rows-[15rem] md:grid-cols-3 md:gap-4 lg:auto-rows-[17rem]"
+          className="mt-10 grid grid-cols-2 gap-3 md:mt-16 md:auto-rows-[15rem] md:grid-cols-3 md:gap-4 lg:auto-rows-[17rem]"
         >
           {(clips as Clip[]).map((c, i) => (
             <li
               key={c.slug}
-              className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] ${SPAN[i] ?? 'aspect-[4/5]'}`}
+              className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] ${SPAN[i] ?? 'aspect-[4/5]'}`}
             >
               <video
                 data-src={`/video/clips/${c.slug}.mp4`}

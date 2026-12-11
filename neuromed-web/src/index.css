@@ -200,3 +200,14 @@ body {
   .reveal-scale { filter: none; }
   .ticker { animation-duration: 80s; }
 }
+
+/* Service cards stack on phones: each one sticks and the next slides over it. */
+@media (max-width: 639px) {
+  .stack-card {
+    background: linear-gradient(180deg, #161c2a, #0c111c);
+    box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.55);
+  }
+}
+@keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+.anim-bob { animation: bob 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .anim-bob { animation: none; } }

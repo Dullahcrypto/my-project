@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Activity,
   CalendarCheck,
@@ -56,6 +56,30 @@ export function Intro() {
 /* ------------------------------------------------------------- Services */
 
 const UNSPLASH = 'https://images.unsplash.com/'
+
+/**
+ * Service photo. The build step saves small WebP copies on our own site
+ * (/img/svc), so phones load them fast and from one place; if a copy is
+ * missing, it falls back to the original on Unsplash.
+ */
+function ServicePhoto({ id, alt }: { id: string; alt: string }) {
+  const [remote, setRemote] = useState(false)
+  const src = remote ? `${UNSPLASH}${id}?auto=format&fit=crop&w=900&q=70` : `/img/svc/${id}-1000.webp`
+  const srcSet = remote
+    ? `${UNSPLASH}${id}?auto=format&fit=crop&w=600&q=70 600w, ${UNSPLASH}${id}?auto=format&fit=crop&w=1000&q=70 1000w`
+    : `/img/svc/${id}-600.webp 600w, /img/svc/${id}-1000.webp 1000w`
+  return (
+    <img
+      src={src}
+      srcSet={srcSet}
+      sizes="(min-width: 640px) 45vw, 100vw"
+      alt={alt}
+      decoding="async"
+      onError={() => !remote && setRemote(true)}
+      className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
+    />
+  )
+}
 
 type ServiceItem = { name: string; detail?: string }
 
@@ -131,6 +155,35 @@ const SERVICE_GROUPS: {
 ]
 
 export function Services({ onPick }: { onPick: (s: Service) => void }) {
+  const listRef = useRef<HTMLUListElement>(null)
+
+  // Phones: each card sticks a little lower than the last, so they pile up.
+  // A card taller than the screen sticks higher, so its bottom (and its
+  // "Book this" link) is still seen before the next card slides over it.
+  useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const phone = window.matchMedia('(max-width: 639px)')
+    const place = () => {
+      const cards = Array.from(list.children) as HTMLElement[]
+      const room = window.innerHeight - 92 // the bottom Call/Book bar
+      cards.forEach((c, i) => {
+        if (!phone.matches) return void (c.style.top = '')
+        const top = Math.min(76 + i * 14, room - c.offsetHeight)
+        c.style.top = `${top}px`
+      })
+    }
+    place()
+    window.addEventListener('resize', place)
+    phone.addEventListener('change', place)
+    window.addEventListener('load', place)
+    return () => {
+      window.removeEventListener('resize', place)
+      phone.removeEventListener('change', place)
+      window.removeEventListener('load', place)
+    }
+  }, [])
+
   return (
     <section id="services" aria-labelledby="services-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
@@ -142,42 +195,34 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
           <p className="max-w-md text-base font-normal leading-relaxed text-white/75 md:text-lg">
             Clinical care, diagnostic tests, therapeutic interventions, and tests at home or in hospital.
           </p>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55 sm:hidden">Swipe to see all four →</p>
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/60 sm:hidden"><span className="anim-bob inline-block" aria-hidden="true">↑</span> Swipe up through all four</p>
         </div>
 
-        <ul className="reveal no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory items-start gap-3 sm:items-stretch overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-16">
+        <ul ref={listRef} className="mt-10 flex flex-col gap-5 pb-4 sm:grid sm:grid-cols-2 sm:gap-4 sm:pb-0 md:mt-16">
           {SERVICE_GROUPS.map((g, i) => (
             <li
               key={g.title}
-              className="group liquid-glass glass-panel flex w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-3xl sm:w-auto"
+              className="stack-card group liquid-glass glass-panel sticky flex flex-col overflow-hidden rounded-3xl sm:static"
             >
-              <div className="relative aspect-[16/9] overflow-hidden border-b border-white/10 bg-white/[0.04]">
-                <img
-                  src={`${UNSPLASH}${g.photo.id}?auto=format&fit=crop&w=900&q=70`}
-                  srcSet={`${UNSPLASH}${g.photo.id}?auto=format&fit=crop&w=600&q=70 600w, ${UNSPLASH}${g.photo.id}?auto=format&fit=crop&w=900&q=70 900w, ${UNSPLASH}${g.photo.id}?auto=format&fit=crop&w=1400&q=70 1400w`}
-                  sizes="(min-width: 640px) 45vw, 86vw"
-                  alt={g.photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
+              <div className="relative aspect-[16/7] overflow-hidden border-b sm:aspect-[16/9] border-white/10 bg-white/[0.04]">
+                <ServicePhoto id={g.photo.id} alt={g.photo.alt} />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/80 via-[#0b0f19]/10 to-[#0b0f19]/30" aria-hidden="true" />
                 <span className="liquid-glass absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full">
                   <g.icon className="h-5 w-5 text-white/90" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <span className="absolute right-4 top-4 text-xs font-semibold tabular-nums text-white/80">0{i + 1}</span>
               </div>
-              <div className="flex flex-1 flex-col p-6 md:p-8">
+              <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-8">
                 <h3 className="text-xl font-semibold tracking-[-0.02em] text-white md:text-2xl">{g.title}</h3>
-                <p className="mt-2 text-sm font-normal leading-relaxed text-white/70">{g.desc}</p>
-                <ul className="mt-5 flex-1 space-y-3 border-t border-white/10 pt-5">
+                <p className="mt-2 text-justify text-sm font-medium leading-relaxed text-white/75 hyphens-auto">{g.desc}</p>
+                <ul className="mt-4 flex-1 space-y-2.5 border-t border-white/10 pt-4 sm:mt-5 sm:space-y-3 sm:pt-5">
                   {g.items.map((it) => (
                     <li key={it.name} className="flex gap-3">
                       <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-glow" aria-hidden="true" />
                       <span>
                         <span className="block text-[0.95rem] font-semibold text-white">{it.name}</span>
                         {it.detail && (
-                          <span className="mt-0.5 block text-sm font-normal leading-snug text-white/65">{it.detail}</span>
+                          <span className="mt-0.5 block text-justify text-[0.8rem] font-medium leading-snug text-white/70 hyphens-auto sm:text-sm">{it.detail}</span>
                         )}
                       </span>
                     </li>
@@ -186,7 +231,7 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
                 <a
                   href="#book"
                   onClick={() => onPick(g.option)}
-                  className="mt-7 inline-flex w-max items-center gap-1.5 text-sm font-semibold text-white/85 underline decoration-white/25 underline-offset-4 transition hover:text-white hover:decoration-white"
+                  className="mt-5 inline-flex w-max items-center gap-1.5 text-sm font-semibold sm:mt-7 text-white/85 underline decoration-white/25 underline-offset-4 transition hover:text-white hover:decoration-white"
                 >
                   Book this
                   <span className="sr-only">: {g.title}</span>
