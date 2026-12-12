@@ -185,7 +185,6 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
           <p className="max-w-md text-base font-normal leading-relaxed text-white/75 md:text-lg">
             Clinical care, diagnostic tests, therapeutic interventions, and tests at home or in hospital.
           </p>
-          <p className="text-sm text-white/70 sm:hidden">Scroll down through all four.</p>
         </div>
 
         <ul ref={listRef} className="mt-10 flex flex-col gap-5 pb-4 sm:grid sm:grid-cols-2 sm:gap-4 sm:pb-0 md:mt-16">
@@ -237,15 +236,6 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
 
 /* ------------------------------------------------------------- Epilepsy */
 
-const CONDITIONS = [
-  ['Epilepsy', 'Seizures, blank spells, jerks'],
-  ['Stroke', 'Recovery and prevention'],
-  ['Neuropathy', 'Numbness, burning feet'],
-  ['Headache', 'Migraine, chronic pain'],
-  ['Weakness', 'Muscle and nerve causes'],
-  ['Fainting', 'Spells and blackouts'],
-]
-
 export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
   return (
     <section id="epilepsy" aria-labelledby="epilepsy-title" className={`${wrap} py-16 md:py-28`}>
@@ -275,14 +265,6 @@ export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
             while an episode happens, identify the type of epilepsy, and choose medication that fits. Follow-up visits
             keep the plan working, and refills come from our pharmacy.
           </p>
-          <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-8 sm:grid-cols-3">
-            {CONDITIONS.map(([name, hint]) => (
-              <li key={name}>
-                <strong className="block text-sm font-medium text-white">{name}</strong>
-                <span className="text-xs font-normal text-white/65">{hint}</span>
-              </li>
-            ))}
-          </ul>
           <a
             href="#book"
             onClick={() => onPick('EEG / Video EEG')}

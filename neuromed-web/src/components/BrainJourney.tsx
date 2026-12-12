@@ -19,18 +19,26 @@ const LINKS: [number, number][] = [
 export function NeuronNet() {
   return (
     <svg viewBox="0 0 330 260" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <radialGradient id="nn-glow">
+          <stop offset="0%" stopColor="#9db1ff" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#9db1ff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="165" cy="130" r="120" fill="url(#nn-glow)" className="anim-breathe" />
       {LINKS.map(([a, b], i) => (
         <g key={i}>
           <line x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} stroke="white" strokeOpacity="0.18" strokeWidth="1" />
           <line
             x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]}
-            stroke="#c7d3ff" strokeWidth="2" strokeLinecap="round" pathLength={100} style={{ animationDelay: `${(i * 0.37) % 3}s` }}
+            stroke="#c7d3ff" strokeWidth="2" strokeLinecap="round" pathLength={100}
+            className="anim-fire" style={{ animationDelay: `${(i * 0.37) % 3}s` }}
           />
         </g>
       ))}
       {NODES.map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="9" fill="#6f8cff" opacity="0.25" style={{ animationDelay: `${(i * 0.29) % 2.4}s`, transformOrigin: `${x}px ${y}px` }} />
+          <circle cx={x} cy={y} r="9" fill="#6f8cff" opacity="0.25" className="anim-pulse" style={{ animationDelay: `${(i * 0.29) % 2.4}s`, transformOrigin: `${x}px ${y}px` }} />
           <circle cx={x} cy={y} r="3.5" fill="white" />
         </g>
       ))}
@@ -58,7 +66,7 @@ export function EegTrace() {
       {EEG.map((d, i) => (
         <g key={i} transform={`translate(0 ${20 + i * 58})`}>
           <line x1="0" x2="400" y1="30" y2="30" stroke="white" strokeOpacity="0.06" />
-          <g style={{ animationDuration: `${7 + i}s` }}>
+          <g className="anim-scroll" style={{ animationDuration: `${7 + i}s` }}>
             <path d={d} fill="none" stroke={i === 1 || i === 2 ? '#c7d3ff' : 'white'} strokeOpacity={i === 1 || i === 2 ? 0.95 : 0.55} strokeWidth="1.6" strokeLinejoin="round" />
           </g>
         </g>
@@ -111,12 +119,13 @@ export function MuscleResponse() {
         <rect
           key={i}
           x="40" y={30 + i * 18} width="240" height="11" rx="5.5"
-          fill="white" fillOpacity={0.14 + (i % 2) * 0.08} style={{ animationDelay: `${i * 0.08}s`, transformOrigin: '160px 0' }}
+          fill="white" fillOpacity={0.14 + (i % 2) * 0.08}
+          className="anim-contract" style={{ animationDelay: `${i * 0.08}s`, transformOrigin: '160px 0' }}
         />
       ))}
       <g transform="translate(0 150)">
         <line x1="0" x2="320" y1="40" y2="40" stroke="white" strokeOpacity="0.08" />
-        <g style={{ animationDuration: '6s' }}>
+        <g className="anim-scroll" style={{ animationDuration: '6s' }}>
           <path d={EMG} fill="none" stroke="#c7d3ff" strokeWidth="1.4" />
         </g>
       </g>
@@ -136,7 +145,7 @@ export function BloodFlow() {
           <animateMotion dur="3s" begin={`${d}s`} repeatCount="indefinite" rotate="auto" path={VESSEL} />
         </ellipse>
       ))}
-      <circle cx="285" cy="62" r="34" fill="none" stroke="white" strokeOpacity="0.25" strokeDasharray="4 6" style={{ transformOrigin: '285px 62px' }} />
+      <circle cx="285" cy="62" r="34" fill="none" stroke="white" strokeOpacity="0.25" strokeDasharray="4 6" className="anim-pulse" style={{ transformOrigin: '285px 62px' }} />
     </svg>
   )
 }
@@ -153,7 +162,7 @@ export function Pills() {
     <svg viewBox="0 0 330 240" className="h-full w-full" aria-hidden="true">
       {pills.map((p, i) => (
         <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.r})`}>
-          <g style={{ animationDelay: `${p.d}s` }}>
+          <g className="anim-float" style={{ animationDelay: `${p.d}s` }}>
             <rect x="-34" y="-13" width="68" height="26" rx="13" fill="white" fillOpacity="0.9" />
             <rect x="0" y="-13" width="34" height="26" rx="13" fill="#6f8cff" />
             <rect x="0" y="-13" width="10" height="26" fill="#6f8cff" />
@@ -258,16 +267,27 @@ export function BrainJourney() {
 
 /* ------------------------------------------------------------ Ticker */
 
-const TICKER = ['Epilepsy', 'EEG', 'Stroke', 'Nerve conduction', 'Neuropathy', 'EMG', 'Migraine', 'Video EEG', 'Weakness', 'Fainting spells', 'Seizure control', 'Pharmacy']
+// Tests and treatments only: the conditions are listed once, under Signs worth checking.
+const TICKER = ['EEG', 'Video EEG', 'Nerve conduction', 'EMG', 'EEG in ICU', 'Brain imaging review', 'Lumbar puncture', 'IVIG infusion', 'Laboratory tests', 'Pharmacy']
 
 export function Ticker() {
   return (
-    <div className="bg-ink/85 py-8 sm:py-12">
-      <ul className={`${wrap} flex flex-wrap gap-x-6 gap-y-2 sm:gap-x-10`} aria-label="Conditions and tests we cover">
-        {TICKER.map((t) => (
-          <li key={t} className="font-display text-3xl font-semibold text-white sm:text-5xl">{t}</li>
-        ))}
+    <div className="relative overflow-hidden bg-ink/85 py-8 sm:py-12">
+      <ul className="sr-only" aria-label="Tests and treatments on site">
+        {TICKER.map((t) => <li key={t}>{t}</li>)}
       </ul>
+      <div className="ticker flex w-max" aria-hidden="true">
+        {[0, 1].map((k) => (
+          <div key={k} className="flex">
+            {TICKER.map((t) => (
+              <span key={t} className="flex items-center whitespace-nowrap pr-8 font-display text-3xl font-semibold text-white sm:pr-14 sm:text-5xl">
+                {t}
+                <span className="ml-8 h-2 w-2 rounded-full bg-glow sm:ml-14" />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
