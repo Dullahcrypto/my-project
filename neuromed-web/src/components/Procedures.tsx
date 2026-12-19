@@ -67,22 +67,22 @@ export function Procedures() {
 
   return (
     <section id="procedures" aria-labelledby="procedures-title" className="relative overflow-x-clip py-16 md:py-28">
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20">
         <div className="reveal">
           <h2
             id="procedures-title"
-            className="text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl"
+            className="text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl"
           >
             <SplitWords text="See how the work is done." />
           </h2>
-          <p className="mt-5 max-w-2xl text-justify text-base font-medium leading-relaxed text-white/80 hyphens-auto md:text-lg">
+          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">
             Short clips from the tests and treatments behind our services. Tap any of them to watch.
           </p>
         </div>
 
         <div
           ref={stageRef}
-          className="liquid-glass glass-panel relative mt-10 aspect-[4/3] overflow-hidden rounded-[1.75rem] sm:aspect-[16/9] md:mt-14"
+          className="liquid-glass glass-panel relative mt-10 aspect-[4/3] overflow-hidden rounded-[1.75rem] sm:aspect-[16/9] lg:aspect-[21/9] md:mt-14"
         >
           <video
             ref={videoRef}
@@ -105,9 +105,9 @@ export function Procedures() {
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-[#05070c]/50" aria-hidden="true" />
           <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 sm:inset-x-6 sm:bottom-6">
-            <div className="liquid-glass rounded-2xl px-4 py-3" aria-live="polite">
-              <p className="text-sm font-medium text-white/80">{clip.tag}</p>
-              <h3 className="text-lg font-semibold leading-snug text-white sm:text-2xl">{clip.title}</h3>
+            <div className="liquid-glass rounded-2xl bg-black/50 px-3 py-2 sm:px-4 sm:py-3" aria-live="polite">
+              <p className="hidden text-sm font-medium text-white/80 sm:block">{clip.tag}</p>
+              <h3 className="text-base font-semibold leading-snug text-white sm:text-2xl">{clip.title}</h3>
             </div>
             <span className="shrink-0 text-sm font-semibold tabular-nums text-white/80">
               {String(index + 1).padStart(2, '0')} / {String(CLIPS.length).padStart(2, '0')}
@@ -123,7 +123,7 @@ export function Procedures() {
           </span>
         </div>
 
-        <ul className="no-scrollbar -mx-5 mt-4 flex snap-x gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-6 sm:overflow-visible sm:px-0">
+        <ul className="no-scrollbar -mx-5 mt-4 flex snap-x scroll-px-5 gap-3 sm:scroll-px-0 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-6 sm:overflow-visible sm:px-0">
           {CLIPS.map((c, i) => (
             <li key={c.slug} className="w-[38%] shrink-0 snap-start sm:w-auto">
               <button

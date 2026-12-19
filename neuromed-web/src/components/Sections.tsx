@@ -20,7 +20,7 @@ type Service = (typeof SERVICE_OPTIONS)[number]
 
 function H2({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
+    <h2 id={id} className="text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
       {typeof children === 'string' ? <SplitWords text={children} /> : children}
     </h2>
   )
@@ -180,7 +180,7 @@ function ServiceSlider({ items }: { items: ServiceItem[] }) {
   return (
     <div
       ref={ref}
-      className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 sm:aspect-[16/9] lg:aspect-[21/9]"
+      className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 sm:aspect-[16/9] lg:aspect-[5/2]"
       onPointerDown={(e) => {
         startX.current = e.clientX
         setHeld(true)
@@ -221,7 +221,7 @@ function ServiceSlider({ items }: { items: ServiceItem[] }) {
         ))}
       </div>
       {items.length > 1 && (
-        <div className="absolute right-2 top-2 flex">
+        <div className="absolute right-2 top-2 flex rounded-full bg-black/40 px-1">
           {items.map((it, i) => (
             <button
               key={it.name}
@@ -231,7 +231,7 @@ function ServiceSlider({ items }: { items: ServiceItem[] }) {
               aria-current={i === index}
               className="flex h-8 w-6 items-center justify-center"
             >
-              <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-4 bg-white' : 'w-1.5 bg-white/50'}`} />
+              <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-4 bg-white' : 'w-1.5 bg-white/60'}`} />
             </button>
           ))}
         </div>
@@ -268,10 +268,10 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
 
   return (
     <section id="services" aria-labelledby="services-title" className="relative overflow-x-clip py-16 md:py-28">
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <div className={wrap}>
         <div className="reveal">
           <H2 id="services-title">Neurology services, all on site.</H2>
-          <p className="mt-5 max-w-2xl text-justify text-base font-medium leading-relaxed text-white/80 hyphens-auto md:text-lg">
+          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">
             Clinical care, diagnostic tests, therapeutic interventions, and tests at home or in hospital. Scroll
             through each group below.
           </p>
@@ -279,26 +279,26 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
 
         <ul ref={listRef} className="mt-10 flex flex-col gap-[30svh] md:mt-14">
           {SERVICE_GROUPS.map((g, i) => (
-            <li key={g.title} className="stack-card liquid-glass glass-panel sticky rounded-[1.75rem] p-5 sm:p-8 md:p-10">
-              <div className="flex items-center gap-3">
+            <li key={g.title} className="stack-card liquid-glass glass-panel sticky overflow-clip rounded-[1.75rem] p-5 sm:p-8 md:p-10">
+              <div className="sticky top-0 z-10 -mx-1 -mt-3 flex items-center gap-3 bg-[#111725] px-1 py-3 shadow-[0_8px_12px_-8px_rgba(0,0,0,.6)]">
                 <span className="liquid-glass flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
                   <g.icon className="h-5 w-5 text-white/90" strokeWidth={1.75} aria-hidden="true" />
                 </span>
-                <h3 className="text-2xl font-semibold tracking-[-0.01em] text-white md:text-4xl">{g.title}</h3>
-                <span className="ml-auto text-sm font-semibold tabular-nums text-white/60">0{i + 1} / 04</span>
+                <h3 className="min-w-0 text-balance text-xl font-semibold leading-tight tracking-[-0.01em] text-white sm:text-2xl md:text-4xl">{g.title}</h3>
+                <span className="ml-auto shrink-0 whitespace-nowrap text-xs font-semibold tabular-nums text-white/60 sm:text-sm">0{i + 1} / 04</span>
               </div>
-              <p className="mt-4 text-justify text-base font-medium leading-relaxed text-white/80 hyphens-auto md:text-lg">{g.desc}</p>
+              <p className="mt-4 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">{g.desc}</p>
 
-              <ul className={`mt-5 grid gap-x-8 gap-y-3 border-t border-white/10 pt-5 ${g.items.length > 4 ? 'grid-cols-2' : 'sm:grid-cols-2'}`}>
+              <ul className={`mt-5 grid gap-x-8 gap-y-3 border-t border-white/10 pt-5 sm:grid-cols-2`}>
                 {g.items.map((it) => (
                   <li key={it.name} className="flex gap-3">
                     <span className="mt-[0.6rem] h-2 w-2 shrink-0 rounded-full bg-glow" aria-hidden="true" />
                     <span className="min-w-0">
-                      <span className={`block font-semibold leading-snug text-white ${g.items.length > 4 ? 'text-[0.95rem] sm:text-lg' : 'text-lg md:text-xl'}`}>
+                      <span className={`block font-semibold leading-snug text-white text-lg md:text-xl`}>
                         {it.name}
                       </span>
                       {it.detail && (
-                        <span className="mt-1 block text-justify text-sm font-medium leading-snug text-white/70 hyphens-auto md:text-base">
+                        <span className="mt-1 block text-pretty text-[15px] font-medium leading-snug text-white/70 md:text-base">
                           {it.detail}
                         </span>
                       )}
@@ -312,9 +312,9 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
               <a
                 href="#book"
                 onClick={() => onPick(g.option)}
-                className="liquid-glass mt-5 inline-flex min-h-11 items-center rounded-full px-6 text-sm font-semibold text-white transition duration-300 hover:bg-white/10"
+                className="liquid-glass mt-5 inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-6 text-sm font-semibold text-white transition duration-300 hover:bg-white/10"
               >
-                {['Book a consultation', 'Book a test', 'Book a procedure', 'Book a home or hospital test'][i]}
+                {['Book a consultation', 'Book a test', 'Book a procedure', 'Book a home test'][i]}
               </a>
             </li>
           ))}
@@ -705,7 +705,7 @@ export function Contact({ service, setService }: { service: Service; setService:
           )}
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div id="reach-us" className="flex scroll-mt-6 flex-col gap-6">
           <a
             href={CLINIC.mapUrl}
             target="_blank"

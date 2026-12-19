@@ -4,7 +4,7 @@ import './index.css'
 import { Hero } from './components/Hero'
 import { BackgroundVideo } from './components/BackgroundVideo'
 import { Procedures } from './components/Procedures'
-import { Band, Contact, Epilepsy, Faq, Intro, Services, Visit, Why } from './components/Sections'
+import { Band, Contact, Epilepsy, Faq, Services, Visit, Why } from './components/Sections'
 import { Footer, MobileBar } from './components/Footer'
 import { BrainJourney, Signs } from './components/BrainJourney'
 import { SERVICE_OPTIONS } from './data'
@@ -23,12 +23,9 @@ function App() {
       </a>
       <BackgroundVideo />
       <Hero />
-      <div className="relative">
+      <main id="main" className="relative">
         <Services onPick={setService} />
         <Procedures />
-      </div>
-      <main id="main" className="relative">
-        <Intro />
         <BrainJourney />
         <Signs />
         <Epilepsy onPick={setService} />

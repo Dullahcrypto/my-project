@@ -27,7 +27,7 @@ export const NAV_LINKS = [
   { href: '/#services', label: 'Services' },
   { href: '/#procedures', label: 'Procedures' },
   { href: '/#visit', label: 'Your visit' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/#reach-us', label: 'Contact' },
 ]
 
 export const SERVICE_OPTIONS = [
