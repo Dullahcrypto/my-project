@@ -234,29 +234,24 @@ export function BrainJourney() {
   return (
     <section aria-labelledby="journey-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
-        <div className="reveal max-w-3xl">
+        <div className="reveal mx-auto max-w-3xl">
           <h2 id="journey-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
             <SplitWords text="Your nervous system, and how we test every part of it." />
           </h2>
         </div>
 
-        <ol className="relative mt-12 md:mt-20">
-          {/* The line that links the steps. */}
-          <span className="absolute bottom-0 left-[15px] top-0 w-px bg-white/15 md:left-1/2" aria-hidden="true" />
-          {STEPS.map((s, i) => (
-            <li key={s.label} className="relative grid gap-6 pb-16 pl-12 last:pb-0 md:grid-cols-2 md:gap-16 md:pb-28 md:pl-0">
-              <span
-                className="absolute left-[10px] top-3 z-10 h-3 w-3 rounded-full bg-white/70 ring-4 ring-ink md:left-1/2 md:-translate-x-1/2"
-                aria-hidden="true"
-              />
-              <div className={`reveal ${i % 2 ? 'md:order-2' : ''} liquid-glass glass-panel anim-zone overflow-hidden rounded-[2rem] ${s.label === 'The plan' ? 'py-6 sm:aspect-[4/3] sm:py-0' : 'aspect-[4/3]'}`}>
-                {s.visual}
-              </div>
-              <div className={`reveal flex flex-col justify-center ${i % 2 ? 'md:order-1 md:items-end md:text-right' : ''}`} style={{ ['--delay' as string]: '0.12s' }}>
-                <h3 className="text-2xl font-semibold leading-tight tracking-[-0.01em] text-white sm:text-3xl"><SplitWords text={s.title} /></h3>
-                <p className="mt-4 max-w-md text-base leading-relaxed text-white/75">{s.text}</p>
-                <p className="mt-4 max-w-md text-sm font-semibold text-glow md:text-base">{s.test}</p>
-              </div>
+        {/* Animations only: each one shows its step on its own. */}
+        <ol className="mx-auto mt-10 grid max-w-3xl gap-5 md:mt-14 md:gap-6">
+          {STEPS.map((s) => (
+            <li
+              key={s.label}
+              className={`reveal liquid-glass glass-panel anim-zone relative overflow-hidden rounded-[2rem] ${s.label === 'The plan' ? 'py-8 sm:aspect-[16/10] sm:py-0' : 'aspect-[16/10]'}`}
+              aria-label={`${s.label}: ${s.title}`}
+            >
+              {s.visual}
+              <span className="liquid-glass absolute left-4 top-4 rounded-full px-4 py-2 text-sm font-semibold text-white">
+                {s.label}
+              </span>
             </li>
           ))}
         </ol>

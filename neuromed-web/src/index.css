@@ -203,11 +203,11 @@ h1, h2, h3 {
   }
 }
 
-/* Service cards stack on phones: each one sticks and the next slides over it. */
-@media (max-width: 639px) {
-  .stack-card {
-    background: #111725;
-    box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.55);
-  }
+/* Service cards stack: each one sticks and the next slides over it. */
+.stack-card {
+  background: #111725;
+  box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.55);
 }
 
+
+@keyframes clip-progress { from { width: 0 } to { width: 100% } }
