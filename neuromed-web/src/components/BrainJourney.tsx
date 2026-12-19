@@ -71,7 +71,6 @@ export function EegTrace() {
           </g>
         </g>
       ))}
-      <text x="8" y="16" fill="white" fillOpacity="0.4" fontSize="10" fontFamily="Red Hat Text, sans-serif">Fp1, F3, C3, P3</text>
     </svg>
   )
 }
@@ -234,29 +233,24 @@ export function BrainJourney() {
   return (
     <section aria-labelledby="journey-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
-        <div className="reveal max-w-3xl">
-          <h2 id="journey-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
+        <div className="reveal mx-auto max-w-3xl">
+          <h2 id="journey-title" className="text-balance text-3xl font-semibold leading-[1.06] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
             <SplitWords text="Your nervous system, and how we test every part of it." />
           </h2>
         </div>
 
-        <ol className="relative mt-12 md:mt-20">
-          {/* The line that links the steps. */}
-          <span className="absolute bottom-0 left-[15px] top-0 w-px bg-white/15 md:left-1/2" aria-hidden="true" />
-          {STEPS.map((s, i) => (
-            <li key={s.label} className="relative grid gap-6 pb-16 pl-12 last:pb-0 md:grid-cols-2 md:gap-16 md:pb-28 md:pl-0">
-              <span
-                className="absolute left-[10px] top-3 z-10 h-3 w-3 rounded-full bg-white/70 ring-4 ring-ink md:left-1/2 md:-translate-x-1/2"
-                aria-hidden="true"
-              />
-              <div className={`reveal ${i % 2 ? 'md:order-2' : ''} liquid-glass glass-panel anim-zone overflow-hidden rounded-[2rem] ${s.label === 'The plan' ? 'py-6 sm:aspect-[4/3] sm:py-0' : 'aspect-[4/3]'}`}>
-                {s.visual}
-              </div>
-              <div className={`reveal flex flex-col justify-center ${i % 2 ? 'md:order-1 md:items-end md:text-right' : ''}`} style={{ ['--delay' as string]: '0.12s' }}>
-                <h3 className="text-2xl font-semibold leading-tight tracking-[-0.01em] text-white sm:text-3xl"><SplitWords text={s.title} /></h3>
-                <p className="mt-4 max-w-md text-base leading-relaxed text-white/75">{s.text}</p>
-                <p className="mt-4 max-w-md text-sm font-semibold text-glow md:text-base">{s.test}</p>
-              </div>
+        {/* Animations only: each one shows its step on its own. */}
+        <ol className="mx-auto mt-10 grid max-w-3xl gap-5 md:mt-14 md:gap-6">
+          {STEPS.map((s) => (
+            <li
+              key={s.label}
+              className={`reveal liquid-glass glass-panel anim-zone relative overflow-hidden rounded-[2rem] ${s.label === 'The plan' ? 'py-8 sm:aspect-[16/10] sm:py-0' : 'aspect-[16/10]'}`}
+              aria-label={`${s.label}: ${s.title}`}
+            >
+              <div className={s.label === 'The plan' ? 'pt-12' : 'absolute inset-x-0 bottom-0 top-14 sm:top-16'}>{s.visual}</div>
+              <span className="liquid-glass absolute left-4 top-4 z-10 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white sm:text-sm">
+                {s.label}
+              </span>
             </li>
           ))}
         </ol>
@@ -311,18 +305,18 @@ export function Signs() {
           <SplitWords text="Signs worth checking with a specialist." />
         </h2>
       </div>
-      <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:mt-14 lg:grid-cols-3">
+      <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:mt-14 lg:grid-cols-3">
         {SIGNS.map((s, i) => (
           <li
             key={s.title}
-            className="reveal liquid-glass glass-panel group rounded-3xl p-4 sm:p-6"
+            className="reveal liquid-glass glass-panel group rounded-[1.75rem] p-5 sm:p-6"
             style={{ ['--delay' as string]: `${(i % 3) * 0.1 + Math.floor(i / 3) * 0.05}s` }}
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition duration-300 group-hover:bg-white group-hover:text-ink sm:h-11 sm:w-11">
               <s.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
-            <h3 className="mt-4 text-sm font-semibold leading-snug text-white sm:mt-6 sm:text-lg">{s.title}</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/70 sm:text-sm">{s.text}</p>
+            <h3 className="mt-4 text-balance text-lg font-semibold leading-snug text-white sm:mt-6">{s.title}</h3>
+            <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-white/75 sm:text-base">{s.text}</p>
           </li>
         ))}
       </ul>

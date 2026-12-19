@@ -82,7 +82,7 @@ function Privacy() {
 
       <H>Third-party services on this website</H>
       <P>
-        The homepage background video may load from a content delivery network, and the map link opens Google Maps. These services may receive your IP address when you use them. We do not use
+        The homepage background video may load from a content delivery network, some photos and short clips may load from Unsplash and Mixkit, and the map link opens Google Maps. These services may receive your IP address when you use them. We do not use
         advertising or tracking cookies.
       </P>
 

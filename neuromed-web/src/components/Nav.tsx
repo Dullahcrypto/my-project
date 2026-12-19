@@ -50,8 +50,8 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
               {link.label}
             </a>
           ))}
-          <a href="/#book" className="text-sm font-medium text-white/85 transition-opacity hover:opacity-100">
-            Book
+          <a href="/#book" className="-my-1 rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink transition hover:bg-white/90">
+            Book a visit
           </a>
         </div>
 
@@ -59,7 +59,7 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
           href={`tel:${phone.tel}`}
           aria-label={`Call the clinic on ${phone.label}`}
           title={`Call ${phone.label}`}
-          className="liquid-glass hidden h-10 w-10 items-center justify-center rounded-full transition duration-300 hover:bg-white/10 md:flex"
+          className="liquid-glass hidden h-11 w-11 items-center justify-center rounded-full transition duration-300 hover:bg-white/10 md:flex"
         >
           <Phone className="h-[18px] w-[18px] text-white/80" strokeWidth={1.5} />
         </a>
@@ -70,7 +70,7 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="liquid-glass relative z-50 flex h-10 w-10 items-center justify-center rounded-full md:hidden"
+          className="liquid-glass relative z-50 flex h-11 w-11 items-center justify-center rounded-full md:hidden"
         >
           <Menu
             className={`absolute h-5 w-5 text-white/90 transition-[opacity,transform] duration-200 ${
@@ -96,16 +96,16 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
         inert={!menuOpen}
       >
         <div
-          className={`flex h-full flex-col items-center justify-center gap-8 transition-transform duration-500 ease-out ${
+          className={`flex h-full flex-col items-center justify-center gap-4 transition-transform duration-500 ease-out ${
             menuOpen ? 'translate-y-0' : '-translate-y-8'
           }`}
         >
-          {[...NAV_LINKS, { href: '/#book', label: 'Book a Visit' }].map((link) => (
+          {[...NAV_LINKS, { href: '/#book', label: 'Book a visit' }].map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className={`text-2xl font-medium ${link.label === current ? 'text-white' : 'text-white/85'}`}
+              className={`px-4 py-2 text-2xl font-medium ${link.label === current ? 'text-white' : 'text-white/85'}`}
             >
               {link.label}
             </a>

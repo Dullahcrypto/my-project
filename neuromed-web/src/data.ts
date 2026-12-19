@@ -25,7 +25,9 @@ export const HERO_VIDEO =
 export const NAV_LINKS = [
   { href: '/#top', label: 'Home' },
   { href: '/#services', label: 'Services' },
-  { href: '/#epilepsy', label: 'Epilepsy Care' },
+  { href: '/#procedures', label: 'Procedures' },
+  { href: '/#visit', label: 'Your visit' },
+  { href: '/#reach-us', label: 'Contact' },
 ]
 
 export const SERVICE_OPTIONS = [
