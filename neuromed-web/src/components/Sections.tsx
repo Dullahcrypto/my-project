@@ -20,7 +20,7 @@ type Service = (typeof SERVICE_OPTIONS)[number]
 
 function H2({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
+    <h2 id={id} className="text-balance text-3xl font-extrabold leading-[1.08] tracking-[-0.01em] text-ink sm:text-4xl md:text-5xl">
       {typeof children === 'string' ? <SplitWords text={children} /> : children}
     </h2>
   )
@@ -33,9 +33,9 @@ const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20'
 export function Intro() {
   return (
     <section aria-label="About Neuromed" className={`${wrap} py-16 md:py-36`}>
-      <p className="reveal max-w-5xl text-2xl font-normal leading-[1.3] tracking-[-0.01em] text-white sm:text-3xl md:text-[2.75rem]">
+      <p className="reveal max-w-5xl text-2xl font-semibold leading-[1.3] tracking-[-0.01em] text-ink sm:text-3xl md:text-[2.75rem]">
         Neuromed is a neurology clinic in Jabi, Abuja.{' '}
-        <span className="text-white/75">
+        <span className="text-ink/75">
           We find out what is happening in the brain and nerves, explain it plainly, and treat it, so patients and
           families are not passed from place to place.
         </span>
@@ -180,7 +180,7 @@ function ServiceSlider({ items }: { items: ServiceItem[] }) {
   return (
     <div
       ref={ref}
-      className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 sm:aspect-[16/9] lg:aspect-[5/2]"
+      className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl bg-ink/[0.03] ring-1 ring-ink/10 sm:aspect-[16/9] lg:aspect-[5/2]"
       onPointerDown={(e) => {
         startX.current = e.clientX
         setHeld(true)
@@ -270,8 +270,9 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
     <section id="services" aria-labelledby="services-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
         <div className="reveal">
+          <p className="eyebrow mb-4">Services</p>
           <H2 id="services-title">Neurology services, all on site.</H2>
-          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">
+          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-semibold leading-relaxed text-ink/80 md:text-lg">
             Clinical care, diagnostic tests, therapeutic interventions, and tests at home or in hospital. Scroll
             through each group below.
           </p>
@@ -279,26 +280,26 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
 
         <ul ref={listRef} className="mt-10 flex flex-col gap-[30svh] md:mt-14">
           {SERVICE_GROUPS.map((g, i) => (
-            <li key={g.title} className="stack-card liquid-glass glass-panel sticky overflow-clip rounded-[1.75rem] p-5 sm:p-8 md:p-10">
-              <div className="sticky top-0 z-10 -mx-1 -mt-3 flex items-center gap-3 bg-[#111725] px-1 py-3 shadow-[0_8px_12px_-8px_rgba(0,0,0,.6)]">
-                <span className="liquid-glass flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
-                  <g.icon className="h-5 w-5 text-white/90" strokeWidth={1.75} aria-hidden="true" />
+            <li key={g.title} className="stack-card card sticky overflow-clip rounded-[1.75rem] p-5 sm:p-8 md:p-10">
+              <div className="sticky top-0 z-10 -mx-1 -mt-3 flex items-center gap-3 bg-white px-1 py-3 shadow-[0_10px_12px_-10px_rgba(10,20,48,.18)]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                  <g.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 </span>
-                <h3 className="min-w-0 text-balance text-xl font-semibold leading-tight tracking-[-0.01em] text-white sm:text-2xl md:text-4xl">{g.title}</h3>
-                <span className="ml-auto shrink-0 whitespace-nowrap text-xs font-semibold tabular-nums text-white/60 sm:text-sm">0{i + 1} / 04</span>
+                <h3 className="min-w-0 text-balance text-xl font-extrabold leading-tight tracking-[-0.02em] text-ink sm:text-2xl md:text-4xl">{g.title}</h3>
+                <span className="ml-auto shrink-0 whitespace-nowrap text-xs font-semibold tabular-nums text-ink/60 sm:text-sm">0{i + 1} / 04</span>
               </div>
-              <p className="mt-4 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">{g.desc}</p>
+              <p className="mt-4 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-semibold leading-relaxed text-ink/80 md:text-lg">{g.desc}</p>
 
-              <ul className={`mt-5 grid gap-x-8 gap-y-3 border-t border-white/10 pt-5 sm:grid-cols-2`}>
+              <ul className={`mt-5 grid gap-x-8 gap-y-3 border-t border-ink/10 pt-5 sm:grid-cols-2`}>
                 {g.items.map((it) => (
                   <li key={it.name} className="flex gap-3">
-                    <span className="mt-[0.6rem] h-2 w-2 shrink-0 rounded-full bg-glow" aria-hidden="true" />
+                    <span className="mt-[0.6rem] h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                     <span className="min-w-0">
-                      <span className={`block font-semibold leading-snug text-white text-lg md:text-xl`}>
+                      <span className={`block font-bold leading-snug text-ink text-lg md:text-xl`}>
                         {it.name}
                       </span>
                       {it.detail && (
-                        <span className="mt-1 block text-pretty text-[15px] font-medium leading-snug text-white/70 md:text-base">
+                        <span className="mt-1 block text-pretty text-[15px] font-semibold leading-snug text-ink/70 md:text-base">
                           {it.detail}
                         </span>
                       )}
@@ -312,7 +313,7 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
               <a
                 href="#book"
                 onClick={() => onPick(g.option)}
-                className="liquid-glass mt-5 inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-6 text-sm font-semibold text-white transition duration-300 hover:bg-white/10"
+                className="btn-primary mt-6 whitespace-nowrap"
               >
                 {['Book a consultation', 'Book a test', 'Book a procedure', 'Book a home test'][i]}
               </a>
@@ -349,8 +350,9 @@ export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
         </figure>
 
         <div className="reveal order-1 md:order-2">
+          <p className="eyebrow mb-4">Epilepsy care</p>
           <H2 id="epilepsy-title">See what the brain is doing, then bring seizures under control.</H2>
-          <p className="mt-6 text-base font-normal leading-relaxed text-white/75 md:text-lg">
+          <p className="mt-6 text-base font-semibold leading-relaxed text-ink/75 md:text-lg">
             A seizure is frightening for the person and for everyone around them. With video EEG we record the brain
             while an episode happens, identify the type of epilepsy, and choose medication that fits. Follow-up visits
             keep the plan working, and refills come from our pharmacy.
@@ -358,7 +360,7 @@ export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
           <a
             href="#book"
             onClick={() => onPick('EEG / Video EEG')}
-            className="liquid-glass mt-10 inline-flex items-center rounded-full px-6 py-3 text-sm font-medium text-white transition duration-300 hover:bg-white/10"
+            className="btn-primary mt-10"
           >
             Book an EEG
           </a>
@@ -389,14 +391,14 @@ export function Band() {
         <div className="reveal max-w-2xl">
           <h2
             id="band-title"
-            className="text-3xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl"
+            className="text-3xl font-black leading-[1.02] text-white sm:text-5xl md:text-6xl"
           >
             <SplitWords text="Fewer seizures. More school days, work days and family days." />
           </h2>
         </div>
         <a
           href="#book"
-          className="reveal liquid-glass inline-flex w-max shrink-0 items-center rounded-full px-6 py-3 text-sm font-medium text-white transition duration-300 hover:bg-white/10"
+          className="reveal inline-flex min-h-11 w-max shrink-0 items-center rounded-full bg-white px-7 py-3 text-sm font-bold text-ink transition duration-300 hover:bg-white/90"
         >
           Start with a consultation
         </a>
@@ -418,21 +420,22 @@ export function Visit() {
   return (
     <section id="visit" aria-labelledby="visit-title" className={`${wrap} py-16 md:py-28`}>
       <div className="reveal max-w-2xl">
+        <p className="eyebrow mb-4">Your visit</p>
         <H2 id="visit-title">From first symptom to a clear plan.</H2>
       </div>
       <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
         {STEPS.map((s, i) => (
           <li
             key={s.title}
-            className="reveal liquid-glass glass-panel rounded-3xl p-6"
+            className="reveal card rounded-3xl p-6"
             style={{ ['--delay' as string]: `${i * 0.08}s` }}
           >
             <div className="flex items-center justify-between">
-              <s.icon className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-xs font-normal tabular-nums text-white/70">Step {i + 1}</span>
+              <s.icon className="h-5 w-5 text-ink/80" strokeWidth={1.5} aria-hidden="true" />
+              <span className="text-xs font-semibold tabular-nums text-ink/70">Step {i + 1}</span>
             </div>
-            <h3 className="mt-10 text-lg font-medium tracking-[-0.01em] text-white">{s.title}</h3>
-            <p className="mt-2 text-sm font-normal leading-relaxed text-white/75">{s.text}</p>
+            <h3 className="mt-10 text-lg font-semibold tracking-[-0.01em] text-ink">{s.title}</h3>
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-ink/75">{s.text}</p>
           </li>
         ))}
       </ol>
@@ -484,13 +487,14 @@ export function Why() {
 
       <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-[1fr_1.2fr] md:gap-16">
         <div className="reveal">
+          <p className="eyebrow mb-4">Why Neuromed</p>
           <H2 id="why-title">Specialist care, without the runaround.</H2>
         </div>
         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {REASONS.map(([title, text], i) => (
-            <li key={title} className="reveal border-t border-white/10 pt-5" style={{ ['--delay' as string]: `${i * 0.08}s` }}>
-              <strong className="block text-base font-medium text-white">{title}</strong>
-              <span className="mt-1 block text-sm font-normal leading-relaxed text-white/75">{text}</span>
+            <li key={title} className="reveal border-t border-ink/10 pt-5" style={{ ['--delay' as string]: `${i * 0.08}s` }}>
+              <strong className="block text-base font-semibold text-ink">{title}</strong>
+              <span className="mt-1 block text-sm font-semibold leading-relaxed text-ink/75">{text}</span>
             </li>
           ))}
         </ul>
@@ -524,16 +528,17 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-title" className={`${wrap} py-16 md:py-28`}>
       <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
         <div className="reveal">
+          <p className="eyebrow mb-4">FAQ</p>
           <H2 id="faq-title">Questions patients ask us.</H2>
-          <p className="mt-6 text-base font-normal text-white/75">
+          <p className="mt-6 text-base font-semibold text-ink/75">
             Still unsure? Call{' '}
-            <a href={`tel:${CLINIC.phones[1].tel}`} className="text-white underline underline-offset-4">
+            <a href={`tel:${CLINIC.phones[1].tel}`} className="text-ink underline underline-offset-4">
               {CLINIC.phones[1].label}
             </a>{' '}
             and we’ll walk you through it.
           </p>
         </div>
-        <div className="reveal divide-y divide-white/10 border-y border-white/10">
+        <div className="reveal divide-y divide-ink/10 border-y border-ink/10">
           {FAQS.map((f, i) => {
             const isOpen = open === i
             return (
@@ -544,12 +549,12 @@ export function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-${i}`}
                     onClick={() => setOpen(isOpen ? -1 : i)}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left text-base font-medium text-white sm:text-lg"
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left text-base font-semibold text-ink sm:text-lg"
                   >
                     {f.q}
-                    <span className="liquid-glass flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
                       <Plus
-                        className={`h-4 w-4 text-white/80 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
+                        className={`h-4 w-4 text-ink/80 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
@@ -561,7 +566,7 @@ export function Faq() {
                   className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
                   inert={!isOpen}
                 >
-                  <p className="overflow-hidden pr-0 text-sm sm:pr-12 font-normal leading-relaxed text-white/75 sm:text-base">
+                  <p className="overflow-hidden pr-0 text-sm sm:pr-12 font-semibold leading-relaxed text-ink/75 sm:text-base">
                     <span className="block pb-6">{f.a}</span>
                   </p>
                 </div>
@@ -577,7 +582,7 @@ export function Faq() {
 /* ------------------------------------------------------- Book & contact */
 
 const field =
-  'mt-2 block w-full rounded-2xl border border-white/45 bg-white/[0.04] px-4 py-3 text-base font-semibold text-white placeholder:text-white/60 transition focus:border-white/70 focus:bg-white/[0.07] focus:outline-none'
+  'mt-2 block w-full rounded-2xl border-[1.5px] border-ink/15 bg-paper/60 px-4 py-3 text-base font-semibold text-ink placeholder:text-ink/50 transition focus:border-accent focus:bg-white focus:outline-none'
 
 export function Contact({ service, setService }: { service: Service; setService: (s: Service) => void }) {
   const [sentUrl, setSentUrl] = useState<string | null>(null)
@@ -604,17 +609,17 @@ export function Contact({ service, setService }: { service: Service; setService:
   return (
     <section id="contact" aria-label="Book and contact" className={`${wrap} py-16 md:py-28`}>
       <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
-        <div id="book" className="reveal liquid-glass glass-panel scroll-mt-6 rounded-[2rem] p-6 sm:p-10">
+        <div id="book" className="reveal card scroll-mt-6 rounded-[2rem] p-6 sm:p-10">
           {sentUrl ? (
             <div id="book-done" tabIndex={-1} className="outline-none">
               <H2>Press send in WhatsApp to finish your request.</H2>
-              <p className="mt-6 text-base font-normal text-white/75">
+              <p className="mt-6 text-base font-semibold text-ink/75">
                 The clinic will reply to confirm a time. If WhatsApp didn’t open,{' '}
-                <a href={sentUrl} target="_blank" rel="noopener" className="text-white underline underline-offset-4">
+                <a href={sentUrl} target="_blank" rel="noopener" className="text-ink underline underline-offset-4">
                   open it here
                 </a>{' '}
                 or call{' '}
-                <a href={`tel:${CLINIC.phones[0].tel}`} className="text-white underline underline-offset-4">
+                <a href={`tel:${CLINIC.phones[0].tel}`} className="text-ink underline underline-offset-4">
                   {CLINIC.phones[0].label}
                 </a>
                 .
@@ -622,7 +627,7 @@ export function Contact({ service, setService }: { service: Service; setService:
               <button
                 type="button"
                 onClick={() => setSentUrl(null)}
-                className="liquid-glass mt-8 rounded-full px-6 py-3 text-sm font-medium text-white transition duration-300 hover:bg-white/10"
+                className="btn-outline mt-8"
               >
                 Send another request
               </button>
@@ -632,11 +637,11 @@ export function Contact({ service, setService }: { service: Service; setService:
               <H2>Tell us what’s going on. We’ll call you back.</H2>
 
               <div className="mt-10 grid gap-5 sm:grid-cols-2">
-                <label className="block text-sm font-medium text-white/80">
+                <label className="block text-sm font-semibold text-ink/80">
                   Full name
                   <input className={field} type="text" name="name" required maxLength={80} autoComplete="name" />
                 </label>
-                <label className="block text-sm font-medium text-white/80">
+                <label className="block text-sm font-semibold text-ink/80">
                   Phone number
                   <input
                     className={field}
@@ -650,31 +655,31 @@ export function Contact({ service, setService }: { service: Service; setService:
                   />
                 </label>
               </div>
-              <label className="mt-5 block text-sm font-medium text-white/80">
+              <label className="mt-5 block text-sm font-semibold text-ink/80">
                 What do you need?
                 <select
-                  className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2214%22 fill=%22none%22 stroke=%22white%22 stroke-width=%221.5%22><path d=%22M3 5l4 4 4-4%22/></svg>')] bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10`}
+                  className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2214%22 fill=%22none%22 stroke=%22%230a1430%22 stroke-width=%221.5%22><path d=%22M3 5l4 4 4-4%22/></svg>')] bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10`}
                   name="service"
                   value={service}
                   onChange={(e) => setService(e.target.value as Service)}
                 >
                   {SERVICE_OPTIONS.map((o) => (
-                    <option key={o} className="bg-ink-2">
+                    <option key={o}>
                       {o}
                     </option>
                   ))}
                 </select>
               </label>
-              <label className="mt-5 block text-sm font-medium text-white/80">
-                Symptoms <span className="font-normal text-white/65">(optional)</span>
+              <label className="mt-5 block text-sm font-semibold text-ink/80">
+                Symptoms <span className="font-semibold text-ink/65">(optional)</span>
                 <textarea className={`${field} resize-y`} name="notes" rows={3} maxLength={500} />
               </label>
-              <label className="mt-6 flex items-start gap-3 text-sm font-normal leading-relaxed text-white/85">
-                <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 shrink-0 accent-white" />
+              <label className="mt-6 flex items-start gap-3 text-sm font-semibold leading-relaxed text-ink/80">
+                <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 shrink-0 accent-[#2440f0]" />
                 <span>
                   I agree that Neuromed Medical Clinic may use these details to contact me about this appointment, as
                   described in the{' '}
-                  <a href="/privacy.html" className="text-white underline underline-offset-4">
+                  <a href="/privacy.html" className="text-ink underline underline-offset-4">
                     privacy policy
                   </a>
                   .
@@ -682,21 +687,21 @@ export function Contact({ service, setService }: { service: Service; setService:
               </label>
               <button
                 type="submit"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-ink transition duration-300 hover:bg-white/85"
+                className="btn-primary mt-8"
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 Send request on WhatsApp
               </button>
-              <p className="mt-4 text-xs font-normal text-white/65">
+              <p className="mt-4 text-xs font-semibold text-ink/65">
                 This opens WhatsApp with your request filled in. Press send to reach the clinic. No WhatsApp? Call{' '}
-                <a href={`tel:${CLINIC.phones[0].tel}`} className="text-white/80 underline underline-offset-2">
+                <a href={`tel:${CLINIC.phones[0].tel}`} className="text-ink/80 underline underline-offset-2">
                   {CLINIC.phones[0].label}
                 </a>
                 .
               </p>
-              <p className="mt-6 rounded-2xl border border-amber-300/30 bg-amber-300/[0.06] px-4 py-3 text-sm font-normal text-amber-100">
+              <p className="mt-6 rounded-2xl border border-amber-400/50 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
                 Sudden weakness, a drooping face or slurred speech can be a stroke.{' '}
-                <a href="tel:112" className="font-medium text-white underline underline-offset-2">
+                <a href="tel:112" className="font-semibold text-ink underline underline-offset-2">
                   Call 112
                 </a>{' '}
                 or go to the nearest emergency room now.
@@ -710,57 +715,57 @@ export function Contact({ service, setService }: { service: Service; setService:
             href={CLINIC.mapUrl}
             target="_blank"
             rel="noopener"
-            className="reveal liquid-glass glass-panel group relative block overflow-hidden rounded-[2rem] p-6 sm:p-8"
+            className="reveal card group relative block overflow-hidden rounded-[2rem] p-6 sm:p-8"
           >
             {/* Stylised street grid, not a real map. */}
             <svg className="absolute inset-0 h-full w-full opacity-[0.18]" aria-hidden="true">
               <defs>
                 <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
-                  <path d="M36 0H0V36" fill="none" stroke="white" strokeWidth="0.6" />
+                  <path d="M36 0H0V36" fill="none" stroke="#0a1430" strokeWidth="0.6" />
                 </pattern>
               </defs>
               <rect width="100%" height="100%" fill="url(#grid)" />
-              <path d="M-20 70 C 120 30, 260 120, 620 40" stroke="white" strokeWidth="6" fill="none" opacity="0.6" />
+              <path d="M-20 70 C 120 30, 260 120, 620 40" stroke="#2440f0" strokeWidth="6" fill="none" opacity="0.6" />
               <ellipse cx="78%" cy="30%" rx="70" ry="38" fill="#6f8cff" opacity="0.7" />
             </svg>
             <div className="relative">
-              <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full">
-                <MapPin className="h-5 w-5 text-white" strokeWidth={1.5} aria-hidden="true" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-white">
+                <MapPin className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <p className="mt-16 text-sm font-medium text-white/75">Visit us in Jabi, Abuja</p>
-              <p className="mt-3 text-lg font-medium leading-snug tracking-[-0.01em] text-white">{CLINIC.addressLine1}</p>
-              <p className="mt-1 text-sm font-normal text-white/75">{CLINIC.addressLine2}</p>
-              <span className="mt-6 inline-block text-sm font-medium text-white underline decoration-white/50 underline-offset-4 group-hover:decoration-white">
+              <p className="mt-16 text-sm font-semibold text-ink/75">Visit us in Jabi, Abuja</p>
+              <p className="mt-3 text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">{CLINIC.addressLine1}</p>
+              <p className="mt-1 text-sm font-semibold text-ink/75">{CLINIC.addressLine2}</p>
+              <span className="mt-6 inline-block text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 group-hover:decoration-ink">
                 Open in Google Maps ↗
               </span>
             </div>
           </a>
 
           <div className="reveal grid gap-6 sm:grid-cols-2">
-            <div className="liquid-glass glass-panel rounded-[2rem] p-6">
-              <Phone className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
-              <h3 className="mt-6 text-sm font-medium text-white/75">Call</h3>
+            <div className="card rounded-[2rem] p-6">
+              <Phone className="h-5 w-5 text-ink/80" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="mt-6 text-sm font-semibold text-ink/75">Call</h3>
               {CLINIC.phones.map((p) => (
-                <a key={p.tel} href={`tel:${p.tel}`} className="mt-2 block text-lg font-semibold text-white underline-offset-4 hover:underline">
+                <a key={p.tel} href={`tel:${p.tel}`} className="mt-2 block text-lg font-semibold text-ink underline-offset-4 hover:underline">
                   {p.label}
                 </a>
               ))}
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium text-white/80 underline decoration-white/50 underline-offset-4 hover:text-white">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-ink/80 underline decoration-ink/30 underline-offset-4 hover:text-ink">
                 Chat on WhatsApp ↗
               </a>
             </div>
-            <div className="liquid-glass glass-panel rounded-[2rem] p-6">
-              <Clock className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
-              <h3 className="mt-6 text-sm font-medium text-white/75">Hours</h3>
+            <div className="card rounded-[2rem] p-6">
+              <Clock className="h-5 w-5 text-ink/80" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="mt-6 text-sm font-semibold text-ink/75">Hours</h3>
               <dl className="mt-2 space-y-1">
                 {CLINIC.hours.map((h) => (
-                  <div key={h.days} className="flex justify-between gap-4 text-base text-white">
-                    <dt className="font-normal text-white/85">{h.days}</dt>
+                  <div key={h.days} className="flex justify-between gap-4 text-base text-ink">
+                    <dt className="font-semibold text-ink/80">{h.days}</dt>
                     <dd className="whitespace-nowrap tabular-nums">{h.time}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-sm font-normal text-white/65">{CLINIC.hoursNote}</p>
+              <p className="mt-3 text-sm font-semibold text-ink/65">{CLINIC.hoursNote}</p>
             </div>
           </div>
         </div>

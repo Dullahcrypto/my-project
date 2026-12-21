@@ -69,9 +69,10 @@ export function Procedures() {
     <section id="procedures" aria-labelledby="procedures-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20">
         <div className="reveal">
+          <p className="eyebrow mb-4">Procedures</p>
           <h2
             id="procedures-title"
-            className="text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl"
+            className="text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.03em] text-white sm:text-4xl md:text-5xl"
           >
             <SplitWords text="See how the work is done." />
           </h2>

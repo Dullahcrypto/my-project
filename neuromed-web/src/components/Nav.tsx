@@ -9,7 +9,7 @@ export function Logo({ className = 'h-9 w-14 md:h-10 md:w-[62px]' }: { className
       alt=""
       width={275}
       height={176}
-      className={`${className} rounded-lg object-cover ring-1 ring-white/20`}
+      className={`${className} rounded-lg object-cover ring-1 ring-ink/10`}
     />
   )
 }
@@ -29,28 +29,28 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
         aria-label="Main"
         className="relative z-50 flex items-center justify-between px-5 pt-6 sm:px-8 sm:pt-8 md:px-16 lg:px-20"
       >
-        <a href="/#top" className="flex items-center gap-3 text-white" aria-label={`${CLINIC.name}, home`}>
+        <a href="/#top" className="flex items-center gap-3 text-ink" aria-label={`${CLINIC.name}, home`}>
           <Logo />
           <span className="leading-tight">
-            <span className="block text-[15px] font-semibold tracking-[-0.01em]">Neuromed</span>
-            <span className="block text-[11px] font-normal text-white/75">Medical Clinic, Abuja</span>
+            <span className="block font-display text-[17px] font-extrabold tracking-[-0.02em]">Neuromed</span>
+            <span className="block text-[12px] font-semibold text-ink/60">Medical Clinic, Abuja</span>
           </span>
         </a>
 
-        <div className="liquid-glass hidden items-center gap-8 rounded-full px-8 py-3 md:flex">
+        <div className="card hidden items-center gap-7 rounded-full py-2 pl-7 pr-2 md:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
               aria-current={link.label === current ? 'page' : undefined}
-              className={`text-sm font-medium transition-opacity hover:opacity-100 ${
-                link.label === current ? 'text-white' : 'text-white/85'
+              className={`text-sm font-bold transition-colors hover:text-accent ${
+                link.label === current ? 'text-ink' : 'text-ink/65'
               }`}
             >
               {link.label}
             </a>
           ))}
-          <a href="/#book" className="-my-1 rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink transition hover:bg-white/90">
+          <a href="/#book" className="btn-primary !min-h-0 !px-5 !py-2.5 !text-sm">
             Book a visit
           </a>
         </div>
@@ -59,9 +59,9 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
           href={`tel:${phone.tel}`}
           aria-label={`Call the clinic on ${phone.label}`}
           title={`Call ${phone.label}`}
-          className="liquid-glass hidden h-11 w-11 items-center justify-center rounded-full transition duration-300 hover:bg-white/10 md:flex"
+          className="card hidden h-11 w-11 items-center justify-center rounded-full transition duration-300 hover:text-accent md:flex"
         >
-          <Phone className="h-[18px] w-[18px] text-white/80" strokeWidth={1.5} />
+          <Phone className="h-[18px] w-[18px]" strokeWidth={2} />
         </a>
 
         <button
@@ -70,16 +70,16 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="liquid-glass relative z-50 flex h-11 w-11 items-center justify-center rounded-full md:hidden"
+          className="card relative z-50 flex h-11 w-11 items-center justify-center rounded-full md:hidden"
         >
           <Menu
-            className={`absolute h-5 w-5 text-white/90 transition-[opacity,transform] duration-200 ${
+            className={`absolute h-5 w-5 text-ink transition-[opacity,transform] duration-200 ${
               menuOpen ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'
             }`}
-            strokeWidth={1.5}
+            strokeWidth={2}
           />
           <X
-            className={`absolute h-5 w-5 text-white/90 transition-[opacity,transform] duration-200 ${
+            className={`absolute h-5 w-5 text-ink transition-[opacity,transform] duration-200 ${
               menuOpen ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'
             }`}
             strokeWidth={1.5}
@@ -89,7 +89,7 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-40 bg-black/80 backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-out md:hidden ${
+        className={`fixed inset-0 z-40 bg-paper/95 backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-out md:hidden ${
           menuOpen ? 'visible opacity-100' : 'pointer-events-none invisible opacity-0'
         }`}
         aria-hidden={!menuOpen}
@@ -105,16 +105,16 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className={`px-4 py-2 text-2xl font-medium ${link.label === current ? 'text-white' : 'text-white/85'}`}
+              className={`px-4 py-2 font-display text-3xl font-extrabold tracking-[-0.02em] ${link.label === 'Book a visit' ? 'text-accent' : link.label === current ? 'text-ink' : 'text-ink/75'}`}
             >
               {link.label}
             </a>
           ))}
           <a href={`tel:${phone.tel}`} onClick={() => setMenuOpen(false)} className="mt-2 flex flex-col items-center gap-3">
-            <span className="liquid-glass flex h-12 w-12 items-center justify-center rounded-full">
-              <Phone className="h-5 w-5 text-white/80" strokeWidth={1.5} />
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white">
+              <Phone className="h-5 w-5" strokeWidth={2} />
             </span>
-            <span className="text-sm font-normal text-white/75">Call {phone.label}</span>
+            <span className="text-sm font-bold text-ink/70">Call {phone.label}</span>
           </a>
         </div>
       </div>
