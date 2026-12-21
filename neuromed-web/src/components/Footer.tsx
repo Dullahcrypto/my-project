@@ -37,9 +37,6 @@ export function Footer({ withCta = true }: { withCta?: boolean }) {
                 {label}
               </a>
             ))}
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="inline-block py-1.5 text-white/75 hover:text-white">
-              WhatsApp
-            </a>
           </nav>
         </div>
       </div>

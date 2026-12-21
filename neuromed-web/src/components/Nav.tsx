@@ -1,5 +1,6 @@
-import { Menu, MessageCircle, Phone, X } from 'lucide-react'
-import { CLINIC, NAV_LINKS, WHATSAPP_URL } from '../data'
+import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { CLINIC, NAV_LINKS } from '../data'
 
 /** The clinic's own logo (a raster image until a vector version is available). */
 export function Logo({ className = 'h-9 w-14' }: { className?: string }) {
@@ -59,26 +60,10 @@ function Links({ current, onPick }: { current: string; onPick?: () => void }) {
 }
 
 function Contacts({ onPick }: { onPick?: () => void }) {
-  const phone = CLINIC.phones[0]
   return (
-    <div className="flex flex-col gap-2">
-      <a href="/#book" onClick={onPick} className="flex min-h-11 w-full items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-ink transition hover:bg-white/90">
-        Book a visit
-      </a>
-      <a href={`tel:${phone.tel}`} onClick={onPick} className="liquid-glass flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-medium text-white transition duration-300 hover:bg-white/10">
-        <Phone className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-        {phone.label}
-      </a>
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener"
-        className="mt-1 inline-flex items-center justify-center gap-2 py-2 text-sm font-medium text-white/75 hover:text-white"
-      >
-        <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-        WhatsApp us
-      </a>
-    </div>
+    <a href="/#book" onClick={onPick} className="flex min-h-11 w-full items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-ink transition hover:bg-white/90">
+      Book a visit
+    </a>
   )
 }
 
@@ -88,6 +73,15 @@ function Contacts({ onPick }: { onPick?: () => void }) {
  */
 export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
   const close = () => setMenuOpen(false)
+  // On phones the bar stays at the top; once the page scrolls it gets a glass
+  // backing so the menu button is always visible and readable.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
   return (
     <>
       <aside
@@ -104,7 +98,11 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
         <Contacts />
       </aside>
 
-      <div className="relative z-50 flex items-center justify-between px-5 pt-5 sm:px-8 lg:hidden">
+      <div
+        className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 transition-[background-color,padding,border-color] duration-300 sm:px-8 lg:hidden ${
+          scrolled ? 'border-b border-white/10 bg-black/55 py-2.5 backdrop-blur-md' : 'border-b border-transparent py-5'
+        }`}
+      >
         <Brand />
         <button
           type="button"

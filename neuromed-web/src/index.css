@@ -211,3 +211,8 @@ h1, h2, h3 {
 
 
 @keyframes clip-progress { from { width: 0 } to { width: 100% } }
+
+/* Phones: anchor links land below the fixed menu bar. */
+@media (max-width: 1023px) {
+  html { scroll-padding-top: 72px; }
+}

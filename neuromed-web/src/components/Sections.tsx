@@ -53,7 +53,7 @@ const UNSPLASH = 'https://images.unsplash.com/'
  * (/img/svc), so phones load them fast and from one place; if a copy is
  * missing, it falls back to the original on Unsplash.
  */
-function ServicePhoto({ id, alt }: { id: string; alt: string }) {
+function ServicePhoto({ id, alt, active }: { id: string; alt: string; active: boolean }) {
   const [remote, setRemote] = useState(false)
   const src = remote ? `${UNSPLASH}${id}?auto=format&fit=crop&w=900&q=70` : `/img/svc/${id}-1000.webp`
   const srcSet = remote
@@ -67,7 +67,7 @@ function ServicePhoto({ id, alt }: { id: string; alt: string }) {
       alt={alt}
       decoding="async"
       onError={() => !remote && setRemote(true)}
-      className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+      className={`absolute inset-0 h-full w-full object-cover transition-transform ease-out ${active ? 'scale-100 duration-[4000ms]' : 'scale-[1.12] duration-0'}`}
     />
   )
 }
@@ -200,21 +200,18 @@ function ServiceSlider({ items }: { items: ServiceItem[] }) {
       style={{ touchAction: 'pan-y' }}
       aria-roledescription="carousel"
     >
-      <div
-        className="flex h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        style={{ transform: `translate3d(${-index * 100}%,0,0)` }}
-      >
+      <div className="relative h-full">
         {items.map((it, i) => (
           <figure
             key={it.name}
-            className="relative h-full w-full shrink-0"
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-[900ms] ease-out ${i === index ? 'z-[1] opacity-100' : 'opacity-0'}`}
             aria-hidden={i !== index}
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${items.length}: ${it.name}`}
           >
-            {near && <ServicePhoto id={it.photo} alt={it.alt} />}
+            {near && <ServicePhoto id={it.photo} alt={it.alt} active={i === index} />}
             <div className="absolute inset-0 bg-[#05070c]/15" aria-hidden="true" />
-            <figcaption className="liquid-glass absolute bottom-4 left-4 right-4 w-max max-w-[calc(100%-2rem)] rounded-full px-4 py-2 text-sm font-semibold text-white sm:text-base">
+            <figcaption className={`liquid-glass absolute bottom-4 left-4 right-4 w-max max-w-[calc(100%-2rem)] rounded-full px-4 py-2 text-sm font-semibold text-white transition-[opacity,transform] duration-500 sm:text-base ${i === index ? 'translate-y-0 opacity-100 delay-300' : 'translate-y-3 opacity-0'}`}>
               {it.name}
             </figcaption>
           </figure>
@@ -249,20 +246,51 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
   useEffect(() => {
     const list = listRef.current
     if (!list) return
+    const cards = () => Array.from(list.children) as HTMLElement[]
     const place = () => {
-      const cards = Array.from(list.children) as HTMLElement[]
-      const room = window.innerHeight - 88 // the Call/WhatsApp/Book bar
-      cards.forEach((c, i) => {
-        c.style.top = `${Math.min(24 + i * 12, room - c.offsetHeight)}px`
+      const desktop = window.matchMedia('(min-width: 1024px)').matches
+      const room = window.innerHeight - (desktop ? 24 : 88) // the Call/WhatsApp/Book bar on phones
+      const base = desktop ? 24 : 76 // below the menu bar on phones
+      cards().forEach((c, i) => {
+        c.style.top = `${Math.min(base + i * 12, room - c.offsetHeight)}px`
       })
+      animate()
+    }
+    // As the next card slides over, the one underneath shrinks back and dims,
+    // so the groups read as a deck being dealt one on top of the other.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let ticking = false
+    const animate = () => {
+      ticking = false
+      if (reduce) return
+      const list = cards()
+      const span = window.innerHeight * 0.75
+      list.forEach((c, i) => {
+        const next = list[i + 1]
+        let p = 0
+        if (next) {
+          const dist = next.getBoundingClientRect().top - parseFloat(next.style.top || '0')
+          p = Math.min(Math.max(1 - dist / span, 0), 1)
+        }
+        c.style.transform = p ? `scale(${(1 - 0.08 * p).toFixed(4)})` : ''
+        c.style.setProperty('--dim', (p * 0.55).toFixed(3))
+      })
+    }
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(animate)
+      }
     }
     place()
     const ro = new ResizeObserver(place)
-    Array.from(list.children).forEach((c) => ro.observe(c))
+    cards().forEach((c) => ro.observe(c))
     window.addEventListener('resize', place)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       ro.disconnect()
       window.removeEventListener('resize', place)
+      window.removeEventListener('scroll', onScroll)
     }
   }, [])
 
@@ -271,7 +299,7 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
       <div className={wrap}>
         <div className="reveal">
           <H2 id="services-title">Neurology services, all on site.</H2>
-          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">
+          <p className="mt-5 max-w-[65ch] text-left sm:text-justify text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">
             Clinical care, diagnostic tests, therapeutic interventions, and tests at home or in hospital. Scroll
             through each group below.
           </p>
@@ -279,7 +307,8 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
 
         <ul ref={listRef} className="mt-10 flex flex-col gap-[30svh] md:mt-14">
           {SERVICE_GROUPS.map((g, i) => (
-            <li key={g.title} className="stack-card liquid-glass glass-panel sticky overflow-clip rounded-[1.75rem] p-5 sm:p-8 md:p-10">
+            <li key={g.title} className="stack-card liquid-glass glass-panel sticky origin-top overflow-clip rounded-[1.75rem] p-5 sm:p-8 md:p-10">
+              <span className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] bg-black" style={{ opacity: 'var(--dim, 0)' }} aria-hidden="true" />
               <div className="sticky top-0 z-10 -mx-1 -mt-3 flex items-center gap-3 bg-[#111725] px-1 py-3 shadow-[0_8px_12px_-8px_rgba(0,0,0,.6)]">
                 <span className="liquid-glass flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
                   <g.icon className="h-5 w-5 text-white/90" strokeWidth={1.75} aria-hidden="true" />
@@ -287,7 +316,7 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
                 <h3 className="min-w-0 text-balance text-xl font-semibold leading-tight tracking-[-0.01em] text-white sm:text-2xl md:text-4xl">{g.title}</h3>
                 <span className="ml-auto shrink-0 whitespace-nowrap text-xs font-semibold tabular-nums text-white/60 sm:text-sm">0{i + 1} / 04</span>
               </div>
-              <p className="mt-4 max-w-[65ch] text-left min-[380px]:text-justify text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">{g.desc}</p>
+              <p className="mt-4 max-w-[65ch] text-left sm:text-justify text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">{g.desc}</p>
 
               <ul className={`mt-5 grid gap-x-8 gap-y-3 border-t border-white/10 pt-5 sm:grid-cols-2`}>
                 {g.items.map((it) => (
@@ -431,7 +460,7 @@ export function Visit() {
               <s.icon className="h-5 w-5 text-white/85" strokeWidth={1.5} aria-hidden="true" />
               <span className="text-xs font-normal tabular-nums text-white/70">Step {i + 1}</span>
             </div>
-            <h3 className="mt-10 text-lg font-medium tracking-[-0.01em] text-white">{s.title}</h3>
+            <h3 className="mt-5 text-lg font-medium tracking-[-0.01em] text-white">{s.title}</h3>
             <p className="mt-2 text-sm font-normal leading-relaxed text-white/75">{s.text}</p>
           </li>
         ))}
@@ -458,11 +487,12 @@ const STRIP = [
 export function Why() {
   return (
     <section aria-labelledby="why-title" className={`${wrap} py-16 md:py-28`}>
-      <div className="grid gap-4 sm:grid-cols-3">
+      {/* Phones: one swipeable row instead of three tall photos. */}
+      <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0">
         {STRIP.map((p, i) => (
           <figure
             key={p.label}
-            className="reveal relative overflow-hidden rounded-3xl"
+            className="reveal relative w-[80%] shrink-0 snap-center overflow-hidden rounded-3xl sm:w-auto"
             style={{ ['--delay' as string]: `${i * 0.08}s` }}
           >
             <img
@@ -514,7 +544,7 @@ const FAQS = [
   { q: 'How long until I get my results?', a: 'It depends on the test. Ask when you book and we will tell you when to expect your results.' },
   {
     q: 'What does a consultation cost?',
-    a: 'Fees depend on the consultation and the tests you need. Call 0810 007 0670 or message us on WhatsApp for current prices.',
+    a: 'Fees depend on the consultation and the tests you need. Ask us when you book and we will tell you the current prices.',
   },
 ]
 
@@ -525,13 +555,6 @@ export function Faq() {
       <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
         <div className="reveal">
           <H2 id="faq-title">Questions patients ask us.</H2>
-          <p className="mt-6 text-base font-normal text-white/75">
-            Still unsure? Call{' '}
-            <a href={`tel:${CLINIC.phones[1].tel}`} className="text-white underline underline-offset-4">
-              {CLINIC.phones[1].label}
-            </a>{' '}
-            and we’ll walk you through it.
-          </p>
         </div>
         <div className="reveal divide-y divide-white/10 border-y border-white/10">
           {FAQS.map((f, i) => {
@@ -688,11 +711,7 @@ export function Contact({ service, setService }: { service: Service; setService:
                 Send request on WhatsApp
               </button>
               <p className="mt-4 text-xs font-normal text-white/65">
-                This opens WhatsApp with your request filled in. Press send to reach the clinic. No WhatsApp? Call{' '}
-                <a href={`tel:${CLINIC.phones[0].tel}`} className="text-white/80 underline underline-offset-2">
-                  {CLINIC.phones[0].label}
-                </a>
-                .
+                This opens WhatsApp with your request filled in. Press send to reach the clinic.
               </p>
               <p className="mt-6 rounded-2xl border border-amber-300/30 bg-amber-300/[0.06] px-4 py-3 text-sm font-normal text-amber-100">
                 Sudden weakness, a drooping face or slurred speech can be a stroke.{' '}

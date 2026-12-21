@@ -19,7 +19,7 @@ const A = ({ href, children, ext }: { href: string; children: ReactNode; ext?: b
 
 function Privacy() {
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-20 text-base font-normal leading-relaxed text-white/85 sm:px-8 md:pt-28 md:text-lg">
+    <article className="mx-auto max-w-3xl px-5 pb-24 pt-28 text-base font-normal leading-relaxed text-white/85 sm:px-8 md:pt-28 md:text-lg">
       <h1 className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl">
         Privacy policy
       </h1>

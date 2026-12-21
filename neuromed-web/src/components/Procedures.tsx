@@ -75,7 +75,7 @@ export function Procedures() {
           >
             <SplitWords text="See how the work is done." />
           </h2>
-          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">
+          <p className="mt-5 max-w-[65ch] text-left sm:text-justify text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">
             Short clips from the tests and treatments behind our services. Tap any of them to watch.
           </p>
         </div>
