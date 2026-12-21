@@ -9,7 +9,7 @@ export function Logo({ className = 'h-9 w-14' }: { className?: string }) {
       alt=""
       width={275}
       height={176}
-      className={`${className} rounded-lg object-cover`}
+      className={`${className} rounded-lg object-cover ring-1 ring-white/20`}
     />
   )
 }
@@ -23,11 +23,11 @@ type NavProps = {
 
 function Brand() {
   return (
-    <a href="/#top" className="flex items-center gap-3 text-ink" aria-label={`${CLINIC.name}, home`}>
+    <a href="/#top" className="flex items-center gap-3 text-white" aria-label={`${CLINIC.name}, home`}>
       <Logo />
       <span className="leading-tight">
-        <span className="block font-display text-[17px] font-extrabold">Neuromed</span>
-        <span className="block text-[12px] font-semibold text-ink/60">Medical Clinic, Abuja</span>
+        <span className="block text-[15px] font-semibold tracking-[-0.01em]">Neuromed</span>
+        <span className="block text-[11px] font-normal text-white/75">Medical Clinic, Abuja</span>
       </span>
     </a>
   )
@@ -45,8 +45,8 @@ function Links({ current, onPick }: { current: string; onPick?: () => void }) {
               href={link.href}
               onClick={onPick}
               aria-current={on ? 'page' : undefined}
-              className={`block rounded-xl px-4 py-3 text-base font-bold transition-colors ${
-                on ? 'bg-ink/[0.07] text-ink' : 'text-ink/70 hover:bg-ink/[0.04] hover:text-ink'
+              className={`block rounded-full px-4 py-2.5 text-[15px] font-medium transition-colors ${
+                on ? 'liquid-glass text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'
               }`}
             >
               {link.label}
@@ -62,18 +62,18 @@ function Contacts({ onPick }: { onPick?: () => void }) {
   const phone = CLINIC.phones[0]
   return (
     <div className="flex flex-col gap-2">
-      <a href="/#book" onClick={onPick} className="btn-primary w-full">
+      <a href="/#book" onClick={onPick} className="flex min-h-11 w-full items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-ink transition hover:bg-white/90">
         Book a visit
       </a>
-      <a href={`tel:${phone.tel}`} onClick={onPick} className="btn-outline w-full">
-        <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+      <a href={`tel:${phone.tel}`} onClick={onPick} className="liquid-glass flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-medium text-white transition duration-300 hover:bg-white/10">
+        <Phone className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
         {phone.label}
       </a>
       <a
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener"
-        className="mt-1 inline-flex items-center justify-center gap-2 py-2 text-sm font-bold text-ink/70 hover:text-ink"
+        className="mt-1 inline-flex items-center justify-center gap-2 py-2 text-sm font-medium text-white/75 hover:text-white"
       >
         <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
         WhatsApp us
@@ -91,7 +91,7 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
   return (
     <>
       <aside
-        className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-ink/10 bg-paper px-5 py-8 lg:flex"
+        className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-white/15 bg-black/25 px-5 py-8 backdrop-blur-md lg:flex"
       >
         <div>
           <div className="px-2">
@@ -112,15 +112,15 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-ink/15 text-ink"
+          className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full text-white"
         >
-          {menuOpen ? <X className="h-5 w-5" strokeWidth={2} /> : <Menu className="h-5 w-5" strokeWidth={2} />}
+          {menuOpen ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
         </button>
       </div>
 
       {/* Phone drawer: shade on the right, menu sliding in from the left. */}
       <div
-        className={`fixed inset-0 z-40 bg-ink/40 transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 lg:hidden ${
           menuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={close}
@@ -128,7 +128,7 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
       />
       <div
         id="mobile-menu"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[82%] max-w-xs flex-col justify-between bg-paper px-5 py-6 shadow-xl transition-transform duration-300 ease-out lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[82%] max-w-xs flex-col justify-between border-r border-white/15 bg-black/70 px-5 py-6 backdrop-blur-xl transition-transform duration-300 ease-out lg:hidden ${
           menuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-hidden={!menuOpen}
@@ -141,9 +141,9 @@ export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
               type="button"
               onClick={close}
               aria-label="Close menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-ink"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-white"
             >
-              <X className="h-5 w-5" strokeWidth={2} />
+              <X className="h-5 w-5" strokeWidth={1.5} />
             </button>
           </div>
           <nav aria-label="Menu" className="mt-10">

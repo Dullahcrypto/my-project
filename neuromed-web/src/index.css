@@ -39,17 +39,15 @@
 @theme {
   --font-sans: "Red Hat Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Red Hat Display", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --color-ink: #0a1430;
-  --color-ink-2: #101b3d;
-  --color-paper: #e7e4dd;
-  --color-accent: #2c437f;
+  --color-ink: #05070c;
+  --color-ink-2: #0a0f1a;
   --color-glow: #6f8cff;
 }
 
 html {
   scroll-behavior: smooth;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  color: #fff;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -57,23 +55,21 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Heavy, tight headings: the fresh look leans on bold type, not effects. */
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: #fff;
+  background: #6f8cff;
+  color: #05070c;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid #fff;
   outline-offset: 3px;
 }
-.dark-deck :focus-visible, footer :focus-visible { outline-color: #fff; }
 
 /* In the components layer so Tailwind utilities (fixed, absolute, bg-*) can
    still override position or fill where an element needs it. */
@@ -89,46 +85,9 @@ h1, h2, h3 {
     overflow: hidden;
   }
 
-  /* White cards on the paper background. */
-  .card {
-    background: #f2f0eb;
-    border: 1px solid rgba(10, 20, 48, 0.09);
-  }
-
-  /* Buttons on light sections. */
-  .btn-primary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    min-height: 2.75rem; border-radius: 9999px; padding: 0.75rem 1.6rem;
-    background: var(--color-accent); color: #fff; font-weight: 700; font-size: 0.95rem;
-    transition: background-color .2s, transform .2s;
-  }
-  .btn-primary:hover { background: #22366a; }
-  .btn-outline {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    min-height: 2.75rem; border-radius: 9999px; padding: 0.75rem 1.6rem;
-    border: 1.5px solid rgba(10, 20, 48, 0.18); color: var(--color-ink); font-weight: 700; font-size: 0.95rem;
-    transition: background-color .2s, border-color .2s;
-  }
-  .btn-outline:hover { background: rgba(10, 20, 48, 0.05); border-color: rgba(10, 20, 48, 0.35); }
-
-  /* Small label above a heading. */
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--color-accent);
-  }
-  .eyebrow::before { content: ""; width: 1.5rem; height: 2px; background: currentColor; border-radius: 2px; }
-  .dark-deck .eyebrow { color: #9db1ff; }
-
-  /* Dark band that holds the animated sections (videos, brain drawings). */
-  .dark-deck {
-    background: var(--color-ink);
-    color: #fff;
-  }
-
-  /* Panels inside the dark band. */
+  /* Panels below the hero sit on flat ink, so they are plain solid panels. */
   .glass-panel {
-    background: #121c40;
+    background: #0e1320;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-color: rgba(255, 255, 255, 0.12);
@@ -246,8 +205,8 @@ h1, h2, h3 {
 
 /* Service cards stack: each one sticks and the next slides over it. */
 .stack-card {
-  background: #f2f0eb;
-  box-shadow: 0 -10px 24px -16px rgba(10, 20, 48, 0.25);
+  background: #111725;
+  box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.55);
 }
 
 

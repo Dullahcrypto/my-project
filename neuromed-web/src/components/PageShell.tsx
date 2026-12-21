@@ -13,7 +13,7 @@ export function PageShell({ children, current }: { children: ReactNode; current?
   }, [menuOpen])
 
   return (
-    <div className="relative min-h-[100svh] overflow-hidden bg-paper">
+    <div className="relative min-h-[100svh] overflow-hidden bg-ink">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-black"

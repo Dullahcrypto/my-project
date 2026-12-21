@@ -234,7 +234,7 @@ export function BrainJourney() {
     <section aria-labelledby="journey-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
         <div className="reveal mx-auto max-w-3xl">
-          <h2 id="journey-title" className="text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.03em] text-white sm:text-4xl md:text-5xl">
+          <h2 id="journey-title" className="text-balance text-3xl font-semibold leading-[1.06] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
             <SplitWords text="Your nervous system, and how we test every part of it." />
           </h2>
         </div>
@@ -301,7 +301,7 @@ export function Signs() {
   return (
     <section aria-labelledby="signs-title" className={`${wrap} py-16 md:py-28`}>
       <div className="reveal max-w-3xl">
-        <h2 id="signs-title" className="text-3xl font-extrabold leading-[1.06] tracking-[-0.01em] text-ink sm:text-4xl md:text-5xl">
+        <h2 id="signs-title" className="text-3xl font-semibold leading-[1.06] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl">
           <SplitWords text="Signs worth checking with a specialist." />
         </h2>
       </div>
@@ -309,25 +309,25 @@ export function Signs() {
         {SIGNS.map((s, i) => (
           <li
             key={s.title}
-            className="reveal card group rounded-[1.75rem] p-5 sm:p-6"
+            className="reveal liquid-glass glass-panel group rounded-[1.75rem] p-5 sm:p-6"
             style={{ ['--delay' as string]: `${(i % 3) * 0.1 + Math.floor(i / 3) * 0.05}s` }}
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-accent transition duration-300 group-hover:bg-accent group-hover:text-white sm:h-11 sm:w-11">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition duration-300 group-hover:bg-white group-hover:text-ink sm:h-11 sm:w-11">
               <s.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
-            <h3 className="mt-4 text-balance text-lg font-semibold leading-snug text-ink sm:mt-6">{s.title}</h3>
-            <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-ink/75 sm:text-base">{s.text}</p>
+            <h3 className="mt-4 text-balance text-lg font-semibold leading-snug text-white sm:mt-6">{s.title}</h3>
+            <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-white/75 sm:text-base">{s.text}</p>
           </li>
         ))}
       </ul>
       <a
         href="tel:112"
-        className="reveal mt-4 flex items-start gap-3 rounded-3xl border border-amber-400/50 bg-amber-50 p-4 text-sm font-semibold text-amber-900 sm:p-5 sm:text-base"
+        className="reveal mt-4 flex items-start gap-3 rounded-3xl border border-sky-300/40 bg-sky-300/[0.08] p-4 text-sm text-sky-50 sm:p-5 sm:text-base"
       >
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" strokeWidth={1.75} aria-hidden="true" />
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-sky-300" strokeWidth={1.75} aria-hidden="true" />
         <span>
-          <strong className="font-semibold text-ink">Sudden weakness, a drooping face or slurred speech is an emergency.</strong> Call{' '}
-          <span className="font-semibold text-ink underline underline-offset-2">112</span> or go to the nearest emergency room now.
+          <strong className="font-semibold text-white">Sudden weakness, a drooping face or slurred speech is an emergency.</strong> Call{' '}
+          <span className="font-semibold text-white underline underline-offset-2">112</span> or go to the nearest emergency room now.
         </span>
       </a>
     </section>

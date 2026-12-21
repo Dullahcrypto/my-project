@@ -5,25 +5,25 @@ import { PageShell } from './components/PageShell'
 import { CLINIC, WHATSAPP_URL } from './data'
 
 const H = ({ children }: { children: ReactNode }) => (
-  <h2 className="mt-14 text-2xl font-semibold tracking-[-0.01em] text-ink md:text-3xl">{children}</h2>
+  <h2 className="mt-14 text-2xl font-semibold tracking-[-0.01em] text-white md:text-3xl">{children}</h2>
 )
 const P = ({ children }: { children: ReactNode }) => <p className="mt-4">{children}</p>
 const UL = ({ children }: { children: ReactNode }) => (
-  <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-ink/60">{children}</ul>
+  <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-white/60">{children}</ul>
 )
 const A = ({ href, children, ext }: { href: string; children: ReactNode; ext?: boolean }) => (
-  <a href={href} className="text-ink underline underline-offset-4" {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>
+  <a href={href} className="text-white underline underline-offset-4" {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>
     {children}
   </a>
 )
 
 function Privacy() {
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-20 text-base font-semibold leading-relaxed text-ink/80 sm:px-8 md:pt-28 md:text-lg">
-      <h1 className="text-4xl font-extrabold leading-[1.05] text-ink sm:text-5xl md:text-6xl">
+    <article className="mx-auto max-w-3xl px-5 pb-24 pt-20 text-base font-normal leading-relaxed text-white/85 sm:px-8 md:pt-28 md:text-lg">
+      <h1 className="text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl">
         Privacy policy
       </h1>
-      <p className="mt-3 text-sm text-ink/70">Last updated 11 October 2026.</p>
+      <p className="mt-3 text-sm text-white/70">Last updated 11 October 2026.</p>
       <P>
         {CLINIC.name} (“we”, “us”) is a neurology and neurodiagnostics clinic at the 2nd Floor, Annex Building, Arewa
         Specialist Hospital &amp; Diagnostics Centre, Plot 645, Alex Ekwueme Way, Jabi, Abuja. This policy explains what
@@ -33,9 +33,9 @@ function Privacy() {
 
       <H>What we collect</H>
       <UL>
-        <li><strong className="font-semibold text-ink">Booking details you give us:</strong> your name, phone number, the service you need and, if you choose to share them, your symptoms.</li>
-        <li><strong className="font-semibold text-ink">Messages and calls:</strong> what you tell us when you call or message us on WhatsApp.</li>
-        <li><strong className="font-semibold text-ink">Basic technical data:</strong> like most websites, our hosting provider may record standard server logs, such as your IP address and browser type, to keep the site running and secure.</li>
+        <li><strong className="font-medium text-white">Booking details you give us:</strong> your name, phone number, the service you need and, if you choose to share them, your symptoms.</li>
+        <li><strong className="font-medium text-white">Messages and calls:</strong> what you tell us when you call or message us on WhatsApp.</li>
+        <li><strong className="font-medium text-white">Basic technical data:</strong> like most websites, our hosting provider may record standard server logs, such as your IP address and browser type, to keep the site running and secure.</li>
       </UL>
       <P>Symptoms are health information, which the law treats as sensitive. Only share what you are comfortable sharing before your appointment.</P>
 
@@ -95,7 +95,7 @@ function Privacy() {
 
       <a
         href="/"
-        className="btn-primary mt-14"
+        className="liquid-glass mt-14 inline-flex rounded-full px-7 py-3.5 text-sm font-medium text-white transition duration-300 hover:bg-white/10"
       >
         Back to the homepage
       </a>

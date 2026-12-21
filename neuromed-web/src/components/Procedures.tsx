@@ -71,7 +71,7 @@ export function Procedures() {
         <div className="reveal">
           <h2
             id="procedures-title"
-            className="text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.03em] text-white sm:text-4xl md:text-5xl"
+            className="text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-4xl md:text-5xl"
           >
             <SplitWords text="See how the work is done." />
           </h2>

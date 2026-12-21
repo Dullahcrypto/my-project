@@ -2,6 +2,7 @@ import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { Hero } from './components/Hero'
+import { BackgroundVideo } from './components/BackgroundVideo'
 import { Procedures } from './components/Procedures'
 import { Contact, Faq, Services, Visit, Why } from './components/Sections'
 import { Footer, MobileBar } from './components/Footer'
@@ -20,15 +21,13 @@ function App() {
       >
         Skip to content
       </a>
+      <BackgroundVideo />
       <div className="lg:pl-64">
       <Hero />
       <main id="main" className="relative">
         <Services onPick={setService} />
-        {/* Dark band for the clips and the animated brain drawings. */}
-        <div className="dark-deck mx-2 rounded-[1.5rem] sm:mx-4">
-          <Procedures />
-          <BrainJourney />
-        </div>
+        <Procedures />
+        <BrainJourney />
         <Signs />
         <Visit />
         <Why />
