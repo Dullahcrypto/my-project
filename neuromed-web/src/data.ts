@@ -11,8 +11,8 @@ export const CLINIC = {
   addressLine2: 'Plot 645, Alex Ekwueme Way, opposite Jabi Lake, Jabi, Abuja',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Arewa+Specialist+Hospital+Jabi+Abuja',
   hours: [
-    { days: 'Mon – Fri', time: '9:00 – 19:00' },
-    { days: 'Saturday', time: '10:00 – 14:00' },
+    { days: 'Monday to Friday', time: '9am to 7pm' },
+    { days: 'Saturday', time: '10am to 2pm' },
   ],
   hoursNote: 'Special consults by appointment',
 }

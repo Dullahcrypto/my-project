@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Activity, AlertTriangle, Brain, Check, Droplets, Footprints, Repeat, Zap, type LucideIcon } from 'lucide-react'
 import { SplitWords } from './SplitWords'
 
-const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20'
+const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-14'
 
 /* ------------------------------------------------------------ Visuals */
 /* Every animation below waits for its panel to scroll into view: the
@@ -234,7 +234,6 @@ export function BrainJourney() {
     <section aria-labelledby="journey-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
         <div className="reveal mx-auto max-w-3xl">
-          <p className="eyebrow mb-4">How we test</p>
           <h2 id="journey-title" className="text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.03em] text-white sm:text-4xl md:text-5xl">
             <SplitWords text="Your nervous system, and how we test every part of it." />
           </h2>
@@ -302,7 +301,6 @@ export function Signs() {
   return (
     <section aria-labelledby="signs-title" className={`${wrap} py-16 md:py-28`}>
       <div className="reveal max-w-3xl">
-        <p className="eyebrow mb-4">When to see us</p>
         <h2 id="signs-title" className="text-3xl font-extrabold leading-[1.06] tracking-[-0.01em] text-ink sm:text-4xl md:text-5xl">
           <SplitWords text="Signs worth checking with a specialist." />
         </h2>

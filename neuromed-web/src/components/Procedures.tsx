@@ -67,16 +67,15 @@ export function Procedures() {
 
   return (
     <section id="procedures" aria-labelledby="procedures-title" className="relative overflow-x-clip py-16 md:py-28">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-14">
         <div className="reveal">
-          <p className="eyebrow mb-4">Procedures</p>
           <h2
             id="procedures-title"
             className="text-balance text-3xl font-extrabold leading-[1.04] tracking-[-0.03em] text-white sm:text-4xl md:text-5xl"
           >
             <SplitWords text="See how the work is done." />
           </h2>
-          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">
+          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify text-pretty text-base font-medium leading-relaxed text-white/80 md:text-lg">
             Short clips from the tests and treatments behind our services. Tap any of them to watch.
           </p>
         </div>

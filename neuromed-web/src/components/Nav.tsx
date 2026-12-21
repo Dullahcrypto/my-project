@@ -1,15 +1,15 @@
-import { Menu, Phone, X } from 'lucide-react'
-import { CLINIC, NAV_LINKS } from '../data'
+import { Menu, MessageCircle, Phone, X } from 'lucide-react'
+import { CLINIC, NAV_LINKS, WHATSAPP_URL } from '../data'
 
 /** The clinic's own logo (a raster image until a vector version is available). */
-export function Logo({ className = 'h-9 w-14 md:h-10 md:w-[62px]' }: { className?: string }) {
+export function Logo({ className = 'h-9 w-14' }: { className?: string }) {
   return (
     <img
       src="/img/logo.jpg"
       alt=""
       width={275}
       height={176}
-      className={`${className} rounded-lg object-cover ring-1 ring-ink/10`}
+      className={`${className} rounded-lg object-cover`}
     />
   )
 }
@@ -21,102 +21,136 @@ type NavProps = {
   current?: string
 }
 
-export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
-  const phone = CLINIC.phones[0]
+function Brand() {
   return (
-    <>
-      <nav
-        aria-label="Main"
-        className="relative z-50 flex items-center justify-between px-5 pt-6 sm:px-8 sm:pt-8 md:px-16 lg:px-20"
-      >
-        <a href="/#top" className="flex items-center gap-3 text-ink" aria-label={`${CLINIC.name}, home`}>
-          <Logo />
-          <span className="leading-tight">
-            <span className="block font-display text-[17px] font-extrabold tracking-[-0.02em]">Neuromed</span>
-            <span className="block text-[12px] font-semibold text-ink/60">Medical Clinic, Abuja</span>
-          </span>
-        </a>
+    <a href="/#top" className="flex items-center gap-3 text-ink" aria-label={`${CLINIC.name}, home`}>
+      <Logo />
+      <span className="leading-tight">
+        <span className="block font-display text-[17px] font-extrabold">Neuromed</span>
+        <span className="block text-[12px] font-semibold text-ink/60">Medical Clinic, Abuja</span>
+      </span>
+    </a>
+  )
+}
 
-        <div className="card hidden items-center gap-7 rounded-full py-2 pl-7 pr-2 md:flex">
-          {NAV_LINKS.map((link) => (
+/** The menu links, stacked. Used in the side panel and in the phone drawer. */
+function Links({ current, onPick }: { current: string; onPick?: () => void }) {
+  return (
+    <ul className="flex flex-col gap-1">
+      {NAV_LINKS.map((link) => {
+        const on = link.label === current
+        return (
+          <li key={link.label}>
             <a
-              key={link.label}
               href={link.href}
-              aria-current={link.label === current ? 'page' : undefined}
-              className={`text-sm font-bold transition-colors hover:text-accent ${
-                link.label === current ? 'text-ink' : 'text-ink/65'
+              onClick={onPick}
+              aria-current={on ? 'page' : undefined}
+              className={`block rounded-xl px-4 py-3 text-base font-bold transition-colors ${
+                on ? 'bg-ink/[0.07] text-ink' : 'text-ink/70 hover:bg-ink/[0.04] hover:text-ink'
               }`}
             >
               {link.label}
             </a>
-          ))}
-          <a href="/#book" className="btn-primary !min-h-0 !px-5 !py-2.5 !text-sm">
-            Book a visit
-          </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function Contacts({ onPick }: { onPick?: () => void }) {
+  const phone = CLINIC.phones[0]
+  return (
+    <div className="flex flex-col gap-2">
+      <a href="/#book" onClick={onPick} className="btn-primary w-full">
+        Book a visit
+      </a>
+      <a href={`tel:${phone.tel}`} onClick={onPick} className="btn-outline w-full">
+        <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+        {phone.label}
+      </a>
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener"
+        className="mt-1 inline-flex items-center justify-center gap-2 py-2 text-sm font-bold text-ink/70 hover:text-ink"
+      >
+        <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+        WhatsApp us
+      </a>
+    </div>
+  )
+}
+
+/**
+ * The menu sits down the left side on computers. On phones and tablets a
+ * top bar holds the logo and a button that slides the same menu in from the side.
+ */
+export function Nav({ menuOpen, setMenuOpen, current = 'Home' }: NavProps) {
+  const close = () => setMenuOpen(false)
+  return (
+    <>
+      <aside
+        className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-ink/10 bg-paper px-5 py-8 lg:flex"
+      >
+        <div>
+          <div className="px-2">
+            <Brand />
+          </div>
+          <nav aria-label="Main" className="mt-12">
+            <Links current={current} />
+          </nav>
         </div>
+        <Contacts />
+      </aside>
 
-        <a
-          href={`tel:${phone.tel}`}
-          aria-label={`Call the clinic on ${phone.label}`}
-          title={`Call ${phone.label}`}
-          className="card hidden h-11 w-11 items-center justify-center rounded-full transition duration-300 hover:text-accent md:flex"
-        >
-          <Phone className="h-[18px] w-[18px]" strokeWidth={2} />
-        </a>
-
+      <div className="relative z-50 flex items-center justify-between px-5 pt-5 sm:px-8 lg:hidden">
+        <Brand />
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="card relative z-50 flex h-11 w-11 items-center justify-center rounded-full md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-ink/15 text-ink"
         >
-          <Menu
-            className={`absolute h-5 w-5 text-ink transition-[opacity,transform] duration-200 ${
-              menuOpen ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'
-            }`}
-            strokeWidth={2}
-          />
-          <X
-            className={`absolute h-5 w-5 text-ink transition-[opacity,transform] duration-200 ${
-              menuOpen ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'
-            }`}
-            strokeWidth={1.5}
-          />
+          {menuOpen ? <X className="h-5 w-5" strokeWidth={2} /> : <Menu className="h-5 w-5" strokeWidth={2} />}
         </button>
-      </nav>
+      </div>
 
+      {/* Phone drawer: shade on the right, menu sliding in from the left. */}
+      <div
+        className={`fixed inset-0 z-40 bg-ink/40 transition-opacity duration-300 lg:hidden ${
+          menuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        onClick={close}
+        aria-hidden="true"
+      />
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-40 bg-paper/95 backdrop-blur-xl transition-[opacity,visibility] duration-500 ease-out md:hidden ${
-          menuOpen ? 'visible opacity-100' : 'pointer-events-none invisible opacity-0'
+        className={`fixed inset-y-0 left-0 z-50 flex w-[82%] max-w-xs flex-col justify-between bg-paper px-5 py-6 shadow-xl transition-transform duration-300 ease-out lg:hidden ${
+          menuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-hidden={!menuOpen}
         inert={!menuOpen}
       >
-        <div
-          className={`flex h-full flex-col items-center justify-center gap-4 transition-transform duration-500 ease-out ${
-            menuOpen ? 'translate-y-0' : '-translate-y-8'
-          }`}
-        >
-          {[...NAV_LINKS, { href: '/#book', label: 'Book a visit' }].map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className={`px-4 py-2 font-display text-3xl font-extrabold tracking-[-0.02em] ${link.label === 'Book a visit' ? 'text-accent' : link.label === current ? 'text-ink' : 'text-ink/75'}`}
+        <div>
+          <div className="flex items-center justify-between px-2">
+            <Brand />
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Close menu"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-ink"
             >
-              {link.label}
-            </a>
-          ))}
-          <a href={`tel:${phone.tel}`} onClick={() => setMenuOpen(false)} className="mt-2 flex flex-col items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-white">
-              <Phone className="h-5 w-5" strokeWidth={2} />
-            </span>
-            <span className="text-sm font-bold text-ink/70">Call {phone.label}</span>
-          </a>
+              <X className="h-5 w-5" strokeWidth={2} />
+            </button>
+          </div>
+          <nav aria-label="Menu" className="mt-10">
+            <Links current={current} onPick={close} />
+          </nav>
         </div>
+        <Contacts onPick={close} />
       </div>
     </>
   )

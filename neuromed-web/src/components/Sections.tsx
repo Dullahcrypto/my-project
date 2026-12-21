@@ -26,7 +26,7 @@ function H2({ id, children }: { id?: string; children: ReactNode }) {
   )
 }
 
-const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20'
+const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-14'
 
 /* ---------------------------------------------------------------- Intro */
 
@@ -270,9 +270,8 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
     <section id="services" aria-labelledby="services-title" className="relative overflow-x-clip py-16 md:py-28">
       <div className={wrap}>
         <div className="reveal">
-          <p className="eyebrow mb-4">Services</p>
           <H2 id="services-title">Neurology services, all on site.</H2>
-          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-semibold leading-relaxed text-ink/80 md:text-lg">
+          <p className="mt-5 max-w-[65ch] text-left min-[380px]:text-justify text-pretty text-base font-semibold leading-relaxed text-ink/80 md:text-lg">
             Clinical care, diagnostic tests, therapeutic interventions, and tests at home or in hospital. Scroll
             through each group below.
           </p>
@@ -281,14 +280,13 @@ export function Services({ onPick }: { onPick: (s: Service) => void }) {
         <ul ref={listRef} className="mt-10 flex flex-col gap-[30svh] md:mt-14">
           {SERVICE_GROUPS.map((g, i) => (
             <li key={g.title} className="stack-card card sticky overflow-clip rounded-[1.75rem] p-5 sm:p-8 md:p-10">
-              <div className="sticky top-0 z-10 -mx-1 -mt-3 flex items-center gap-3 bg-white px-1 py-3 shadow-[0_10px_12px_-10px_rgba(10,20,48,.18)]">
+              <div className="sticky top-0 z-10 -mx-1 -mt-3 flex items-center gap-3 bg-[#f2f0eb] px-1 py-3">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                   <g.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <h3 className="min-w-0 text-balance text-xl font-extrabold leading-tight tracking-[-0.02em] text-ink sm:text-2xl md:text-4xl">{g.title}</h3>
-                <span className="ml-auto shrink-0 whitespace-nowrap text-xs font-semibold tabular-nums text-ink/60 sm:text-sm">0{i + 1} / 04</span>
               </div>
-              <p className="mt-4 max-w-[65ch] text-left min-[380px]:text-justify hyphens-auto text-pretty text-base font-semibold leading-relaxed text-ink/80 md:text-lg">{g.desc}</p>
+              <p className="mt-4 max-w-[65ch] text-left min-[380px]:text-justify text-pretty text-base font-semibold leading-relaxed text-ink/80 md:text-lg">{g.desc}</p>
 
               <ul className={`mt-5 grid gap-x-8 gap-y-3 border-t border-ink/10 pt-5 sm:grid-cols-2`}>
                 {g.items.map((it) => (
@@ -350,7 +348,6 @@ export function Epilepsy({ onPick }: { onPick: (s: Service) => void }) {
         </figure>
 
         <div className="reveal order-1 md:order-2">
-          <p className="eyebrow mb-4">Epilepsy care</p>
           <H2 id="epilepsy-title">See what the brain is doing, then bring seizures under control.</H2>
           <p className="mt-6 text-base font-semibold leading-relaxed text-ink/75 md:text-lg">
             A seizure is frightening for the person and for everyone around them. With video EEG we record the brain
@@ -420,7 +417,6 @@ export function Visit() {
   return (
     <section id="visit" aria-labelledby="visit-title" className={`${wrap} py-16 md:py-28`}>
       <div className="reveal max-w-2xl">
-        <p className="eyebrow mb-4">Your visit</p>
         <H2 id="visit-title">From first symptom to a clear plan.</H2>
       </div>
       <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
@@ -487,7 +483,6 @@ export function Why() {
 
       <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-[1fr_1.2fr] md:gap-16">
         <div className="reveal">
-          <p className="eyebrow mb-4">Why Neuromed</p>
           <H2 id="why-title">Specialist care, without the runaround.</H2>
         </div>
         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -528,7 +523,6 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-title" className={`${wrap} py-16 md:py-28`}>
       <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
         <div className="reveal">
-          <p className="eyebrow mb-4">FAQ</p>
           <H2 id="faq-title">Questions patients ask us.</H2>
           <p className="mt-6 text-base font-semibold text-ink/75">
             Still unsure? Call{' '}

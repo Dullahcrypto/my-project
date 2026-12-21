@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { Hero } from './components/Hero'
 import { Procedures } from './components/Procedures'
-import { Band, Contact, Epilepsy, Faq, Services, Visit, Why } from './components/Sections'
+import { Contact, Faq, Services, Visit, Why } from './components/Sections'
 import { Footer, MobileBar } from './components/Footer'
 import { BrainJourney, Signs } from './components/BrainJourney'
 import { SERVICE_OPTIONS } from './data'
@@ -20,23 +20,23 @@ function App() {
       >
         Skip to content
       </a>
+      <div className="lg:pl-64">
       <Hero />
       <main id="main" className="relative">
         <Services onPick={setService} />
         {/* Dark band for the clips and the animated brain drawings. */}
-        <div className="dark-deck mx-2 rounded-[2rem] sm:mx-4 md:rounded-[2.5rem]">
+        <div className="dark-deck mx-2 rounded-[1.5rem] sm:mx-4">
           <Procedures />
           <BrainJourney />
         </div>
         <Signs />
-        <Epilepsy onPick={setService} />
-        <Band />
         <Visit />
         <Why />
         <Faq />
         <Contact service={service} setService={setService} />
       </main>
       <Footer />
+      </div>
       <MobileBar />
     </>
   )
