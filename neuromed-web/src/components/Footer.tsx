@@ -4,8 +4,8 @@ import { Logo } from './Nav'
 
 export function Footer({ withCta = true }: { withCta?: boolean }) {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 pb-28 pt-16 md:pb-14">
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-20">
+    <footer className="relative overflow-hidden border-t border-white/10 pb-28 pt-16 lg:pb-16">
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 md:px-16 lg:px-14">
         {withCta && (
           <div className="flex flex-col gap-8 pb-16 md:flex-row md:items-end md:justify-between">
             <h2 className="max-w-2xl text-4xl font-semibold leading-[1.05] text-white sm:text-5xl md:text-6xl">
@@ -23,7 +23,7 @@ export function Footer({ withCta = true }: { withCta?: boolean }) {
           <span className="flex items-center gap-3">
             <Logo className="h-7 w-11" />
             <span>
-              © {new Date().getFullYear()} {CLINIC.name}, Abuja. Photos are illustrative (Pexels).
+              © {new Date().getFullYear()} {CLINIC.name}, Abuja. Photos are illustrative (Pexels and Unsplash); clips from Mixkit.
             </span>
           </span>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-1">
@@ -37,9 +37,6 @@ export function Footer({ withCta = true }: { withCta?: boolean }) {
                 {label}
               </a>
             ))}
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="inline-block py-1.5 text-white/75 hover:text-white">
-              WhatsApp
-            </a>
           </nav>
         </div>
       </div>
@@ -52,16 +49,16 @@ export function MobileBar() {
   return (
     <nav
       aria-label="Quick contact"
-      className="fixed inset-x-3 bottom-3 z-30 flex gap-1 rounded-full bg-[#0b0f19]/90 p-1.5 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.9)] ring-1 ring-white/20 md:hidden"
+      className="fixed inset-x-3 bottom-3 z-30 mx-auto flex lg:hidden max-w-md gap-1 rounded-full bg-[#0b0f19]/90 p-1.5 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.9)] ring-1 ring-white/20"
     >
-      <a href={`tel:${CLINIC.phones[0].tel}`} className="flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-medium text-white">
+      <a href={`tel:${CLINIC.phones[0].tel}`} className="flex flex-1 items-center justify-center gap-2 rounded-full min-h-11 py-2.5 text-sm font-medium text-white">
         <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> Call
       </a>
-      <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-medium text-white">
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="flex flex-1 items-center justify-center gap-2 rounded-full min-h-11 py-2.5 text-sm font-medium text-white">
         <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> WhatsApp
       </a>
-      <a href="#book" className="flex flex-1 items-center justify-center rounded-full bg-white py-2.5 text-sm font-semibold text-ink">
-        Book
+      <a href="#book" className="flex flex-1 items-center justify-center rounded-full bg-white min-h-11 py-2.5 text-sm font-semibold text-ink">
+        Book a visit
       </a>
     </nav>
   )

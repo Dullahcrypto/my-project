@@ -151,7 +151,7 @@ export function BackgroundVideo() {
         type="button"
         onClick={togglePause}
         aria-label={paused ? 'Play background video' : 'Pause background video'}
-        className={`liquid-glass fixed bottom-20 right-4 z-30 h-9 w-9 items-center justify-center rounded-full bg-black/30 transition duration-300 hover:bg-white/10 md:bottom-6 md:right-6 ${playing ? 'flex' : 'hidden'}`}
+        className={`liquid-glass fixed bottom-20 right-4 z-30 lg:bottom-6 h-9 w-9 items-center justify-center rounded-full bg-black/30 transition duration-300 hover:bg-white/10 md:bottom-24 md:right-6 ${playing ? 'flex' : 'hidden'}`}
       >
         {paused ? (
           <Play className="h-3.5 w-3.5 text-white/85" strokeWidth={1.75} aria-hidden="true" />

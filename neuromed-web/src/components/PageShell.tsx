@@ -21,10 +21,12 @@ export function PageShell({ children, current }: { children: ReactNode; current?
         Skip to content
       </a>
       <Nav menuOpen={menuOpen} setMenuOpen={setMenuOpen} current={current} />
+      <div className="lg:pl-64">
       <main id="main" className={`relative transition-opacity duration-500 ${menuOpen ? 'opacity-0 md:opacity-100' : ''}`}>
         {children}
       </main>
       <Footer withCta={false} />
+      </div>
     </div>
   )
 }

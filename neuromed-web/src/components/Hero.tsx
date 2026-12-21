@@ -28,7 +28,7 @@ export function Hero() {
       <div
         id="content"
         tabIndex={-1}
-        className={`relative z-10 flex flex-1 outline-none flex-col justify-center px-5 pb-24 transition-opacity duration-500 sm:px-8 sm:pb-10 md:px-16 md:pb-14 lg:px-20 ${
+        className={`relative z-10 flex flex-1 outline-none flex-col justify-center px-5 pb-24 transition-opacity duration-500 sm:px-8 sm:pb-10 md:px-16 md:pb-14 lg:px-14 ${
           menuOpen ? 'pointer-events-none opacity-0 md:pointer-events-auto md:opacity-100' : 'opacity-100'
         }`}
       >
